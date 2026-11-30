@@ -197,8 +197,37 @@ export async function generateQrCards({ configPath = CONFIG_PATH, dataPath = DAT
     }
     seenCodes.add(item.code);
 
-    if (!item.title || !item.message) {
-      throw new Error(`항목 "${item.id}"에 title 또는 message가 누락되었습니다.`);
+    if (!item.title) {
+      throw new Error(`항목 "${item.id}"에 title이 누락되었습니다.`);
+    }
+
+    const entryType = item.type || 'info';
+    if (entryType !== 'info' && entryType !== 'scene') {
+      throw new Error(`항목 "${item.id}"의 type("${item.type}")은 "info" 또는 "scene"이어야 합니다.`);
+    }
+    if (entryType === 'info') {
+      if (!item.message) {
+        throw new Error(`info 항목 "${item.id}"에 message가 누락되었습니다.`);
+      }
+    } else if (entryType === 'scene') {
+      if (!item.sceneId || typeof item.sceneId !== 'string' || !/^[a-z0-9_-]+$/i.test(item.sceneId)) {
+        throw new Error(`scene 항목 "${item.id}"에 유효한 sceneId가 필요합니다.`);
+      }
+      const sceneFile = path.join(ROOT, 'data', 'special_scenes', `${item.sceneId}.json`);
+      if (!fs.existsSync(sceneFile)) {
+        throw new Error(`scene 항목 "${item.id}"의 장면 파일이 존재하지 않습니다: data/special_scenes/${item.sceneId}.json`);
+      }
+      const sceneJson = JSON.parse(fs.readFileSync(sceneFile, 'utf8'));
+      if (!sceneJson || !Array.isArray(sceneJson.lines) || sceneJson.lines.length === 0) {
+        throw new Error(`장면 파일 "${item.sceneId}.json"에 유효한 lines 배열이 없습니다.`);
+      }
+      if (!sceneJson.image || typeof sceneJson.image !== 'string') {
+        throw new Error(`장면 파일 "${item.sceneId}.json"에 image 경로가 누락되었습니다.`);
+      }
+      const imgFile = path.join(ROOT, sceneJson.image);
+      if (!fs.existsSync(imgFile)) {
+        throw new Error(`장면 파일 "${item.sceneId}.json"의 이미지 파일이 존재하지 않습니다: ${sceneJson.image}`);
+      }
     }
   }
 

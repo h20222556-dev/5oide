@@ -41,6 +41,7 @@ class UIController {
     this._settingsModalOpen = false;
     this._galleryModalOpen = false;
     this._qrModalOpen = false;
+    this._specialSceneOpen = false;
     this.confirmPopup = null;
     this.saveModal = null;
     this.qrTrigger = null;
@@ -224,7 +225,7 @@ class UIController {
         return;
       }
 
-      if (this._qrModalOpen) return;
+      if (this._qrModalOpen || this._specialSceneOpen) return;
 
       if (e.code === 'KeyD') {
         e.preventDefault();
@@ -290,7 +291,7 @@ class UIController {
 
   _handleAdvanceDialogue() {
     // 모달이 열려있거나 선택지가 떠 있거나 DAY 전환 중이면 대사 넘김 차단
-    if (this._saveModalOpen || this._settingsModalOpen || this._galleryModalOpen || this._qrModalOpen) return;
+    if (this._saveModalOpen || this._settingsModalOpen || this._galleryModalOpen || this._qrModalOpen || this._specialSceneOpen) return;
     if (this._choicesActive || this.engine?.state?.isTransitioning) return;
 
     if (this.engine) {

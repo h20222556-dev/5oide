@@ -22,6 +22,7 @@ class QrTriggerController {
     this.currentScreen = null;
     this.isSuppressed = false;
     this._modalInstance = null;
+    this._specialPlayer = null;
     this._loadingPromise = null;
   }
 
@@ -96,6 +97,7 @@ class QrTriggerController {
   }
 
   async openModal() {
+    if (this._specialPlayer && this._specialPlayer.isPlaying()) return;
     const modal = await this._loadModalModule();
     if (!modal) return;
     modal.open('camera');
@@ -136,9 +138,22 @@ class QrTriggerController {
 
     this._loadingPromise = (async () => {
       try {
-        await this._loadCssOnce('css/qr_modal.css');
+        await Promise.all([
+          this._loadCssOnce('css/qr_modal.css'),
+          this._loadCssOnce('css/special_scene.css'),
+        ]);
         if (typeof window.QrModal !== 'function') {
           await this._loadScriptOnce('js/qr_modal.js');
+        }
+        if (typeof window.SpecialScenePlayer !== 'function') {
+          await this._loadScriptOnce('js/special_scene.js');
+        }
+        if (!this._specialPlayer && typeof window.SpecialScenePlayer === 'function') {
+          this._specialPlayer = new window.SpecialScenePlayer({
+            engine: this.engine,
+            ui: this.ui,
+            qrTrigger: this,
+          });
         }
         if (typeof window.QrModal === 'function') {
           this._modalInstance = new window.QrModal({
@@ -149,10 +164,23 @@ class QrTriggerController {
                 this.engine.pauseForModal();
               }
             },
-            onClose: () => {
+            onClose: (closeOpts) => {
               if (this.ui) this.ui._qrModalOpen = false;
-              if (this.engine && typeof this.engine.resumeFromModal === 'function') {
-                this.engine.resumeFromModal();
+              if (!(closeOpts && closeOpts.handoffToScene)) {
+                if (this.engine && typeof this.engine.resumeFromModal === 'function') {
+                  this.engine.resumeFromModal();
+                }
+              }
+            },
+            onPlayScene: async (entry, closeModalHandoff) => {
+              if (!this._specialPlayer || this._specialPlayer.isPlaying()) return false;
+              try {
+                const sceneData = await this._specialPlayer.loadScene(entry.sceneId);
+                if (typeof closeModalHandoff === 'function') closeModalHandoff();
+                return this._specialPlayer.playData(sceneData);
+              } catch (err) {
+                console.warn('[QrTrigger] 특별 장면 로드 실패:', err);
+                return false;
               }
             },
           });

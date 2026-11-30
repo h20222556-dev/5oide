@@ -186,6 +186,8 @@
       this.config = Object.assign({}, DEFAULT_CONFIG, opts.config || {});
       this.onOpenCallback = typeof opts.onOpen === 'function' ? opts.onOpen : null;
       this.onCloseCallback = typeof opts.onClose === 'function' ? opts.onClose : null;
+      this.onPlaySceneCallback = typeof opts.onPlayScene === 'function' ? opts.onPlayScene : null;
+      this._sceneTransitioning = false;
 
       this._isOpen = false;
       this._activeTab = 'camera'; // 'camera' | 'manual'
@@ -522,10 +524,11 @@
       });
     }
 
-    close() {
+    close(closeOpts) {
       if (!this._isOpen) return;
       this._isOpen = false;
       this._inResultView = false;
+      this._sceneTransitioning = false;
 
       this._stopCamera();
       this.overlay.classList.add('hidden');
@@ -538,12 +541,14 @@
         window.visualViewport.removeEventListener('resize', this._boundViewportResize);
       }
 
-      if (this.onCloseCallback) this.onCloseCallback();
+      if (this.onCloseCallback) this.onCloseCallback(closeOpts || {});
 
-      if (this._prevFocusEl && typeof this._prevFocusEl.focus === 'function') {
-        try {
-          this._prevFocusEl.focus();
-        } catch (_) {}
+      if (!(closeOpts && closeOpts.handoffToScene)) {
+        if (this._prevFocusEl && typeof this._prevFocusEl.focus === 'function') {
+          try {
+            this._prevFocusEl.focus();
+          } catch (_) {}
+        }
       }
       this._prevFocusEl = null;
     }
@@ -924,12 +929,35 @@
         return;
       }
 
-      // 성공: 카메라 즉시 중지, 짧은 진동(지원 시), 통합 결과 화면 표시
+      // 성공: 카메라 즉시 중지, 짧은 진동(지원 시)
       this._stopCamera();
       if (source === 'camera' && navigator.vibrate) {
         try {
           navigator.vibrate(60);
         } catch (_) {}
+      }
+
+      const entryType = result.entry.type || 'info';
+      if (entryType === 'scene') {
+        if (this._sceneTransitioning) return;
+        this._sceneTransitioning = true;
+        let started = false;
+        if (this.onPlaySceneCallback) {
+          started = await this.onPlaySceneCallback(result.entry, () => {
+            this.close({ handoffToScene: true });
+          });
+        }
+        this._sceneTransitioning = false;
+        if (!started) {
+          this._showResult(
+            {
+              title: result.entry.title || '특별 장면',
+              message: '장면을 불러오지 못했어요.',
+            },
+            result.isNew
+          );
+        }
+        return;
       }
 
       this._showResult(result.entry, result.isNew);

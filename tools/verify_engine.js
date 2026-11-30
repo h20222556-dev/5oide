@@ -590,6 +590,18 @@ async function runPlaythrough({ gender = 'male', seat = 'dakgalbi', day2Idx = 0,
   const rBlocked = QrResolver.resolveCode('482915', { entries: qrEntries, config: qrConfig, storage: blockedStorage });
   assert(rBlocked.ok === true && rBlocked.entry.id === 'spot_legoland', 'QR 통합 처리: localStorage 차단 시에도 정상 결과 반환');
 
+  // 19) 특별 장면 데이터, 자리표시 이미지, 가이드 문서 검증
+  assert(r1.entry.type === 'scene' && r1.entry.sceneId === 'example_a', '샘플 1: type=scene, sceneId=example_a');
+  assert(r3.entry.type === 'scene' && r3.entry.sceneId === 'example_b', '샘플 2: type=scene, sceneId=example_b');
+  assert(r4.entry.type === 'info' && !!r4.entry.message, '샘플 3: type=info 일반 정보 유지');
+  assert(fs.existsSync(path.join(rootDir, 'data', 'special_scenes', 'example_a.json')), '특별 장면 파일 존재: example_a.json');
+  assert(fs.existsSync(path.join(rootDir, 'data', 'special_scenes', 'example_b.json')), '특별 장면 파일 존재: example_b.json');
+  assert(fs.existsSync(path.join(rootDir, 'assets', 'special', 'cg_example_a.png')), '자리표시 CG 존재: cg_example_a.png');
+  assert(fs.existsSync(path.join(rootDir, 'assets', 'special', 'cg_example_b.png')), '자리표시 CG 존재: cg_example_b.png');
+  assert(fs.existsSync(path.join(rootDir, 'js', 'special_scene.js')), '특별 장면 재생기 존재: js/special_scene.js');
+  assert(fs.existsSync(path.join(rootDir, 'css', 'special_scene.css')), '특별 장면 스타일 존재: css/special_scene.css');
+  assert(fs.existsSync(path.join(rootDir, 'docs', 'special_scenes.md')), '장면 추가 안내 문서 존재: docs/special_scenes.md');
+
   console.log('\n====================================================');
   console.log(` 검증 결과: ${passed} / ${total} 테스트 통과 (${Math.round((passed / total) * 100)}%)`);
   console.log('====================================================');
