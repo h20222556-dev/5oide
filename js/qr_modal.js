@@ -14,6 +14,8 @@
     QR_BUTTON_ENABLED: true,
     QR_BUTTON_SCREENS: ['title', 'game'],
     QR_STORAGE_KEY: 'qrScannedCodes',
+    QR_CAMERA_MAX_PX: 360,
+    QR_CAMERA_MIN_PX: 200,
   };
 
   // localStorage 접근 불가 시 세션 내 폴백 저장소
@@ -233,44 +235,55 @@
       overlay.setAttribute('aria-labelledby', 'qr-modal-title');
 
       const codeLen = Number(this.config.QR_CODE_LENGTH) || 6;
+      const camMax = Number(this.config.QR_CAMERA_MAX_PX) || 360;
+      const camMin = Number(this.config.QR_CAMERA_MIN_PX) || 200;
+      overlay.style.setProperty('--qr-camera-max', `${camMax}px`);
+      overlay.style.setProperty('--qr-camera-min', `${camMin}px`);
 
       overlay.innerHTML = `
-        <div class="modal-content qr-modal-content">
-          <div class="modal-header qr-modal-header">
-            <h2 id="qr-modal-title">QR 코드 스캔</h2>
-            <button type="button" class="modal-close qr-modal-close" id="btn-close-qr" aria-label="닫기">
-              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
-                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-            </button>
-          </div>
+        <div class="modal-content qr-modal-content is-camera-tab">
+          <!-- 1. 상단 고정 구역 (제목, 닫기, 탭) -->
+          <div class="qr-modal-top">
+            <div class="modal-header qr-modal-header">
+              <h2 id="qr-modal-title">QR 코드 스캔</h2>
+              <button type="button" class="modal-close qr-modal-close" id="btn-close-qr" aria-label="닫기">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+                  <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
 
-          <div id="qr-main-view">
-            <div class="qr-tablist" role="tablist" aria-label="QR 확인 방식 선택">
+            <div class="qr-tablist" id="qr-tablist" role="tablist" aria-label="QR 확인 방식 선택">
               <button type="button" class="qr-tab-btn" id="qr-tab-camera" role="tab" aria-selected="true" aria-controls="qr-panel-camera" tabindex="0">카메라 스캔</button>
               <button type="button" class="qr-tab-btn" id="qr-tab-manual" role="tab" aria-selected="false" aria-controls="qr-panel-manual" tabindex="-1">코드 입력</button>
             </div>
+          </div>
 
+          <!-- 2. 가운데 가변 구역 (필요 시 이 구역 안에서만 스크롤) -->
+          <div class="qr-modal-middle" id="qr-modal-middle">
             <!-- 카메라 스캔 탭 -->
             <div id="qr-panel-camera" class="qr-tabpanel" role="tabpanel" aria-labelledby="qr-tab-camera">
               <div class="qr-camera-frame" id="qr-camera-frame">
                 <video id="qr-video" class="qr-video" playsinline muted autoplay></video>
                 <div class="qr-guide-overlay" aria-hidden="true">
-                  <span class="qr-corner tl"></span>
-                  <span class="qr-corner tr"></span>
-                  <span class="qr-corner bl"></span>
-                  <span class="qr-corner br"></span>
+                  <div class="qr-guide-frame is-scanning" id="qr-guide-frame">
+                    <span class="qr-corner tl"></span>
+                    <span class="qr-corner tr"></span>
+                    <span class="qr-corner bl"></span>
+                    <span class="qr-corner br"></span>
+                  </div>
+                </div>
+                <div id="qr-camera-loading" class="qr-camera-loading hidden">
+                  <span>카메라 준비 중…</span>
                 </div>
                 <div id="qr-camera-error" class="qr-camera-error hidden" role="alert">
                   <p id="qr-camera-error-text" class="qr-camera-error-text"></p>
                   <div class="qr-camera-error-actions">
-                    <button type="button" class="qr-btn qr-btn-primary" id="btn-qr-err-manual">코드 입력</button>
                     <button type="button" class="qr-btn qr-btn-secondary" id="btn-qr-err-retry">다시 시도</button>
                   </div>
                 </div>
               </div>
               <p id="qr-camera-status" class="qr-status-text" aria-live="polite">카메라를 QR 코드에 비춰 주세요.</p>
-              <button type="button" class="qr-link-btn" id="btn-qr-switch-manual">카메라가 안 되나요? 숫자 코드 입력하기</button>
             </div>
 
             <!-- 코드 직접 입력 탭 -->
@@ -299,17 +312,23 @@
                 <button type="submit" class="qr-btn qr-btn-primary qr-submit-btn" id="btn-qr-submit">확인</button>
               </form>
             </div>
+
+            <!-- 통합 결과 화면 -->
+            <div id="qr-result-view" class="qr-result-view hidden" aria-live="polite">
+              <div class="qr-result-badge" id="qr-result-badge">새로 확인한 코드</div>
+              <h3 class="qr-result-title" id="qr-result-title"></h3>
+              <div class="qr-result-image-wrap hidden" id="qr-result-image-wrap">
+                <img id="qr-result-image" class="qr-result-image" alt="" />
+              </div>
+              <p class="qr-result-message" id="qr-result-message"></p>
+              <button type="button" class="qr-btn qr-btn-primary qr-result-ok-btn" id="btn-qr-result-ok">확인</button>
+            </div>
           </div>
 
-          <!-- 통합 결과 화면 -->
-          <div id="qr-result-view" class="qr-result-view hidden" aria-live="polite">
-            <div class="qr-result-badge" id="qr-result-badge">새로 확인한 코드</div>
-            <h3 class="qr-result-title" id="qr-result-title"></h3>
-            <div class="qr-result-image-wrap hidden" id="qr-result-image-wrap">
-              <img id="qr-result-image" class="qr-result-image" alt="" />
-            </div>
-            <p class="qr-result-message" id="qr-result-message"></p>
-            <button type="button" class="qr-btn qr-btn-primary qr-result-ok-btn" id="btn-qr-result-ok">확인</button>
+          <!-- 3. 하단 고정 구역 (스크롤 바깥, 항상 보임) -->
+          <div class="qr-modal-footer" id="qr-modal-footer">
+            <p class="qr-footer-hint" id="qr-footer-hint">카메라가 안 되나요? QR 아래의 숫자를 입력할 수 있어요.</p>
+            <button type="button" class="qr-mode-switch-btn" id="btn-qr-mode-switch"></button>
           </div>
         </div>
       `;
@@ -318,13 +337,18 @@
       this.overlay = overlay;
       this._cacheElements();
       this._bindEvents();
+      this._updateFooterForTab('camera', false);
     }
 
     _cacheElements() {
       const q = (id) => document.getElementById(id);
       this.contentEl = this.overlay.querySelector('.qr-modal-content');
       this.closeBtn = q('btn-close-qr');
-      this.mainView = q('qr-main-view');
+      this.tablistEl = q('qr-tablist');
+      this.middleEl = q('qr-modal-middle');
+      this.footerEl = q('qr-modal-footer');
+      this.footerHintEl = q('qr-footer-hint');
+      this.modeSwitchBtn = q('btn-qr-mode-switch');
       this.resultView = q('qr-result-view');
 
       this.tabCamera = q('qr-tab-camera');
@@ -333,12 +357,12 @@
       this.panelManual = q('qr-panel-manual');
 
       this.videoEl = q('qr-video');
+      this.guideFrame = q('qr-guide-frame');
+      this.cameraLoadingBox = q('qr-camera-loading');
       this.cameraStatus = q('qr-camera-status');
       this.cameraErrorBox = q('qr-camera-error');
       this.cameraErrorText = q('qr-camera-error-text');
-      this.btnErrManual = q('btn-qr-err-manual');
       this.btnErrRetry = q('btn-qr-err-retry');
-      this.btnSwitchManual = q('btn-qr-switch-manual');
 
       this.manualForm = q('qr-manual-form');
       this.codeInput = q('qr-code-input');
@@ -352,6 +376,30 @@
       this.resultImage = q('qr-result-image');
       this.resultMessage = q('qr-result-message');
       this.resultOkBtn = q('btn-qr-result-ok');
+    }
+
+    _updateFooterForTab(tab, isError) {
+      if (!this.modeSwitchBtn || !this.footerHintEl) return;
+      const isCamera = tab !== 'manual';
+      if (isCamera) {
+        this.footerHintEl.textContent = '카메라가 안 되나요? QR 아래의 숫자를 입력할 수 있어요.';
+        this.modeSwitchBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M4 5h4v4H4V5zm6 0h4v4h-4V5zm6 0h4v4h-4V5zM4 11h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zm-6 6h4v4h-4v-4z"/>
+          </svg>
+          <span>숫자로 입력하기</span>
+        `;
+        this.modeSwitchBtn.classList.toggle('is-primary-cta', !!isError);
+      } else {
+        this.footerHintEl.textContent = '카메라로 QR 코드를 바로 스캔할 수도 있어요.';
+        this.modeSwitchBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M9 4l-1.8 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+          </svg>
+          <span>카메라로 스캔하기</span>
+        `;
+        this.modeSwitchBtn.classList.remove('is-primary-cta');
+      }
     }
 
     _bindEvents() {
@@ -379,8 +427,10 @@
       this.tabCamera.addEventListener('keydown', handleTabKey);
       this.tabManual.addEventListener('keydown', handleTabKey);
 
-      this.btnSwitchManual.addEventListener('click', () => this.switchTab('manual'));
-      this.btnErrManual.addEventListener('click', () => this.switchTab('manual'));
+      this.modeSwitchBtn.addEventListener('click', () => {
+        const next = this._activeTab === 'camera' ? 'manual' : 'camera';
+        this.switchTab(next);
+      });
       this.btnErrRetry.addEventListener('click', () => this._startCamera());
 
       this.codeInput.addEventListener('input', () => {
@@ -435,11 +485,14 @@
       this._lastDecodedRaw = '';
       this._lastDecodedTs = 0;
 
-      this.mainView.classList.remove('hidden');
+      this.tablistEl.classList.remove('hidden');
+      this.footerEl.classList.remove('hidden');
+      this.contentEl.classList.remove('is-result-view');
       this.resultView.classList.add('hidden');
       this.codeInput.value = '';
       this._clearInputError();
       this._hideCameraError();
+      this._setCameraLoading(false);
 
       this.overlay.classList.remove('hidden');
 
@@ -507,6 +560,9 @@
 
       this.panelCamera.classList.toggle('hidden', !isCamera);
       this.panelManual.classList.toggle('hidden', isCamera);
+      this.contentEl.classList.toggle('is-camera-tab', isCamera);
+      this.contentEl.classList.toggle('is-manual-tab', !isCamera);
+      this._updateFooterForTab(target, false);
 
       if (isCamera) {
         this._startCamera();
@@ -591,20 +647,30 @@
       if (this.cameraStatus) this.cameraStatus.textContent = text;
     }
 
+    _setCameraLoading(loading) {
+      if (this.cameraLoadingBox) this.cameraLoadingBox.classList.toggle('hidden', !loading);
+    }
+
     _showCameraError(message) {
       this._stopCamera();
+      this._setCameraLoading(false);
       if (this.cameraErrorText) this.cameraErrorText.textContent = message;
       if (this.cameraErrorBox) this.cameraErrorBox.classList.remove('hidden');
-      this._setCameraStatus(message);
+      this._setCameraStatus('아래 버튼으로 숫자 코드를 입력해 주세요.');
+      this._updateFooterForTab('camera', true);
     }
 
     _hideCameraError() {
       if (this.cameraErrorBox) this.cameraErrorBox.classList.add('hidden');
+      if (this._activeTab === 'camera') {
+        this._updateFooterForTab('camera', false);
+      }
     }
 
     async _startCamera() {
       this._stopCamera();
       this._hideCameraError();
+      this._setCameraLoading(true);
 
       const sessionId = ++this._camSessionId;
 
@@ -615,7 +681,7 @@
         return;
       }
 
-      this._setCameraStatus('카메라를 준비하는 중이에요…');
+      this._setCameraStatus('카메라 준비 중…');
 
       let stream = null;
       try {
@@ -663,6 +729,7 @@
         return;
       }
 
+      this._setCameraLoading(false);
       this._setCameraStatus('카메라를 QR 코드에 비춰 주세요.');
 
       const ready = await this._prepareDecoder();
@@ -870,7 +937,11 @@
 
     _showResult(entry, isNew) {
       this._inResultView = true;
-      this.mainView.classList.add('hidden');
+      this.tablistEl.classList.add('hidden');
+      this.panelCamera.classList.add('hidden');
+      this.panelManual.classList.add('hidden');
+      this.footerEl.classList.add('hidden');
+      this.contentEl.classList.add('is-result-view');
       this.resultView.classList.remove('hidden');
 
       this.resultBadge.textContent = isNew ? '새로 확인한 코드' : '이미 확인한 코드예요.';

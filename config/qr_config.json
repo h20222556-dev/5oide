@@ -3,5 +3,7 @@
   "QR_PREFIX": "CCDATE:",
   "QR_BUTTON_ENABLED": true,
   "QR_BUTTON_SCREENS": ["title", "game"],
-  "QR_STORAGE_KEY": "qrScannedCodes"
+  "QR_STORAGE_KEY": "qrScannedCodes",
+  "QR_CAMERA_MAX_PX": 360,
+  "QR_CAMERA_MIN_PX": 200
 }

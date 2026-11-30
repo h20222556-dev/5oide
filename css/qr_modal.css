@@ -1,6 +1,6 @@
 /* ============================================================
    춘천에서 5명의 이상한 데이트(오이데) — css/qr_modal.css
-   QR 스캔 / 코드 입력 / 결과 모달 (저장 창·확인 팝업 디자인 토큰 공유)
+   QR 스캔 / 코드 입력 / 결과 모달 (3구역 고정 레이아웃 + 환경별 반응형)
    ============================================================ */
 
 .qr-modal-overlay {
@@ -12,16 +12,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: max(12px, env(safe-area-inset-top, 0px))
-           max(12px, env(safe-area-inset-right, 0px))
-           max(12px, env(safe-area-inset-bottom, 0px))
-           max(12px, env(safe-area-inset-left, 0px));
+  padding: max(8px, env(safe-area-inset-top, 0px))
+           max(10px, env(safe-area-inset-right, 0px))
+           max(8px, env(safe-area-inset-bottom, 0px))
+           max(10px, env(safe-area-inset-left, 0px));
   box-sizing: border-box;
 }
 
-.qr-modal-card {
-  width: min(480px, 94vw);
-  max-height: min(88vh, 88dvh);
+.qr-modal-overlay.hidden {
+  display: none !important;
+}
+
+/* ─── 모달 카드: 상단(고정) / 가운데(스크롤) / 하단(고정) ─── */
+.qr-modal-content {
+  width: 480px;
+  max-width: 94vw;
+  max-height: min(92vh, 720px);
+  max-height: min(92svh, 720px);
   background: linear-gradient(180deg, var(--ivory) 0%, #FAF5FD 100%);
   border: var(--ui-border-width) solid var(--pink-main);
   border-radius: var(--ui-radius-lg);
@@ -30,36 +37,48 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  padding: 0;
   box-sizing: border-box;
+}
+
+/* 1. 상단 고정 구역 (제목, 닫기, 탭) */
+.qr-modal-top {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .qr-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px 12px;
+  padding: 12px 18px 10px;
   border-bottom: 1px solid rgba(244, 169, 196, 0.55);
-  flex-shrink: 0;
+  margin-bottom: 0;
 }
 
-.qr-modal-title {
+.qr-modal-header h2 {
   font-family: var(--font-title);
-  font-size: 1.18rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--plum);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
+  margin: 0;
 }
 
 .qr-modal-close {
   width: 44px;
   height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   background: var(--lavender-soft);
   color: var(--plum);
-  border: var(--ui-border-width) solid rgba(185, 168, 226, 0.6);
+  border: var(--ui-border-width) solid rgba(185, 168, 226, 0.65);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -71,23 +90,21 @@
   outline-offset: 2px;
 }
 
-/* 탭 바 */
 .qr-tablist {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding: 12px 20px 0;
-  flex-shrink: 0;
+  padding: 10px 18px 0;
 }
 
 .qr-tab-btn {
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border-radius: var(--ui-radius-sm);
   background: var(--lavender-soft);
   color: var(--plum);
   border: var(--ui-border-width) solid rgba(185, 168, 226, 0.65);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
@@ -100,45 +117,71 @@
 }
 
 .qr-tab-btn:focus-visible {
-  outline: 3px solid var(--plum);
+  outline: 2.5px solid var(--plum);
   outline-offset: 2px;
 }
 
-/* 모달 본문 (키패드 올라와도 내부 스크롤) */
-.qr-modal-body {
-  flex: 1;
+/* 2. 가운데 가변 구역 (필요 시 이 구역 안에서만 스크롤) */
+.qr-modal-middle {
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 16px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
 }
 
 .qr-tabpanel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
 }
 
-/* 카메라 스캔 영역 (4:3 고정 비율, 영상 좌우 반전 금지) */
-.qr-video-box {
+.qr-tabpanel.hidden {
+  display: none !important;
+}
+
+/* ─── 카메라 정사각형 래퍼 (영상 원본 크기가 레이아웃을 키우지 않도록 절대 배치) ─── */
+.qr-camera-frame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  width: min(
+    100%,
+    max(
+      var(--qr-camera-min, 200px),
+      min(var(--qr-camera-max, 360px), calc(100vh - 340px))
+    )
+  );
+  width: min(
+    100%,
+    max(
+      var(--qr-camera-min, 200px),
+      min(var(--qr-camera-max, 360px), calc(100svh - 340px))
+    )
+  );
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   border-radius: var(--ui-radius-md);
   overflow: hidden;
-  background: #1c1624;
+  background: #1C1624;
   border: var(--ui-border-width) solid var(--pink-main);
+  margin-inline: auto;
 }
 
-.qr-video-el {
+.qr-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: none; /* 좌우 반전 금지 */
 }
 
-/* 스캔 안내 사각형 네 모서리 */
-.qr-scan-guide {
+/* 스캔 안내 사각형 (래퍼 크기에 비례하여 자동 축소) */
+.qr-guide-overlay {
   position: absolute;
   inset: 0;
   display: flex;
@@ -147,85 +190,83 @@
   pointer-events: none;
 }
 
-.qr-scan-frame {
+.qr-guide-frame {
   position: relative;
-  width: 58%;
-  aspect-ratio: 1 / 1;
-  max-height: 76%;
-  box-shadow: 0 0 0 9999px rgba(18, 12, 24, 0.42);
+  width: 64%;
+  height: 64%;
+  box-shadow: 0 0 0 9999px rgba(18, 12, 24, 0.36);
   border-radius: 12px;
 }
 
 .qr-corner {
   position: absolute;
-  width: 24px;
-  height: 24px;
+  width: clamp(16px, 12%, 26px);
+  height: clamp(16px, 12%, 26px);
   border-color: var(--pink-main);
   border-style: solid;
 }
 
-.qr-corner.tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; border-top-left-radius: 10px; }
-.qr-corner.tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; border-top-right-radius: 10px; }
-.qr-corner.bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; border-bottom-left-radius: 10px; }
-.qr-corner.br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; border-bottom-right-radius: 10px; }
+.qr-corner.tl { top: -2px; left: -2px; border-width: 3.5px 0 0 3.5px; border-top-left-radius: 9px; }
+.qr-corner.tr { top: -2px; right: -2px; border-width: 3.5px 3.5px 0 0; border-top-right-radius: 9px; }
+.qr-corner.bl { bottom: -2px; left: -2px; border-width: 0 0 3.5px 3.5px; border-bottom-left-radius: 9px; }
+.qr-corner.br { bottom: -2px; right: -2px; border-width: 0 3.5px 3.5px 0; border-bottom-right-radius: 9px; }
 
 @keyframes qrScanPulse {
   0%, 100% { transform: scale(1); opacity: 0.92; }
   50%      { transform: scale(1.03); opacity: 1; }
 }
 
-.qr-scan-frame.is-scanning {
+.qr-guide-frame.is-scanning {
   animation: qrScanPulse 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .qr-scan-frame.is-scanning {
+  .qr-guide-frame.is-scanning {
     animation: none !important;
     transform: none !important;
   }
 }
 
-.qr-scan-hint {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  text-align: center;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #FFFDFB;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-  pointer-events: none;
-  word-break: keep-all;
-}
-
-.qr-status-live {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--plum);
-  text-align: center;
-  min-height: 1.4em;
-  word-break: keep-all;
-}
-
-/* 카메라 오류 안내 카드 */
+/* 카메라 준비 중 & 오류 상태 (카메라 상자 내부 동일 크기 표시 -> 출렁임 방지) */
+.qr-camera-loading,
 .qr-camera-error {
-  padding: 16px;
-  border-radius: var(--ui-radius-md);
-  background: var(--pink-soft);
-  border: var(--ui-border-width) solid var(--pink-main);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 12px;
+  padding: 16px;
   text-align: center;
+  box-sizing: border-box;
 }
 
-.qr-camera-error-msg {
+.qr-camera-loading {
+  background: rgba(28, 22, 36, 0.88);
+  color: #FFFDFB;
   font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.qr-camera-error {
+  background: var(--pink-soft);
+  color: var(--plum);
+}
+
+.qr-camera-loading.hidden,
+.qr-camera-error.hidden {
+  display: none !important;
+}
+
+.qr-camera-error-text {
+  font-size: clamp(13px, 3.2vw, 14.5px);
   font-weight: 700;
   color: var(--plum);
   line-height: 1.5;
   word-break: keep-all;
+  margin: 0;
 }
 
 .qr-camera-error-actions {
@@ -235,49 +276,145 @@
   flex-wrap: wrap;
 }
 
-/* 하단 코드 입력 유도 배너 */
-.qr-switch-banner {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 14px;
-  border-radius: var(--ui-radius-sm);
-  background: var(--lavender-soft);
-  border: var(--ui-border-width) solid var(--lavender);
-  color: var(--plum);
-  font-size: 0.86rem;
+.qr-status-text {
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.45;
+  color: var(--plum);
   text-align: center;
+  line-height: 1.4;
+  min-height: 1.4em;
   word-break: keep-all;
+  margin: 0;
 }
 
-.qr-switch-banner strong {
-  font-weight: 800;
-  text-decoration: underline;
+/* 3. 하단 고정 구역 (스크롤 바깥, 항상 표시) */
+.qr-modal-footer {
+  flex-shrink: 0;
+  padding: 10px 18px max(12px, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(244, 169, 196, 0.45);
+  background: rgba(255, 253, 251, 0.96);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
-.qr-switch-banner:hover {
+.qr-modal-footer.hidden {
+  display: none !important;
+}
+
+.qr-footer-hint {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-violet-text); /* #6B6178 on #FFFDFB = 5.7:1 >= 4.5:1 */
+  text-align: center;
+  line-height: 1.35;
+  word-break: keep-all;
+  margin: 0;
+}
+
+.qr-mode-switch-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: var(--ui-radius-sm);
+  background: var(--lavender-soft); /* #EEE9FA */
+  border: var(--ui-border-width) solid var(--lavender); /* #B9A8E2 */
+  color: var(--plum); /* #70435F on #EEE9FA = 7.12:1 >= 4.5:1 */
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.qr-mode-switch-btn:hover {
   background: #E2D9F6;
 }
 
-/* 코드 입력 탭 */
+.qr-mode-switch-btn:focus-visible {
+  outline: 2.5px solid var(--plum);
+  outline-offset: 2px;
+}
+
+/* 카메라 오류 시 하단 버튼을 눈에 띄는 주요(핑크) 버튼 스타일로 강조 */
+.qr-mode-switch-btn.is-primary-cta {
+  background: var(--pink-tag-bg); /* #F8C9DA */
+  border-color: var(--pink-main); /* #F4A9C4 */
+  color: var(--plum); /* #70435F on #F8C9DA = 5.20:1 >= 4.5:1 */
+  box-shadow: 0 4px 12px rgba(244, 169, 196, 0.45);
+}
+
+.qr-mode-switch-btn.is-primary-cta:hover {
+  background: var(--pink-main);
+  color: var(--plum-dark);
+}
+
+/* 공용 버튼 */
+.qr-btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--ui-radius-sm);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.qr-btn-primary {
+  background: var(--pink-tag-bg);
+  border: var(--ui-border-width) solid var(--pink-main);
+  color: var(--plum);
+}
+
+.qr-btn-primary:hover {
+  background: var(--pink-main);
+  color: var(--plum-dark);
+}
+
+.qr-btn-secondary {
+  background: var(--ivory);
+  border: var(--ui-border-width) solid var(--lavender);
+  color: var(--plum);
+}
+
+.qr-btn-secondary:hover {
+  background: var(--lavender-soft);
+}
+
+.qr-btn:focus-visible {
+  outline: 2.5px solid var(--plum);
+  outline-offset: 2px;
+}
+
+/* ─── 코드 입력 탭 ─── */
+.qr-manual-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 0;
+}
+
 .qr-input-label {
-  font-size: 0.95rem;
+  font-size: 15px;
   font-weight: 800;
   color: var(--plum);
 }
 
 .qr-code-input {
   width: 100%;
-  min-height: 52px;
-  padding: 12px 16px;
+  min-height: 50px;
+  padding: 10px 14px;
   border-radius: var(--ui-radius-sm);
   border: var(--ui-border-width) solid var(--lavender);
   background: var(--ivory);
   color: var(--plum);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-align: center;
   box-sizing: border-box;
 }
@@ -288,13 +425,6 @@
   box-shadow: 0 0 0 3px rgba(244, 169, 196, 0.42);
 }
 
-.qr-input-hint {
-  font-size: 0.82rem;
-  color: var(--gray-violet-text);
-  line-height: 1.45;
-  word-break: keep-all;
-}
-
 .qr-input-error {
   display: flex;
   align-items: center;
@@ -303,11 +433,15 @@
   border-radius: var(--ui-radius-sm);
   background: var(--pink-soft);
   border: 1px solid var(--pink-main);
-  color: var(--plum);
-  font-size: 0.88rem;
+  color: var(--plum); /* #70435F (빨간색 미사용) */
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
   word-break: keep-all;
+}
+
+.qr-input-error.hidden {
+  display: none !important;
 }
 
 .qr-input-error svg {
@@ -320,47 +454,58 @@
   min-height: 48px;
 }
 
-/* 결과 화면 */
+/* ─── 통합 결과 화면 ─── */
 .qr-result-view {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-align: center;
+}
+
+.qr-result-view.hidden {
+  display: none !important;
 }
 
 .qr-result-badge {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 13px;
   font-weight: 800;
-}
-
-.qr-result-badge.is-new {
   background: var(--pink-tag-bg);
   color: var(--plum);
   border: 1px solid var(--pink-main);
 }
 
-.qr-result-badge.is-seen {
+.qr-result-badge.is-repeat {
   background: var(--lavender-soft);
   color: var(--gray-violet-text);
-  border: 1px solid var(--lavender);
+  border-color: var(--lavender);
 }
 
 .qr-result-title {
   font-family: var(--font-title);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--plum);
   line-height: 1.4;
   word-break: keep-all;
+  margin: 0;
+}
+
+.qr-result-image-wrap {
+  width: 100%;
+}
+
+.qr-result-image-wrap.hidden {
+  display: none !important;
 }
 
 .qr-result-image {
   width: 100%;
-  max-height: 210px;
+  max-height: 200px;
   object-fit: cover;
   border-radius: var(--ui-radius-md);
   border: var(--ui-border-width) solid var(--pink-main);
@@ -368,8 +513,8 @@
 }
 
 .qr-result-message {
-  font-size: 0.96rem;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--plum);
   word-break: keep-all;
   white-space: pre-line;
@@ -377,8 +522,9 @@
   width: 100%;
   padding: 12px 14px;
   border-radius: var(--ui-radius-sm);
-  background: rgba(255, 253, 251, 0.9);
+  background: rgba(255, 253, 251, 0.92);
   border: 1px solid rgba(185, 168, 226, 0.45);
+  margin: 0;
 }
 
 .qr-result-ok-btn {
@@ -386,33 +532,179 @@
   min-height: 48px;
 }
 
-@media (max-width: 768px), (orientation: portrait) {
-  .qr-modal-card {
-    width: 94vw;
-    max-height: 90dvh;
-  }
+/* ============================================================
+   환경별 반응형 크기 사양
+   ============================================================ */
 
-  .qr-modal-header {
-    padding: 14px 16px 10px;
-  }
-
-  .qr-tablist {
-    padding: 10px 16px 0;
-  }
-
-  .qr-modal-body {
-    padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+/* 1. 태블릿 (폭 601px ~ 1023px, 세로형) */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .qr-modal-content {
+    width: 440px;
+    max-height: min(92vh, 720px);
+    max-height: min(92svh, 720px);
   }
 }
 
-@media (max-height: 500px) and (orientation: landscape) {
-  .qr-modal-card {
-    max-height: 94dvh;
+/* 2. 휴대폰 세로 (폭 600px 이하) */
+@media (max-width: 600px) {
+  .qr-modal-content {
+    width: min(94vw, 420px);
+    max-height: 92vh;
+    max-height: 92svh;
   }
 
-  .qr-video-box {
-    max-height: 46dvh;
-    width: auto;
-    margin-inline: auto;
+  .qr-modal-header {
+    padding: 10px 14px 8px;
+  }
+
+  .qr-tablist {
+    padding: 8px 14px 0;
+  }
+
+  .qr-modal-middle {
+    padding: 10px 14px;
+  }
+
+  .qr-modal-footer {
+    padding: 8px 14px max(10px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .qr-camera-frame {
+    width: min(
+      100%,
+      max(
+        var(--qr-camera-min, 200px),
+        min(320px, calc(100vh - 330px))
+      )
+    );
+    width: min(
+      100%,
+      max(
+        var(--qr-camera-min, 200px),
+        min(320px, calc(100svh - 330px))
+      )
+    );
+  }
+}
+
+/* 3. 휴대폰 가로 및 낮은 뷰포트 (높이 500px 이하: 가로 두 열 배치, 브라우저 150~200% 확대 포함) */
+@media (max-height: 500px) {
+  .qr-modal-overlay {
+    padding: max(4px, env(safe-area-inset-top, 0px))
+             max(8px, env(safe-area-inset-right, 0px))
+             max(4px, env(safe-area-inset-bottom, 0px))
+             max(8px, env(safe-area-inset-left, 0px));
+  }
+
+  .qr-modal-content {
+    width: min(96vw, 760px);
+    max-height: 96vh;
+    max-height: 96svh;
+  }
+
+  /* 카메라 탭 활성 시 가로 두 열: 왼쪽 카메라 / 오른쪽 제목·탭·안내·버튼 */
+  .qr-modal-content.is-camera-tab:not(.is-result-view) {
+    display: grid;
+    grid-template-columns: auto minmax(220px, 1fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 14px;
+    padding: 10px 14px max(10px, env(safe-area-inset-bottom, 0px));
+    align-items: stretch;
+  }
+
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-modal-top {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-modal-header {
+    padding: 0 0 6px;
+  }
+
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-tablist {
+    padding: 6px 0 0;
+  }
+
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-tab-btn {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13.5px;
+  }
+
+  /* 가운데 영역의 자식들을 그리드 항목으로 배치하기 위해 display: contents 사용 */
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-modal-middle,
+  .qr-modal-content.is-camera-tab:not(.is-result-view) #qr-panel-camera {
+    display: contents;
+  }
+
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-camera-frame {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    align-self: center;
+    justify-self: center;
+    width: clamp(160px, calc(100vh - 110px), 260px);
+    width: clamp(160px, calc(100svh - 110px), 260px);
+    margin: 0;
+  }
+
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-status-text {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    text-align: left;
+    font-size: 13.5px;
+    padding: 4px 0;
+  }
+
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-modal-footer {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 8px 0 0;
+    border-top: 1px solid rgba(244, 169, 196, 0.45);
+    background: transparent;
+  }
+
+  .qr-modal-content.is-camera-tab:not(.is-result-view) .qr-footer-hint {
+    text-align: left;
+    font-size: 13px;
+  }
+
+  /* 코드 입력 탭 / 결과 화면에서는 컴팩트 세로 배치 */
+  .qr-modal-content.is-manual-tab .qr-modal-header,
+  .qr-modal-content.is-result-view .qr-modal-header {
+    padding: 8px 14px 6px;
+  }
+
+  .qr-modal-content.is-manual-tab .qr-tablist {
+    padding: 6px 14px 0;
+  }
+
+  .qr-modal-content.is-manual-tab .qr-tab-btn {
+    min-height: 38px;
+    padding: 6px 10px;
+  }
+
+  .qr-modal-content.is-manual-tab .qr-modal-middle {
+    padding: 8px 14px;
+  }
+
+  .qr-modal-content.is-manual-tab .qr-manual-form {
+    gap: 8px;
+    padding: 0;
+  }
+
+  .qr-modal-content.is-manual-tab .qr-code-input {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 1.1rem;
+  }
+
+  .qr-modal-content.is-manual-tab .qr-modal-footer {
+    padding: 6px 14px max(8px, env(safe-area-inset-bottom, 0px));
+    gap: 4px;
+  }
+
+  .qr-modal-content.is-manual-tab .qr-footer-hint {
+    display: none;
   }
 }
