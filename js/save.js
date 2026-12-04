@@ -131,6 +131,12 @@ class SaveManager {
       day2Visited: [...(gameState.day2Visited || [])],
       day2Target: gameState.day2Target || null,
       busChoice: gameState.busChoice || null,
+      activeChoiceOrder: (gameState.activeChoiceOrder && Array.isArray(gameState.activeChoiceOrder.optionIds))
+        ? {
+            choiceId: gameState.activeChoiceOrder.choiceId,
+            optionIds: [...gameState.activeChoiceOrder.optionIds],
+          }
+        : null,
       revealedSpeakers: Array.isArray(gameState.revealedSpeakers)
         ? gameState.revealedSpeakers
         : Array.from(gameState.revealedSpeakers || []),

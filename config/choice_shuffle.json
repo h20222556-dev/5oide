@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "seed": null,
+  "excludeChoiceIds": [
+    "place_1",
+    "day1_remaining_place",
+    "day2_contact_select",
+    "bus_seat",
+    "day3_place_select",
+    "final_choice",
+    "bokkeumbap_final",
+    "ending_return_title"
+  ],
+  "excludeKinds": [
+    "place_select",
+    "contact_select",
+    "seat_select",
+    "final_choice",
+    "ending_action"
+  ]
+}

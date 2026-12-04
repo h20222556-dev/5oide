@@ -201,17 +201,22 @@ async function runPlaythrough({ gender = 'male', seat = 'dakgalbi', day2Idx = 0,
       }
 
       // Day 1~2 대화 속 2지선다 / Day 2 마지막 2지선다 / Day 3 버스 2지선다 / Day 3 남이섬 2지선다
+      // (반응형 선택지 셔플이 켜져 있으므로 원본 보기 인덱스 _origIdx 기준으로 테스트 전략 선택)
+      const pickOrigIdx = (wantedOrigIdx) => {
+        const found = lastChoices.opts.findIndex(o => o._origIdx === wantedOrigIdx);
+        return found >= 0 ? found : wantedOrigIdx;
+      };
       if (sid === 's03_lego' || sid === 's03_skywalk' || sid === 's03_myeongdong') {
         const getVal = o => Object.values(o.effects?.like || {})[0] || 0;
         const highIdx = lastChoices.opts.findIndex(o => getVal(o) > 0);
         const lowIdx = lastChoices.opts.findIndex(o => getVal(o) <= 0);
         lastChoices.onSelect(day2Idx === 0 ? highIdx : lowIdx);
       } else if (sid.startsWith('s07_') && sid !== 's07_day2') {
-        lastChoices.onSelect(day2Idx);
+        lastChoices.onSelect(pickOrigIdx(day2Idx));
       } else if (sid.startsWith('s10_bus_')) {
-        lastChoices.onSelect(busIdx);
+        lastChoices.onSelect(pickOrigIdx(busIdx));
       } else if (sid.startsWith('s11_')) {
-        lastChoices.onSelect(islandIdx);
+        lastChoices.onSelect(pickOrigIdx(islandIdx));
       } else {
         lastChoices.onSelect(0);
       }
@@ -324,7 +329,8 @@ async function runPlaythrough({ gender = 'male', seat = 'dakgalbi', day2Idx = 0,
         if (eng.state.choiceActive && ch) {
           if (!picked) {
             picked = true;
-            ch.onSel(optIdx);
+            const dispIdx = ch.opts.findIndex(o => o._origIdx === optIdx);
+            ch.onSel(dispIdx >= 0 ? dispIdx : optIdx);
           } else {
             break; // Day 2 두 번째 선택지(고민 2지선다) 도달 시 종료
           }
