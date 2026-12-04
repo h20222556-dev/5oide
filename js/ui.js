@@ -257,6 +257,19 @@ class UIController {
         if (this.confirmPopup?.isOpen() || this._saveModalOpen || this._settingsModalOpen || this._galleryModalOpen) return;
         e.preventDefault();
         this._handleAdvanceDialogue();
+        return;
+      }
+
+      // 선택지가 떠 있을 때 숫자키(1~9)는 화면에 보이는 순서 기준으로 동작
+      if (this._choicesActive && /^Digit[1-9]$/.test(e.code)) {
+        if (this.confirmPopup?.isOpen() || this._saveModalOpen || this._settingsModalOpen || this._galleryModalOpen) return;
+        const pos = Number(e.code.replace('Digit', '')) - 1;
+        const btns = document.querySelectorAll('#choices-container .choice-btn');
+        const targetBtn = btns[pos];
+        if (targetBtn && !targetBtn.disabled) {
+          e.preventDefault();
+          targetBtn.click();
+        }
       }
     });
 

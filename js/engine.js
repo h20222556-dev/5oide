@@ -58,6 +58,11 @@ class GameEngine {
     this._autoTimer = null;
     this._currentBgKey = null;
     this._currentSprites = [];
+    this.choiceShuffleConfig = { enabled: true, seed: null, excludeChoiceIds: [], excludeKinds: [] };
+    this._pendingRestoredChoiceOrder = null;
+    this._shuffleRng = null;
+    this._shuffleSeedUsed = null;
+    this.state.activeChoiceOrder = null;
   }
 
   get isAuto() { return this.state.isAuto; }
@@ -99,8 +104,8 @@ class GameEngine {
   setAchievedEndings() {}
 
   async init() {
-    // 1. config 및 에셋 매니페스트, 배경 설정 병렬 로드
-    const [cfg, scale, chars, manifest, bgConfig] = await Promise.all([
+    // 1. config 및 에셋 매니페스트, 배경 설정, 선택지 셔플 설정 병렬 로드
+    const [cfg, scale, chars, manifest, bgConfig, shuffleConfig] = await Promise.all([
       loadJSON('config/game_config.json'),
       loadJSON('config/score_scale.json'),
       loadJSON('config/characters.json'),
@@ -112,12 +117,23 @@ class GameEngine {
         console.warn('[GameEngine] backgrounds.json 로드 실패:', err);
         return null;
       }),
+      loadJSON('config/choice_shuffle.json').catch(err => {
+        console.warn('[GameEngine] choice_shuffle.json 로드 실패, 기본값 사용:', err);
+        return null;
+      }),
     ]);
     this.config = cfg;
     this.scoreScale = scale;
     this.charactersAll = chars;
     this.assetManifest = manifest;
     this.backgroundsConfig = bgConfig;
+    if (shuffleConfig && typeof shuffleConfig === 'object') {
+      this.choiceShuffleConfig = Object.assign(
+        { enabled: true, seed: null, excludeChoiceIds: [], excludeKinds: [] },
+        shuffleConfig
+      );
+    }
+    this._resetShuffleRng();
 
     if (this.renderer) {
       if (this.assetManifest && typeof this.renderer.setAssetManifest === 'function') {
@@ -284,6 +300,12 @@ class GameEngine {
       day2Visited: [...this.state.day2Visited],
       day2Target: this.state.day2Target,
       busChoice: this.state.busChoice,
+      activeChoiceOrder: (this.state.choiceActive && this.state.activeChoiceOrder)
+        ? {
+            choiceId: this.state.activeChoiceOrder.choiceId,
+            optionIds: [...this.state.activeChoiceOrder.optionIds],
+          }
+        : null,
       seenDialogues: [...this.state.seenDialogues],
       settings: { ...this.settings },
     };
@@ -317,6 +339,13 @@ class GameEngine {
     this.state.isSkip = false;
     this.state.isTyping = false;
     this.state.choiceActive = false;
+    this.state.activeChoiceOrder = null;
+    this._pendingRestoredChoiceOrder = (saved.activeChoiceOrder && typeof saved.activeChoiceOrder === 'object' && Array.isArray(saved.activeChoiceOrder.optionIds))
+      ? {
+          choiceId: saved.activeChoiceOrder.choiceId,
+          optionIds: [...saved.activeChoiceOrder.optionIds],
+        }
+      : null;
     this.state.isTransitioning = false;
 
     if (this.renderer && typeof this.renderer.clearDayTransition === 'function') {
@@ -372,6 +401,7 @@ class GameEngine {
     this.state.sceneId = sceneId;
     this.state.dialogueIndex = startDialogueIndex;
     this.state.choiceActive = false;
+    this.state.activeChoiceOrder = null;
     if (sceneId !== '__followup__') this._inlineChoice = null;
     this._stopAutoTimer();
     this._currentBgKey = this._resolveBgKey(scene.background, scene.overlay || null);
@@ -456,7 +486,10 @@ class GameEngine {
     // 인라인 선택지 (대사 흐름 중간에 표시 -> 고른 응답만 재생 -> 합류/공통 대사로 계속)
     if (d && d.type === 'choice') {
       this._inlineChoice = { sceneId: this.state.sceneId, nextIndex: this.state.dialogueIndex + 1 };
-      this._presentChoices(d.question, d.options);
+      this._presentChoices(d.question, d.options, {
+        choiceId: d.id || `${this.state.sceneId}::inline_${this.state.dialogueIndex}`,
+        choiceKind: 'reactive',
+      });
       return;
     }
 
@@ -771,7 +804,7 @@ class GameEngine {
       const endLabel = scene.endingTitle ? `엔딩: ${scene.endingTitle}` : '이야기가 마무리되었습니다.';
       this._presentChoices(endLabel, [
         { text: '타이틀 화면으로 돌아가기', next: '__TITLE__' }
-      ], { isEndingTitle: true });
+      ], { isEndingTitle: true, choiceId: 'ending_return_title', choiceKind: 'ending_action' });
       return;
     }
 
@@ -782,7 +815,11 @@ class GameEngine {
         const placeImgMap = { lego: 'bg_legoland', skywalk: 'bg_skywalk', myeongdong: 'bg_dakgalbi_alley' };
         opts = opts.map(o => ({ ...o, imageKey: placeImgMap[o.placeKey] || null }));
       }
-      this._presentChoices(scene.choices.question, opts);
+      const cid = scene.choices.id || `${scene.id}::scene_choices`;
+      const cKind = cid === 'place_1'
+        ? 'place_select'
+        : (cid === 'bus_seat' ? 'seat_select' : (cid === 'bokkeumbap_final' ? 'final_choice' : 'reactive'));
+      this._presentChoices(scene.choices.question, opts, { choiceId: cid, choiceKind: cKind });
       return;
     }
 
@@ -832,7 +869,7 @@ class GameEngine {
       return;
     }
 
-    this._presentChoices('다음 장소 선택', available);
+    this._presentChoices('다음 장소 선택', available, { choiceId: 'day1_remaining_place', choiceKind: 'place_select' });
   }
 
   _presentDay1PlaceChoices(choiceObj) {
@@ -843,7 +880,7 @@ class GameEngine {
     ];
 
     const available = allPlaces.filter(p => !this.state.day1Visited.includes(p.key));
-    this._presentChoices(choiceObj?.question || "다음은! 여기다.", available);
+    this._presentChoices(choiceObj?.question || "다음은! 여기다.", available, { choiceId: 'day1_remaining_place', choiceKind: 'place_select' });
   }
 
   // ─── DAY 전환 연출 (입력 잠금은 연출 중에만, 종료/안전장치로 반드시 해제) ───
@@ -883,7 +920,7 @@ class GameEngine {
     if (remain.length === 0) { this.goToScene('s11_1_arrive'); return; }
     const prompts = seatScene?.seatPrompts || {};
     const promptText = visited.length === 0 ? (prompts.first || '') : (prompts.revisit || '');
-    this._presentChoices(promptText, remain, { isNarration: true });
+    this._presentChoices(promptText, remain, { isNarration: true, choiceId: 'bus_seat', choiceKind: 'seat_select' });
   }
 
   // ─── Day 3: #11-2 남이섬 장소 선택 (본 이벤트 사라짐, 마지막 하나는 자동 진행) ───
@@ -914,7 +951,7 @@ class GameEngine {
       effectDesc: '',
       effects: null,
       followUp: [],
-    })));
+    })), { choiceId: 'day3_place_select', choiceKind: 'place_select' });
   }
 
   // ─── Day 3: #13 노을 (호감도 1위 캐릭터 한 줄, 동점이면 마지막으로 본 이벤트 캐릭터) ───
@@ -1031,7 +1068,7 @@ class GameEngine {
       ? '누구에게 먼저 연락해볼까?'
       : '';
 
-    this._presentChoices(question, options);
+    this._presentChoices(question, options, { choiceId: 'day2_contact_select', choiceKind: 'contact_select' });
   }
 
   // ─── #12 춘천 선착장 해질녘 판정 (기준치 8점, 세 명 모두 미달일 때만 볶음밥 등장) ───
@@ -1109,7 +1146,92 @@ class GameEngine {
       next: 'ending_alone',
     });
 
-    this._presentChoices('당신의 마지막 마음을 전할 상대를 선택하세요.', options);
+    this._presentChoices('당신의 마지막 마음을 전할 상대를 선택하세요.', options, { choiceId: 'final_choice', choiceKind: 'final_choice' });
+  }
+
+  // ─── 선택지 셔플(Fisher–Yates) 및 순서 관리 ────────────────────────────────
+
+  _resetShuffleRng() {
+    const seed = this.choiceShuffleConfig ? this.choiceShuffleConfig.seed : null;
+    this._shuffleSeedUsed = seed;
+    if (seed === null || seed === undefined || seed === '') {
+      this._shuffleRng = null;
+      return;
+    }
+    // 문자열 또는 숫자 시드를 32비트 정수 시드로 변환 (Mulberry32)
+    let h = 2166136261 >>> 0;
+    const str = String(seed);
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    let state = h >>> 0;
+    this._shuffleRng = () => {
+      state = (state + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  _nextShuffleRandom() {
+    const curSeed = this.choiceShuffleConfig ? this.choiceShuffleConfig.seed : null;
+    if (curSeed !== this._shuffleSeedUsed) {
+      this._resetShuffleRng();
+    }
+    return this._shuffleRng ? this._shuffleRng() : Math.random();
+  }
+
+  _fisherYatesShuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(this._nextShuffleRandom() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  _shouldShuffleChoice(choiceId, choiceKind, options) {
+    if (!Array.isArray(options) || options.length < 2) return false;
+    const cfg = this.choiceShuffleConfig || {};
+    if (cfg.enabled === false) return false;
+    const exIds = Array.isArray(cfg.excludeChoiceIds) ? cfg.excludeChoiceIds : [];
+    const exKinds = Array.isArray(cfg.excludeKinds) ? cfg.excludeKinds : [];
+    if (choiceId && exIds.includes(choiceId)) return false;
+    if (choiceKind && exKinds.includes(choiceKind)) return false;
+    return true;
+  }
+
+  _resolveChoiceOrder(choiceId, choiceKind, normalizedOptions) {
+    const pending = this._pendingRestoredChoiceOrder;
+    this._pendingRestoredChoiceOrder = null;
+
+    if (
+      pending &&
+      pending.choiceId === choiceId &&
+      Array.isArray(pending.optionIds) &&
+      pending.optionIds.length === normalizedOptions.length
+    ) {
+      const byId = new Map(normalizedOptions.map(o => [o._optId, o]));
+      const restored = [];
+      const seen = new Set();
+      for (const id of pending.optionIds) {
+        if (byId.has(id) && !seen.has(id)) {
+          restored.push(byId.get(id));
+          seen.add(id);
+        }
+      }
+      if (restored.length === normalizedOptions.length) {
+        return restored;
+      }
+    }
+
+    if (this._shouldShuffleChoice(choiceId, choiceKind, normalizedOptions)) {
+      return this._fisherYatesShuffle(normalizedOptions);
+    }
+    return normalizedOptions.slice();
   }
 
   // ─── 선택지 팝업 및 선택 처리 ──────────────────────────────────────────────
@@ -1118,6 +1240,25 @@ class GameEngine {
     this.state.choiceActive = true;
     this._stopAutoTimer();
     this.state.isSkip = false;
+
+    const choiceId = choiceOpts.choiceId || `${this.state.sceneId || 'scene'}::choice_${this.state.dialogueIndex || 0}`;
+    const choiceKind = choiceOpts.choiceKind || 'reactive';
+
+    // 각 보기에 안정적인 런타임 ID 부여 (원본 data/ 파일 수정 없음)
+    const normalizedOptions = (options || []).map((opt, origIdx) => ({
+      ...opt,
+      _optId: String(opt.id || opt.key || opt.charId || opt.placeKey || `opt_${origIdx}`),
+      _origIdx: origIdx,
+    }));
+
+    const orderedOptions = this._resolveChoiceOrder(choiceId, choiceKind, normalizedOptions);
+    this.state.activeChoiceOrder = {
+      choiceId,
+      choiceKind,
+      shuffled: this._shouldShuffleChoice(choiceId, choiceKind, normalizedOptions),
+      originalIds: normalizedOptions.map(o => o._optId),
+      optionIds: orderedOptions.map(o => o._optId),
+    };
 
     // 선택지 문구 내 변수 치환 및 호감도 효과 안내 문구 제거
     const cleanOptText = (raw) => {
@@ -1139,7 +1280,7 @@ class GameEngine {
       bokkeumbap: this.currentCharacters.bokkeumbap?.name || (this.state.gender === 'male' ? '박복검' : '박복은'),
     };
 
-    const processedOptions = options.map(opt => ({
+    const processedOptions = orderedOptions.map(opt => ({
       ...opt,
       text: resolveTextVariables(cleanOptText(opt.text), vars)
     }));
@@ -1147,17 +1288,29 @@ class GameEngine {
     if (this.ui) this.ui.setChoicesActive(true);
     if (this.renderer) {
       this.renderer.updateMenuBar(this.state.isAuto, this.state.isSkip);
-      this.renderer.showChoices(question, processedOptions, (idx) => {
-        this.selectChoice(options, idx);
+      this.renderer.updateDebugPanel(this.state, Array.from(this.scenes.values()));
+      this.renderer.showChoices(question, processedOptions, (displayIdx) => {
+        const picked = orderedOptions[displayIdx];
+        if (!picked) return;
+        this.selectChoice(normalizedOptions, picked._optId);
       }, choiceOpts);
     }
   }
 
-  selectChoice(options, optionIndex) {
-    if (!options || !options[optionIndex]) return;
-    const chosen = options[optionIndex];
+  selectChoice(options, optionIdOrIndex) {
+    if (!Array.isArray(options) || options.length === 0) return;
+    let chosenIdx = -1;
+    if (typeof optionIdOrIndex === 'string') {
+      chosenIdx = options.findIndex(o => o && (o._optId === optionIdOrIndex || o.id === optionIdOrIndex));
+    } else if (typeof optionIdOrIndex === 'number') {
+      chosenIdx = optionIdOrIndex;
+    }
+    const chosen = options[chosenIdx];
+    if (!chosen) return;
+    const chosenId = chosen._optId || chosen.id || chosenIdx;
 
     this.state.choiceActive = false;
+    this.state.activeChoiceOrder = null;
     if (this.ui) this.ui.setChoicesActive(false);
 
     // 수치 효과 적용
@@ -1183,8 +1336,8 @@ class GameEngine {
         next: null,
         _onDone: () => {
           this.state.sceneId = origId;
-          const opts = options.map((o, i) => (i === optionIndex ? { ...o, followUp: [], effects: null } : o));
-          this.selectChoice(opts, optionIndex);
+          const opts = options.map((o, i) => (i === chosenIdx ? { ...o, followUp: [], effects: null } : o));
+          this.selectChoice(opts, chosenId);
         },
       });
       this.goToScene('__followup__');
@@ -1330,6 +1483,7 @@ class GameEngine {
 
   jumpToScene(sceneId) {
     if (!this.scenes.has(sceneId)) return;
+    this._pendingRestoredChoiceOrder = null;
     this.goToScene(sceneId, 0);
   }
 

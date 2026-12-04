@@ -963,6 +963,13 @@ class Renderer {
         <div>- 고구마: <b>${this._formatAffinityNum(state.affinity?.goguma ?? 0)}</b></div>
         <div style="color:#ff7675;font-weight:bold;margin-top:4px;">좌석 선택(bus_choice): ${state.busChoice || '-'}</div>
         <div>히든 루트(세 명 모두 &lt; 8): <b>${state.hiddenRoute ? '활성(볶음밥 등장)' : '비활성'}</b></div>
+        ${state.choiceActive && state.activeChoiceOrder ? `
+          <div style="margin-top:4px;border-top:1px dashed #555;padding-top:4px;">
+            <div>선택지(${state.activeChoiceOrder.choiceId}): <b>${state.activeChoiceOrder.shuffled ? '셔플 ON' : '고정'}</b></div>
+            <div>원래 순서: <code>${(state.activeChoiceOrder.originalIds || []).join(', ')}</code></div>
+            <div>화면 순서: <code style="color:#55efc4;">${(state.activeChoiceOrder.optionIds || []).join(', ')}</code></div>
+          </div>
+        ` : ''}
       `;
     }
 
