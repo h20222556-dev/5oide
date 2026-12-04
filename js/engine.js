@@ -403,15 +403,32 @@ class GameEngine {
     }
   }
 
-  // 작업 1: 중앙 대사창 표시 대상 판별 (A: 화자 없는 나레이션/자막/안내방송, B: 검정 화면 회상 V.O. & 전광판 영상)
-  _isCenterNarration(d, sceneId) {
-    if (!d) return false;
+  // 항목 1 & 3: 화면에 글자로 출력하지 않고 연출로만 실행 후 자동 진행할 줄 판별
+  _getStageDirectionKind(d) {
+    if (!d || typeof d.text !== 'string') return null;
+    const t = d.text.trim();
+    if (!t) return null;
+    if (/^회상\.?$/.test(t)) return 'flashback_bg';
+    if (/^(닭고기|닭갈비|고구마|양념|볶음밥|\{닭갈비\}|\{고구마\}|\{양념\}|\{볶음밥\})(이|가)\s*사라진다\.?$/.test(t)) return 'char_vanish';
+    if (/^휴대폰\s*알림음\.?$/.test(t)) return 'sfx_only';
+    if (/^(연출|배경|효과음)\s*:/.test(t)) return 'meta_direction';
+    if (/^\[(메모|시스템)\]/.test(t)) return 'meta_system';
+    return null;
+  }
+
+  // 작업 1 & 항목 2 & 항목 5: 중앙 대사창 표시 대상 및 스타일(회상 전 연인/주인공, 전광판) 판별
+  _getCenterNarrationInfo(d, sceneId) {
+    if (!d) return { isCenter: false, variant: 'default', centerSpeaker: null };
     const spk = d.speaker ? String(d.speaker) : '';
-    // (A) 화자 없는 나레이션·자막·안내방송
-    if (!spk || d.speakerType === 'narration' || d.speakerType === 'subtitle') return true;
-    if (spk === '안내방송' || spk.includes('나레이션') || spk.includes('내레이션')) return true;
-    // (B) 화면 밖 목소리: 프롤로그·Day2 검정 화면 회상 V.O. / 선착장 전광판 영상 속 닭갈비
-    if (spk.startsWith('영상 속')) return true;
+
+    // 항목 5: 선착장 전광판 영상 속 대사 -> 중앙창 + "전광판 속 {이름}" + 전광판 스타일
+    if (spk.startsWith('영상 속')) {
+      const dakName = this.currentCharacters.dakgalbi?.name
+        || (typeof getDisplayName === 'function' ? getDisplayName('dakgalbi', this.state.gender) : '닭고기');
+      return { isCenter: true, variant: 'billboard', centerSpeaker: `전광판 속 ${dakName}` };
+    }
+
+    // 항목 2: 프롤로그·Day 2 검정 화면 회상 V.O. -> 전 연인(왼쪽·연분홍·'???') / 주인공(오른쪽·연하늘)
     if ((sceneId === 's01_prologue' || sceneId === 's08_day2_end') && (d.speakerType === 'vo' || spk === '???')) {
       let effBg = this._currentBgKey;
       const sc = this.scenes.get(sceneId);
@@ -423,9 +440,27 @@ class GameEngine {
           }
         }
       }
-      if (effBg === 'bg_black') return true;
+      if (effBg === 'bg_black') {
+        if (spk === '???') {
+          return { isCenter: true, variant: 'flashback-ex', centerSpeaker: '???' };
+        }
+        return { isCenter: true, variant: 'flashback-player', centerSpeaker: null };
+      }
     }
-    return false;
+
+    // (A) 화자 없는 나레이션·자막·안내방송
+    if (!spk || d.speakerType === 'narration' || d.speakerType === 'subtitle') {
+      return { isCenter: true, variant: 'default', centerSpeaker: null };
+    }
+    if (spk === '안내방송' || spk.includes('나레이션') || spk.includes('내레이션')) {
+      return { isCenter: true, variant: 'default', centerSpeaker: null };
+    }
+
+    return { isCenter: false, variant: 'default', centerSpeaker: null };
+  }
+
+  _isCenterNarration(d, sceneId) {
+    return this._getCenterNarrationInfo(d, sceneId).isCenter;
   }
 
   // 작업 3: 대사 원문은 1글자도 바꾸지 않고 config/dialogue_tags.json의 인라인 태그만 적용
@@ -579,6 +614,38 @@ class GameEngine {
       return;
     }
 
+    // 항목 1 & 3 & 4: "회상", "○○가 사라진다", "연출:/배경:/효과음:", "[메모]/[시스템]" 등은 화면 글자 출력 없이 연출만 실행 후 자동 진행
+    const dirKind = this._getStageDirectionKind(d);
+    if (dirKind) {
+      if (d.background) {
+        this._currentBgKey = this._resolveBgKey(d.background, d.overlay || null);
+        if (this.renderer) this.renderer.setBackground(d.background, d.overlay || null, this.state.gender);
+      }
+      const hadSprites = Array.isArray(this._currentSprites) && this._currentSprites.length > 0;
+      this._currentSprites = Array.isArray(d.characters)
+        ? d.characters.map(c => ({ id: c.id, expression: c.expression || '기본', position: c.position || 'center' }))
+        : [];
+      const curSceneId = this.state.sceneId;
+      this.state.dialogueIndex++;
+
+      if (dirKind === 'char_vanish' && hadSprites && !this.state.isSkip && this.renderer && typeof this.renderer.fadeOutCharacters === 'function') {
+        this.state.isTransitioning = true;
+        this.renderer.fadeOutCharacters(500, () => {
+          this.state.isTransitioning = false;
+          if (this.state.sceneId === curSceneId) {
+            this._renderCurrentDialogue();
+          }
+        });
+        return;
+      }
+
+      if (dirKind === 'char_vanish' && this.renderer) {
+        this.renderer.setCharacters([], null, this.state.gender, this.currentCharacters);
+      }
+      this._renderCurrentDialogue();
+      return;
+    }
+
     const dKey = `${this.state.sceneId}__${this.state.dialogueIndex}`;
     const alreadySeen = this.state.seenDialogues.has(dKey);
     this.state.seenDialogues.add(dKey);
@@ -677,7 +744,8 @@ class GameEngine {
       ? d.characters.map(c => ({ id: c.id, expression: c.expression || '기본', position: c.position || 'center' }))
       : [];
 
-    const isCenter = this._isCenterNarration(d, this.state.sceneId);
+    const centerInfo = this._getCenterNarrationInfo(d, this.state.sceneId);
+    const isCenter = centerInfo.isCenter;
     const isFastMode = !!(this.state.isSkip || this.state.isAuto);
 
     if (this.renderer) {
@@ -698,7 +766,12 @@ class GameEngine {
         }
       }
       if (typeof this.renderer.setNarrationMode === 'function') {
-        this.renderer.setNarrationMode(isCenter, { fastMode: isFastMode, forceEnter: this.state.dialogueIndex === 0 });
+        this.renderer.setNarrationMode(isCenter, {
+          fastMode: isFastMode,
+          forceEnter: this.state.dialogueIndex === 0,
+          variant: centerInfo.variant,
+          centerSpeaker: centerInfo.centerSpeaker,
+        });
       }
       this.renderer.setSpeaker(isCenter ? null : speakerDisplayName, speakerColor, d.speakerType);
       if (typeof this.renderer.showCG === 'function') this.renderer.showCG(d.cg || null);

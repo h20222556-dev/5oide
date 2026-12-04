@@ -21,9 +21,10 @@ class Renderer {
     this.speakerName      = document.getElementById('speaker-name');
     this.dialogueText     = document.getElementById('dialogue-text');
     this.dialogueArrow    = document.getElementById('dialogue-arrow');
-    this.centerNarrationBox   = document.getElementById('center-narration-box');
-    this.centerNarrationText  = document.getElementById('center-narration-text');
-    this.centerNarrationArrow = document.getElementById('center-narration-arrow');
+    this.centerNarrationBox     = document.getElementById('center-narration-box');
+    this.centerNarrationSpeaker = document.getElementById('center-narration-speaker');
+    this.centerNarrationText    = document.getElementById('center-narration-text');
+    this.centerNarrationArrow   = document.getElementById('center-narration-arrow');
     this.choicesDimOverlay    = document.getElementById('choices-dim-overlay');
     this.choicesContainer     = document.getElementById('choices-container');
     this.placeTitleCard       = document.getElementById('place-title-card');
@@ -490,7 +491,7 @@ class Renderer {
     });
 
     // 작업 2: 말하는 캐릭터만 밝게, 나머지 캐릭터는 살짝 어둡게
-    const spkStr = String(activeSpeaker || '');
+    const spkStr = String(speakingId || '');
     const speakingIds = new Set();
     if (spkStr && !spkStr.includes('주인공') && !spkStr.includes('안내방송') && !spkStr.includes('관광객')) {
       const checks = [
@@ -510,13 +511,35 @@ class Renderer {
 
     Object.values(slots).forEach(slot => {
       if (!slot) return;
-      slot.classList.remove('is-speaking', 'is-dimmed');
+      slot.classList.remove('is-speaking', 'is-dimmed', 'is-fading-out');
       const cid = slot.dataset.charId;
       if (!cid || !slot.classList.contains('visible')) return;
       if (speakingIds.size > 0) {
         slot.classList.add(speakingIds.has(cid) ? 'is-speaking' : 'is-dimmed');
       }
     });
+  }
+
+  // 항목 3: 캐릭터 스프라이트 0.5초 페이드아웃 후 정리
+  fadeOutCharacters(duration = 500, onDone = null) {
+    const slots = [
+      document.getElementById('char-slot-left'),
+      document.getElementById('char-slot-center'),
+      document.getElementById('char-slot-right'),
+    ].filter(s => s && s.classList.contains('visible'));
+
+    if (slots.length === 0 || duration <= 0) {
+      this._clearAllCharacterSlots();
+      if (typeof onDone === 'function') onDone();
+      return;
+    }
+
+    slots.forEach(s => s.classList.add('is-fading-out'));
+    setTimeout(() => {
+      slots.forEach(s => s.classList.remove('is-fading-out'));
+      this._clearAllCharacterSlots();
+      if (typeof onDone === 'function') onDone();
+    }, duration);
   }
 
   _makePlaceholderBox(charId, displayName, expression) {
@@ -580,13 +603,25 @@ class Renderer {
   }
 
   setNarrationMode(isCenter, opts = {}) {
-    const mode = isCenter ? 'center' : 'bottom';
+    const variant = opts.variant || 'default';
+    const mode = isCenter ? `center:${variant}` : 'bottom';
     const modeChanged = this._lastBoxMode !== mode || !!opts.forceEnter;
     this._isCenterMode = !!isCenter;
     this._lastBoxMode = mode;
 
     if (this.centerNarrationBox) {
       this.centerNarrationBox.classList.toggle('hidden', !isCenter);
+      this.centerNarrationBox.classList.remove('narration-flashback-ex', 'narration-flashback-player', 'narration-billboard');
+      if (isCenter) {
+        if (variant === 'flashback-ex') this.centerNarrationBox.classList.add('narration-flashback-ex');
+        else if (variant === 'flashback-player') this.centerNarrationBox.classList.add('narration-flashback-player');
+        else if (variant === 'billboard') this.centerNarrationBox.classList.add('narration-billboard');
+      }
+    }
+    if (this.centerNarrationSpeaker) {
+      const cSpk = isCenter && opts.centerSpeaker ? String(opts.centerSpeaker) : '';
+      this.centerNarrationSpeaker.textContent = cSpk;
+      this.centerNarrationSpeaker.classList.toggle('hidden', !cSpk);
     }
     if (this.dialogueBox) {
       this.dialogueBox.classList.toggle('hidden', !!isCenter);

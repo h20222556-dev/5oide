@@ -3745,9 +3745,9 @@ button {
   animation: centerNarrationFadeIn 0.22s ease-out both;
 }
 
-/* 작업 2: 말하는 캐릭터만 밝게, 나머지 캐릭터는 살짝 어둡게 */
+/* 작업 2: 말하는 캐릭터만 밝게, 나머지 캐릭터는 살짝 어둡게 + 퇴장 0.5s 페이드아웃 */
 .char-slot {
-  transition: filter 0.22s ease;
+  transition: opacity 0.5s ease, filter 0.22s ease;
 }
 
 .char-slot.is-speaking {
@@ -3756,6 +3756,104 @@ button {
 
 .char-slot.is-dimmed {
   filter: brightness(0.74);
+}
+
+.char-slot.is-fading-out {
+  opacity: 0 !important;
+  transition: opacity 0.5s ease !important;
+}
+
+/* 항목 2 & 5: 중앙 대사창 화자 라벨(회상 '???' / 전광판 '전광판 속 ...') 및 변형 스타일 */
+#center-narration-speaker {
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+#center-narration-speaker.hidden {
+  display: none !important;
+}
+
+@keyframes flashbackVoiceFadeIn {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 0.94;
+    filter: blur(0);
+  }
+}
+
+/* 항목 2: 회상 장면 — 전 연인(왼쪽 정렬, 연한 분홍, 화자 '???') */
+#center-narration-box.narration-flashback-ex {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 42px;
+  padding-right: 48px;
+  background: rgba(12, 10, 20, 0.72);
+  border-color: rgba(255, 208, 224, 0.28);
+}
+
+#center-narration-box.narration-flashback-ex #center-narration-speaker {
+  color: #FFB3CE;
+}
+
+#center-narration-box.narration-flashback-ex #center-narration-text {
+  color: #FFD0E0;
+  text-align: left;
+  font-style: italic;
+}
+
+#center-narration-box.narration-flashback-ex.narration-enter {
+  animation: flashbackVoiceFadeIn 0.42s ease-out both;
+}
+
+/* 항목 2: 회상 장면 — 주인공(오른쪽 정렬, 연한 하늘색) */
+#center-narration-box.narration-flashback-player {
+  align-items: flex-end;
+  text-align: right;
+  padding-left: 48px;
+  padding-right: 42px;
+  background: rgba(12, 10, 20, 0.72);
+  border-color: rgba(207, 233, 255, 0.28);
+}
+
+#center-narration-box.narration-flashback-player #center-narration-text {
+  color: #CFE9FF;
+  text-align: right;
+  font-style: italic;
+}
+
+#center-narration-box.narration-flashback-player.narration-enter {
+  animation: flashbackVoiceFadeIn 0.42s ease-out both;
+}
+
+/* 항목 5: 선착장 전광판 영상 속 대사 (어두운 청색 배경 + 얇은 밝은 청색 테두리) */
+#center-narration-box.narration-billboard {
+  background: rgba(10, 26, 58, 0.90);
+  border: 1.5px solid #7DD3FC;
+  box-shadow: 0 12px 34px rgba(0, 10, 30, 0.55), 0 0 22px rgba(125, 211, 252, 0.24);
+}
+
+#center-narration-box.narration-billboard #center-narration-speaker {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.75);
+  color: #BAE6FD;
+}
+
+#center-narration-box.narration-billboard #center-narration-text {
+  color: #F0F9FF;
+}
+
+body.reduced-motion #center-narration-box.narration-flashback-ex.narration-enter,
+body.reduced-motion #center-narration-box.narration-flashback-player.narration-enter {
+  animation: centerNarrationFadeIn 0.2s ease-out both !important;
+  filter: none !important;
 }
 
 /* 작업 3: 인라인 [shake] 구간 글자 떨림 */
