@@ -3662,3 +3662,196 @@ button {
     transition: none;
   }
 }
+
+/* ============================================================
+   대사창 연출 개선 (작업 1~5): 중앙 대사창 · 모션 · 캐릭터 밝기 · 인라인 태그 · 장소 타이틀 카드
+   ============================================================ */
+
+/* 작업 1: 화면 중앙 대사창 (반투명 검정, 가운데 정렬, 화자 영역 없음) */
+#center-narration-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86%, 760px);
+  max-height: 62%;
+  padding: 28px 36px;
+  border-radius: 16px;
+  background: rgba(12, 10, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  color: #FFFDFB;
+  text-align: center;
+  cursor: pointer;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+#center-narration-box.hidden {
+  display: none !important;
+}
+
+#center-narration-text {
+  font-family: var(--font-main);
+  font-size: 21px;
+  line-height: 1.7;
+  font-weight: 500;
+  color: #FFFDFB;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+#center-narration-arrow {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--pink-main);
+  pointer-events: none;
+  animation: dialogueArrowFloat 1.15s ease-in-out infinite;
+}
+
+#dialogue-box.hidden {
+  display: none !important;
+}
+
+/* 작업 2: 대사창 등장 모션 (하단: 0.22s 슬라이드업+페이드, 중앙: 제자리 페이드) */
+@keyframes dialogueBoxSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes centerNarrationFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#dialogue-box.dialogue-enter {
+  animation: dialogueBoxSlideIn 0.22s ease-out both;
+}
+
+#center-narration-box.narration-enter {
+  animation: centerNarrationFadeIn 0.22s ease-out both;
+}
+
+/* 작업 2: 말하는 캐릭터만 밝게, 나머지 캐릭터는 살짝 어둡게 */
+.char-slot {
+  transition: filter 0.22s ease;
+}
+
+.char-slot.is-speaking {
+  filter: brightness(1);
+}
+
+.char-slot.is-dimmed {
+  filter: brightness(0.74);
+}
+
+/* 작업 3: 인라인 [shake] 구간 글자 떨림 */
+@keyframes inlineTextShake {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(-1.5px, 1px); }
+  40%      { transform: translate(1.5px, -1px); }
+  60%      { transform: translate(-1px, -1px); }
+  80%      { transform: translate(1px, 1px); }
+}
+
+.inline-shake {
+  display: inline-block;
+  animation: inlineTextShake 0.24s ease-in-out 2;
+}
+
+/* 작업 2: 스킵/오토 모드 중 모션 최소화 */
+body.is-fast-mode #dialogue-box.dialogue-enter,
+body.is-fast-mode #center-narration-box.narration-enter,
+body.is-fast-mode .inline-shake {
+  animation: none !important;
+}
+
+body.is-fast-mode .char-slot {
+  transition: none !important;
+}
+
+/* 작업 2: 설정 "모션 줄이기" (흔들림/바운스/글로우/슬라이드 끄고 페이드만 사용) */
+body.reduced-motion #dialogue-box.dialogue-enter {
+  animation: centerNarrationFadeIn 0.18s ease-out both !important;
+}
+
+body.reduced-motion #dialogue-arrow,
+body.reduced-motion #center-narration-arrow,
+body.reduced-motion .inline-shake {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* 작업 5: 장소 도착 타이틀 카드 (페이드인 -> 유지 -> 페이드아웃, 배경 살짝 어둡게) */
+#place-title-card {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  background: rgba(12, 10, 22, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+#place-title-card.visible {
+  opacity: 1;
+}
+
+#place-title-card.hidden {
+  display: none !important;
+}
+
+#place-title-text {
+  font-family: var(--font-title);
+  font-size: clamp(28px, 4.8vw, 46px);
+  font-weight: 700;
+  color: #FFFDFB;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 18px 34px;
+  border-top: 1.5px solid rgba(244, 169, 196, 0.78);
+  border-bottom: 1.5px solid rgba(244, 169, 196, 0.78);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+  word-break: keep-all;
+}
+
+@media (max-width: 768px), (orientation: portrait) {
+  #center-narration-box {
+    width: 90%;
+    padding: 22px 20px;
+  }
+
+  #center-narration-text {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dialogue-box.dialogue-enter {
+    animation: centerNarrationFadeIn 0.18s ease-out both !important;
+  }
+  #center-narration-arrow,
+  .inline-shake {
+    animation: none !important;
+    transform: none !important;
+  }
+}

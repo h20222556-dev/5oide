@@ -337,3 +337,112 @@
     font-size: 0.92rem;
   }
 }
+
+/* ============================================================
+   작업 4: 선택지 연출 (배경 딤 · 0.1s 순차 슬라이드인 · 호버 확대 · 선택 반짝임/페이드아웃)
+   ============================================================ */
+#choices-dim-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  background: rgba(14, 10, 24, 0.42);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: auto;
+}
+
+#choices-dim-overlay.visible {
+  opacity: 1;
+}
+
+#choices-dim-overlay.hidden {
+  display: none !important;
+}
+
+@keyframes choiceSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes choiceFadeOnly {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.choice-btn.choice-enter {
+  animation: choiceSlideIn 0.24s ease-out both;
+  animation-delay: calc(var(--choice-idx, 0) * 0.1s);
+}
+
+/* 호버/터치 시 살짝 밝아지고 확대 */
+@media (hover: hover) {
+  .choice-btn:hover:not(:disabled):not(.disabled-choice):not(.completed-choice) {
+    filter: brightness(1.04);
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+.choice-btn:active:not(:disabled):not(.disabled-choice):not(.completed-choice) {
+  filter: brightness(1.05);
+  transform: scale(1.015);
+}
+
+/* 선택한 버튼 0.3초 반짝임 + 나머지 페이드아웃 */
+@keyframes choiceSelectedFlash {
+  0%   { filter: brightness(1); box-shadow: 0 0 0 rgba(244, 169, 196, 0); transform: scale(1); opacity: 1; }
+  35%  { filter: brightness(1.16); box-shadow: 0 0 22px rgba(244, 169, 196, 0.95), 0 0 8px rgba(255, 253, 251, 0.9); transform: scale(1.03); opacity: 1; }
+  70%  { filter: brightness(1.08); box-shadow: 0 0 14px rgba(244, 169, 196, 0.7); transform: scale(1.01); opacity: 0.92; }
+  100% { filter: brightness(1); box-shadow: 0 0 0 rgba(244, 169, 196, 0); transform: scale(0.99); opacity: 0; }
+}
+
+.choice-btn.is-selected-flash {
+  animation: choiceSelectedFlash 0.3s ease-out forwards !important;
+  pointer-events: none;
+}
+
+.choice-btn.is-other-fadeout {
+  opacity: 0 !important;
+  transition: opacity 0.24s ease !important;
+  pointer-events: none;
+}
+
+/* 모션 줄이기(설정 또는 OS): 슬라이드/확대/글로우 끄고 페이드만 사용 */
+body.reduced-motion .choice-btn.choice-enter,
+body.is-fast-mode .choice-btn.choice-enter {
+  animation: choiceFadeOnly 0.16s ease-out both !important;
+  animation-delay: 0s !important;
+}
+
+body.reduced-motion .choice-btn:hover,
+body.reduced-motion .choice-btn:active {
+  transform: none !important;
+  filter: none !important;
+}
+
+body.reduced-motion .choice-btn.is-selected-flash {
+  animation: none !important;
+  opacity: 0 !important;
+  transition: opacity 0.18s ease !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-btn.choice-enter {
+    animation: choiceFadeOnly 0.16s ease-out both !important;
+    animation-delay: 0s !important;
+  }
+  .choice-btn.is-selected-flash {
+    animation: none !important;
+    opacity: 0 !important;
+    transition: opacity 0.18s ease !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
