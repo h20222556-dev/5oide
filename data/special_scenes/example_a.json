@@ -1,0 +1,20 @@
+{
+  "id": "example_a",
+  "title": "(샘플) 특별 장면 A",
+  "image": "assets/special/cg_example_a.png",
+  "sprites": [],
+  "lines": [
+    {
+      "speaker": "",
+      "text": "(여기에 특별 장면 대사 1을 입력하세요)"
+    },
+    {
+      "speaker": "(이름)",
+      "text": "(여기에 대사 2를 입력하세요)"
+    },
+    {
+      "speaker": "(이름)",
+      "text": "(여기에 대사 3을 입력하세요)"
+    }
+  ]
+}

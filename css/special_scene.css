@@ -1,0 +1,315 @@
+/* ============================================================
+   춘천에서 5명의 이상한 데이트(오이데) — css/special_scene.css
+   QR/숫자 코드 특별 장면(Interlude) 전용 오버레이 스타일
+   - 본편 대화창 디자인 토큰(--ivory, --pink-main, --plum, --pink-tag-bg) 재사용
+   ============================================================ */
+
+.special-scene-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: #140f1c;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.special-scene-overlay.is-visible {
+  opacity: 1;
+}
+
+.special-scene-overlay.hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .special-scene-overlay {
+    transition: none !important;
+  }
+}
+
+/* ─── 배경 이미지 레이어 (PC/가로: cover, 모바일 세로: 상단 contain + 블러 배경) ─── */
+.special-cg-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender-soft) 100%);
+}
+
+.special-cg-blur-bg {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.55);
+  transform: scale(1.1);
+  display: none;
+  pointer-events: none;
+}
+
+.special-cg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.special-cg-img.hidden {
+  display: none !important;
+}
+
+.special-cg-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender-soft) 100%);
+  color: var(--plum);
+  font-size: 15px;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.special-cg-fallback.hidden {
+  display: none !important;
+}
+
+/* ─── 캐릭터 스프라이트 레이어 (본편 규칙 동일: 깜빡임/어두워짐 없음) ─── */
+.special-sprites-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px;
+  pointer-events: none;
+  padding-bottom: 12vh;
+}
+
+.special-sprite-img {
+  max-height: 78vh;
+  max-width: 44vw;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.28));
+  -webkit-user-drag: none;
+}
+
+.special-sprite-placeholder {
+  width: 160px;
+  min-height: 180px;
+  margin-bottom: 16px;
+  border-radius: var(--ui-radius-md);
+  background: rgba(255, 253, 251, 0.92);
+  border: var(--ui-border-width) solid var(--pink-main);
+  color: var(--plum);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: var(--ui-shadow);
+}
+
+/* ─── 우측 상단 "건너뛰기" 버튼 (높이 44px 이상) ─── */
+.special-skip-btn {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  z-index: 25;
+  min-height: 44px;
+  min-width: 88px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--ivory) 0%, #FAF5FD 100%);
+  border: var(--ui-border-width) solid var(--pink-main);
+  color: var(--plum); /* #70435F on #FFFDFB = 7.9:1 >= 4.5:1 */
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--ui-shadow);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background var(--transition-fast), transform 0.12s ease;
+}
+
+.special-skip-btn:hover {
+  background: var(--pink-soft);
+}
+
+.special-skip-btn:active {
+  transform: scale(0.96);
+}
+
+.special-skip-btn:focus-visible {
+  outline: 2.5px solid var(--plum);
+  outline-offset: 2px;
+}
+
+/* ─── 대화창 (본편 #dialogue-box 디자인 토큰 그대로 재사용) ─── */
+.special-dialogue-box {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  width: min(92%, 960px);
+  min-height: 118px;
+  max-height: 30vh;
+  padding: 24px 36px 18px 26px;
+  border-radius: var(--ui-radius-lg);
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0.96) 0%, rgba(251, 229, 237, 0.94) 100%);
+  border: var(--ui-border-width) solid var(--pink-main);
+  box-shadow: var(--ui-shadow);
+  color: var(--plum);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.special-speaker-name {
+  position: absolute;
+  top: -17px;
+  left: 22px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--pink-tag-bg); /* #F8C9DA */
+  border: var(--ui-border-width) solid var(--pink-main);
+  color: var(--plum); /* #70435F on #F8C9DA = 5.20:1 >= 4.5:1 */
+  font-family: var(--font-main);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 10px rgba(112, 67, 95, 0.16);
+}
+
+.special-speaker-name.hidden {
+  display: none !important;
+}
+
+.special-dialogue-text {
+  font-family: var(--font-main);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--plum); /* #70435F on #FFFDFB / #FBE5ED >= 6.4:1 */
+  word-break: keep-all;
+  white-space: pre-wrap;
+  min-height: 2.2em;
+}
+
+.special-dialogue-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  font-size: 14px;
+  color: var(--plum);
+  animation: specialArrowBounce 1s ease-in-out infinite;
+}
+
+.special-dialogue-arrow.hidden {
+  display: none !important;
+}
+
+@keyframes specialArrowBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50%      { transform: translateY(4px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .special-dialogue-arrow {
+    animation: none !important;
+  }
+}
+
+/* ─── 모바일 세로: 16:9 이미지 전체를 상단 절반에 contain + 남는 공간 블러 배경 ─── */
+@media (max-width: 768px) and (orientation: portrait) {
+  .special-cg-blur-bg {
+    display: block;
+  }
+
+  .special-cg-img {
+    inset: auto;
+    top: calc(env(safe-area-inset-top, 0px) + 64px);
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-height: 52vh;
+    object-fit: contain;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+
+  .special-sprites-layer {
+    padding-bottom: 24vh;
+  }
+
+  .special-sprite-img {
+    max-height: 56vh;
+    max-width: 74vw;
+  }
+
+  .special-dialogue-box {
+    width: 94%;
+    min-height: 112px;
+    max-height: 34vh;
+    padding: 20px 28px 16px 18px;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .special-dialogue-text {
+    font-size: 15.5px;
+    line-height: 1.58;
+  }
+}
+
+/* ─── 모바일 가로 (높이 500px 이하) ─── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .special-dialogue-box {
+    min-height: 82px;
+    max-height: 36vh;
+    padding: 16px 28px 12px 18px;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .special-speaker-name {
+    top: -14px;
+    padding: 2px 12px;
+    font-size: 13px;
+  }
+
+  .special-dialogue-text {
+    font-size: 14.5px;
+    line-height: 1.48;
+  }
+
+  .special-sprites-layer {
+    padding-bottom: 18vh;
+  }
+
+  .special-sprite-img {
+    max-height: 76vh;
+  }
+}
+
+/* 특별 장면 재생 중 본편 상단 버튼/QR 버튼 숨김 보조 클래스 */
+body.is-special-scene-playing #game-menu-bar,
+body.is-special-scene-playing #btn-qr-scan {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
