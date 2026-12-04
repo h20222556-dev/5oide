@@ -59,6 +59,7 @@ class GameEngine {
     this._currentBgKey = null;
     this._currentSprites = [];
     this.choiceShuffleConfig = { enabled: true, seed: null, excludeChoiceIds: [], excludeKinds: [] };
+    this.dialogueTagsConfig = { rules: [] };
     this._pendingRestoredChoiceOrder = null;
     this._shuffleRng = null;
     this._shuffleSeedUsed = null;
@@ -104,8 +105,8 @@ class GameEngine {
   setAchievedEndings() {}
 
   async init() {
-    // 1. config 및 에셋 매니페스트, 배경 설정, 선택지 셔플 설정 병렬 로드
-    const [cfg, scale, chars, manifest, bgConfig, shuffleConfig] = await Promise.all([
+    // 1. config 및 에셋 매니페스트, 배경 설정, 선택지 셔플 설정, 대사 인라인 태그 설정 병렬 로드
+    const [cfg, scale, chars, manifest, bgConfig, shuffleConfig, tagsConfig] = await Promise.all([
       loadJSON('config/game_config.json'),
       loadJSON('config/score_scale.json'),
       loadJSON('config/characters.json'),
@@ -121,6 +122,10 @@ class GameEngine {
         console.warn('[GameEngine] choice_shuffle.json 로드 실패, 기본값 사용:', err);
         return null;
       }),
+      loadJSON('config/dialogue_tags.json').catch(err => {
+        console.warn('[GameEngine] dialogue_tags.json 로드 실패:', err);
+        return null;
+      }),
     ]);
     this.config = cfg;
     this.scoreScale = scale;
@@ -132,6 +137,9 @@ class GameEngine {
         { enabled: true, seed: null, excludeChoiceIds: [], excludeKinds: [] },
         shuffleConfig
       );
+    }
+    if (tagsConfig && Array.isArray(tagsConfig.rules)) {
+      this.dialogueTagsConfig = tagsConfig;
     }
     this._resetShuffleRng();
 
@@ -253,6 +261,7 @@ class GameEngine {
     }
     if (this.audioManager) this.audioManager.stopBGM();
     if (this.renderer) {
+      if (typeof this.renderer.clearPlaceTitleCard === 'function') this.renderer.clearPlaceTitleCard();
       this.renderer.hideChoices();
       this.renderer.hidePhoneMessages();
       if (typeof this.renderer.hideChatList === 'function') this.renderer.hideChatList();
@@ -371,6 +380,12 @@ class GameEngine {
   applySettings(newSettings) {
     if (!newSettings) return;
     this.settings = { ...this.settings, ...newSettings };
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.toggle('reduced-motion', !!this.settings.reducedMotion);
+    }
+    if (this.renderer) {
+      this.renderer.reducedMotion = !!this.settings.reducedMotion;
+    }
     if (this.audioManager) {
       if (this.settings.bgmVolume !== undefined) this.audioManager.setBgmVolume(this.settings.bgmVolume);
       if (this.settings.sfxVolume !== undefined) this.audioManager.setSfxVolume(this.settings.sfxVolume);
@@ -380,6 +395,87 @@ class GameEngine {
       const allowHud = !(curScene && curScene.day === 3) && this.settings.showAffinity;
       this.renderer.updateAffinityBar(this.state.affinity, this.currentCharacters, allowHud);
     }
+  }
+
+  _syncFastModeClass() {
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.toggle('is-fast-mode', !!(this.state.isSkip || this.state.isAuto));
+    }
+  }
+
+  // 항목 1 & 3: 화면에 글자로 출력하지 않고 연출로만 실행 후 자동 진행할 줄 판별
+  _getStageDirectionKind(d) {
+    if (!d || typeof d.text !== 'string') return null;
+    const t = d.text.trim();
+    if (!t) return null;
+    if (/^회상\.?$/.test(t)) return 'flashback_bg';
+    if (/^(닭고기|닭갈비|고구마|양념|볶음밥|\{닭갈비\}|\{고구마\}|\{양념\}|\{볶음밥\})(이|가)\s*사라진다\.?$/.test(t)) return 'char_vanish';
+    if (/^휴대폰\s*알림음\.?$/.test(t)) return 'sfx_only';
+    if (/^(연출|배경|효과음)\s*:/.test(t)) return 'meta_direction';
+    if (/^\[(메모|시스템)\]/.test(t)) return 'meta_system';
+    return null;
+  }
+
+  // 작업 1 & 항목 2 & 항목 5: 중앙 대사창 표시 대상 및 스타일(회상 전 연인/주인공, 전광판) 판별
+  _getCenterNarrationInfo(d, sceneId) {
+    if (!d) return { isCenter: false, variant: 'default', centerSpeaker: null };
+    const spk = d.speaker ? String(d.speaker) : '';
+
+    // 항목 5: 선착장 전광판 영상 속 대사 -> 중앙창 + "전광판 속 {이름}" + 전광판 스타일
+    if (spk.startsWith('영상 속')) {
+      const dakName = this.currentCharacters.dakgalbi?.name
+        || (typeof getDisplayName === 'function' ? getDisplayName('dakgalbi', this.state.gender) : '닭고기');
+      return { isCenter: true, variant: 'billboard', centerSpeaker: `전광판 속 ${dakName}` };
+    }
+
+    // 항목 2: 프롤로그·Day 2 검정 화면 회상 V.O. -> 전 연인(왼쪽·연분홍·'???') / 주인공(오른쪽·연하늘)
+    if ((sceneId === 's01_prologue' || sceneId === 's08_day2_end') && (d.speakerType === 'vo' || spk === '???')) {
+      let effBg = this._currentBgKey;
+      const sc = this.scenes.get(sceneId);
+      if (sc && Array.isArray(sc.dialogues)) {
+        for (let i = Math.min(this.state.dialogueIndex, sc.dialogues.length - 1); i >= 0; i--) {
+          if (sc.dialogues[i]?.background) {
+            effBg = sc.dialogues[i].background;
+            break;
+          }
+        }
+      }
+      if (effBg === 'bg_black') {
+        if (spk === '???') {
+          return { isCenter: true, variant: 'flashback-ex', centerSpeaker: '???' };
+        }
+        return { isCenter: true, variant: 'flashback-player', centerSpeaker: null };
+      }
+    }
+
+    // (A) 화자 없는 나레이션·자막·안내방송
+    if (!spk || d.speakerType === 'narration' || d.speakerType === 'subtitle') {
+      return { isCenter: true, variant: 'default', centerSpeaker: null };
+    }
+    if (spk === '안내방송' || spk.includes('나레이션') || spk.includes('내레이션')) {
+      return { isCenter: true, variant: 'default', centerSpeaker: null };
+    }
+
+    return { isCenter: false, variant: 'default', centerSpeaker: null };
+  }
+
+  _isCenterNarration(d, sceneId) {
+    return this._getCenterNarrationInfo(d, sceneId).isCenter;
+  }
+
+  // 작업 3: 대사 원문은 1글자도 바꾸지 않고 config/dialogue_tags.json의 인라인 태그만 적용
+  _applyDialogueTags(sceneId, rawText) {
+    if (!rawText || typeof rawText !== 'string') return rawText;
+    const rules = this.dialogueTagsConfig?.rules;
+    if (!Array.isArray(rules) || rules.length === 0) return rawText;
+    const effectiveSceneId = sceneId === '__followup__' ? (this._followOrigId || sceneId) : sceneId;
+    const rule = rules.find(r => r && r.sceneId === effectiveSceneId && r.match === rawText);
+    if (!rule || typeof rule.tagged !== 'string') return rawText;
+    // 안전장치: 태그 제거 결과가 원문과 100% 일치할 때만 적용
+    if (typeof stripInlineTags === 'function' && stripInlineTags(rule.tagged) !== rawText) {
+      return rawText;
+    }
+    return rule.tagged;
   }
 
   // ════════════════════════════════════════════════════════════════════════════
@@ -412,6 +508,7 @@ class GameEngine {
       if (this.ui.qrTrigger) this.ui.qrTrigger.setSuppressed(scene.type === 'ending');
     }
     if (this.renderer) {
+      if (typeof this.renderer.clearPlaceTitleCard === 'function') this.renderer.clearPlaceTitleCard();
       this.renderer.hideChoices();
       this.renderer.hidePhoneMessages();
       if (typeof this.renderer.hideChatList === 'function') this.renderer.hideChatList();
@@ -456,6 +553,30 @@ class GameEngine {
       }
     }
 
+    // 작업 5: Day 1 3개 장소 첫 도착 시 장소 타이틀 카드 표시 후 기존 장소 소개 나레이션 이어감
+    const PLACE_TITLE_MAP = {
+      s03_lego: '레고랜드',
+      s03_skywalk: '스카이워크',
+      s03_myeongdong: '명동 닭갈비 골목',
+    };
+    const placeTitle = PLACE_TITLE_MAP[sceneId];
+    if (
+      placeTitle &&
+      startDialogueIndex === 0 &&
+      !this.state.isSkip &&
+      this.renderer &&
+      typeof this.renderer.showPlaceTitleCard === 'function'
+    ) {
+      this.state.isTransitioning = true;
+      this.renderer.showPlaceTitleCard(placeTitle, () => {
+        this.state.isTransitioning = false;
+        if (this.state.sceneId === sceneId) {
+          this._renderCurrentDialogue();
+        }
+      });
+      return;
+    }
+
     this._renderCurrentDialogue();
   }
 
@@ -493,6 +614,38 @@ class GameEngine {
       return;
     }
 
+    // 항목 1 & 3 & 4: "회상", "○○가 사라진다", "연출:/배경:/효과음:", "[메모]/[시스템]" 등은 화면 글자 출력 없이 연출만 실행 후 자동 진행
+    const dirKind = this._getStageDirectionKind(d);
+    if (dirKind) {
+      if (d.background) {
+        this._currentBgKey = this._resolveBgKey(d.background, d.overlay || null);
+        if (this.renderer) this.renderer.setBackground(d.background, d.overlay || null, this.state.gender);
+      }
+      const hadSprites = Array.isArray(this._currentSprites) && this._currentSprites.length > 0;
+      this._currentSprites = Array.isArray(d.characters)
+        ? d.characters.map(c => ({ id: c.id, expression: c.expression || '기본', position: c.position || 'center' }))
+        : [];
+      const curSceneId = this.state.sceneId;
+      this.state.dialogueIndex++;
+
+      if (dirKind === 'char_vanish' && hadSprites && !this.state.isSkip && this.renderer && typeof this.renderer.fadeOutCharacters === 'function') {
+        this.state.isTransitioning = true;
+        this.renderer.fadeOutCharacters(500, () => {
+          this.state.isTransitioning = false;
+          if (this.state.sceneId === curSceneId) {
+            this._renderCurrentDialogue();
+          }
+        });
+        return;
+      }
+
+      if (dirKind === 'char_vanish' && this.renderer) {
+        this.renderer.setCharacters([], null, this.state.gender, this.currentCharacters);
+      }
+      this._renderCurrentDialogue();
+      return;
+    }
+
     const dKey = `${this.state.sceneId}__${this.state.dialogueIndex}`;
     const alreadySeen = this.state.seenDialogues.has(dKey);
     this.state.seenDialogues.add(dKey);
@@ -510,7 +663,8 @@ class GameEngine {
       bokkeumbap: this.currentCharacters.bokkeumbap?.name || (this.state.gender === 'male' ? '박복검' : '박복은'),
     };
 
-    let processedText = resolveTextVariables(d.text, vars);
+    const taggedRaw = this._applyDialogueTags(this.state.sceneId, d.text);
+    let processedText = resolveTextVariables(taggedRaw, vars);
 
     // 실제 이름 공개 여부 판별 (← 이 대사부터 화자 이름이 ???에서 실제 이름으로 바뀜)
     // (a) 안내 지문이 있거나 자기소개 대사 감지
@@ -590,6 +744,10 @@ class GameEngine {
       ? d.characters.map(c => ({ id: c.id, expression: c.expression || '기본', position: c.position || 'center' }))
       : [];
 
+    const centerInfo = this._getCenterNarrationInfo(d, this.state.sceneId);
+    const isCenter = centerInfo.isCenter;
+    const isFastMode = !!(this.state.isSkip || this.state.isAuto);
+
     if (this.renderer) {
       if (d.background) {
         this.renderer.setBackground(d.background, d.overlay || null, this.state.gender);
@@ -607,7 +765,15 @@ class GameEngine {
           this.renderer.hideChatList();
         }
       }
-      this.renderer.setSpeaker(speakerDisplayName, speakerColor, d.speakerType);
+      if (typeof this.renderer.setNarrationMode === 'function') {
+        this.renderer.setNarrationMode(isCenter, {
+          fastMode: isFastMode,
+          forceEnter: this.state.dialogueIndex === 0,
+          variant: centerInfo.variant,
+          centerSpeaker: centerInfo.centerSpeaker,
+        });
+      }
+      this.renderer.setSpeaker(isCenter ? null : speakerDisplayName, speakerColor, d.speakerType);
       if (typeof this.renderer.showCG === 'function') this.renderer.showCG(d.cg || null);
       this.renderer.setDialogueStyle(d.speakerType, !!d.textLarge);
       this.renderer.setCharacters(d.characters, d.speaker, this.state.gender, this.currentCharacters);
@@ -620,7 +786,7 @@ class GameEngine {
       if (this.renderer) {
         this.renderer.startTyping(processedText, 0, () => {
           this._scheduleNext(this.settings.skipSpeed || 25);
-        });
+        }, { fastMode: true, instant: true });
       }
       return;
     }
@@ -635,7 +801,7 @@ class GameEngine {
         if (this.state.isAuto) {
           this._scheduleNext(this.settings.autoSpeed || 2000);
         }
-      });
+      }, { fastMode: isFastMode });
     }
   }
 
@@ -659,6 +825,7 @@ class GameEngine {
       const rawText = scene.intro_vo && scene.intro_vo[idx] ? scene.intro_vo[idx] : defaultIntros[idx];
       const text = resolveTextVariables(rawText, vars);
       if (this.renderer) {
+        if (typeof this.renderer.setNarrationMode === 'function') this.renderer.setNarrationMode(false, { fastMode: !!(this.state.isSkip || this.state.isAuto) });
         this.renderer.setSpeaker(this.state.playerName, null, 'vo');
         this.renderer.setDialogueStyle('vo');
         this.renderer.setCharacters([], null, this.state.gender);
@@ -698,6 +865,7 @@ class GameEngine {
       const rawText = scene.outro_vo || "답장이 정말 빠르네!";
       const text = resolveTextVariables(rawText, vars);
       if (this.renderer) {
+        if (typeof this.renderer.setNarrationMode === 'function') this.renderer.setNarrationMode(false, { fastMode: !!(this.state.isSkip || this.state.isAuto) });
         this.renderer.setSpeaker(this.state.playerName, null, 'vo');
         this.renderer.setDialogueStyle('vo');
         this.renderer.setCharacters([], null, this.state.gender);
@@ -1453,6 +1621,7 @@ class GameEngine {
       this._stopAutoTimer();
     }
     if (this.renderer) {
+      this._syncFastModeClass();
       this.renderer.updateMenuBar(this.state.isAuto, this.state.isSkip);
       this.renderer.updateDebugPanel(this.state, Array.from(this.scenes.values()));
     }
@@ -1469,6 +1638,7 @@ class GameEngine {
       }
     }
     if (this.renderer) {
+      this._syncFastModeClass();
       this.renderer.updateMenuBar(this.state.isAuto, this.state.isSkip);
       this.renderer.updateDebugPanel(this.state, Array.from(this.scenes.values()));
     }

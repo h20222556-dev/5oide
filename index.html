@@ -140,15 +140,30 @@
       <!-- 일반 장면 페이드 전환 오버레이 (TRANSITION_MODE='fade' 전용, 입력 비차단) -->
       <div id="scene-fade-overlay" class="hidden"></div>
 
-      <!-- 대사창 -->
+      <!-- 대사창 (하단: 일반 대사 / O.S. / 속마음 V.O.) -->
       <div id="dialogue-box">
         <div id="speaker-name"></div>
         <div id="dialogue-text"></div>
         <div id="dialogue-arrow">▼</div>
       </div>
 
+      <!-- 중앙 대사창 (화자 없는 나레이션·자막·안내방송·회상 V.O.·전광판 영상) -->
+      <div id="center-narration-box" class="hidden" role="region" aria-live="polite" aria-label="나레이션">
+        <div id="center-narration-speaker" class="hidden"></div>
+        <div id="center-narration-text"></div>
+        <div id="center-narration-arrow" aria-hidden="true">▼</div>
+      </div>
+
+      <!-- 선택지 배경 딤 오버레이 -->
+      <div id="choices-dim-overlay" class="hidden" aria-hidden="true"></div>
+
       <!-- 선택지 컨테이너 -->
       <div id="choices-container" class="hidden"></div>
+
+      <!-- 장소 도착 타이틀 카드 (레고랜드 / 스카이워크 / 명동 닭갈비 골목) -->
+      <div id="place-title-card" class="hidden" role="status" aria-live="polite">
+        <div id="place-title-text"></div>
+      </div>
 
     </div><!-- /#game-wrapper -->
   </div><!-- /#screen-game -->
@@ -243,6 +258,10 @@
         <div class="settings-row">
           <label for="toggle-affinity">호감도 팝업/게이지 표시</label>
           <input type="checkbox" id="toggle-affinity" checked>
+        </div>
+        <div class="settings-row">
+          <label for="toggle-reduced-motion">모션 줄이기</label>
+          <input type="checkbox" id="toggle-reduced-motion">
         </div>
         <div class="settings-actions">
           <button class="modal-btn" id="btn-settings-save">저장</button>

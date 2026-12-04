@@ -21,7 +21,14 @@ class Renderer {
     this.speakerName      = document.getElementById('speaker-name');
     this.dialogueText     = document.getElementById('dialogue-text');
     this.dialogueArrow    = document.getElementById('dialogue-arrow');
-    this.choicesContainer = document.getElementById('choices-container');
+    this.centerNarrationBox     = document.getElementById('center-narration-box');
+    this.centerNarrationSpeaker = document.getElementById('center-narration-speaker');
+    this.centerNarrationText    = document.getElementById('center-narration-text');
+    this.centerNarrationArrow   = document.getElementById('center-narration-arrow');
+    this.choicesDimOverlay    = document.getElementById('choices-dim-overlay');
+    this.choicesContainer     = document.getElementById('choices-container');
+    this.placeTitleCard       = document.getElementById('place-title-card');
+    this.placeTitleText       = document.getElementById('place-title-text');
 
     this.chapterOverlay   = document.getElementById('chapter-title-overlay');
     this.chapterTitleText = document.getElementById('chapter-title-text');
@@ -61,11 +68,19 @@ class Renderer {
     this.autoBtn          = document.getElementById('btn-auto');
     this.skipBtn          = document.getElementById('btn-skip');
 
-    // 타이핑 타이머
+    // 타이핑 타이머 및 연출 상태
     this._typingTimer    = null;
     this._typingText     = '';
+    this._typingPlain    = '';
+    this._typingTokens   = [];
     this._typingIdx      = 0;
     this._typingCallback = null;
+    this._isCenterMode   = false;
+    this._lastBoxMode    = null;
+    this._choiceSelectPending = false;
+    this._placeCardTimers = [];
+    this._placeCardDone  = null;
+    this.reducedMotion   = false;
     this.assetManifest   = null;
     this.backgroundsConfig = null;
   }
@@ -474,6 +489,57 @@ class Renderer {
       wrap.appendChild(img);
       slot.appendChild(wrap);
     });
+
+    // 작업 2: 말하는 캐릭터만 밝게, 나머지 캐릭터는 살짝 어둡게
+    const spkStr = String(speakingId || '');
+    const speakingIds = new Set();
+    if (spkStr && !spkStr.includes('주인공') && !spkStr.includes('안내방송') && !spkStr.includes('관광객')) {
+      const checks = [
+        ['dakgalbi', ['닭갈비', '닭고기', '다고길', '다곡희', 'dakgalbi']],
+        ['yangnyeom', ['양념', '양연우', '양연미', 'yangnyeom']],
+        ['goguma', ['고구마', '고구민', '고규미', 'goguma']],
+        ['bokkeumbap', ['볶음밥', '박복검', '박복은', 'bokkeumbap']],
+      ];
+      for (const [cid, aliases] of checks) {
+        if (aliases.some(a => spkStr.includes(a))) speakingIds.add(cid);
+      }
+      // 1명만 서 있고 화자가 '???'인 경우 해당 캐릭터가 말하고 있음
+      if (speakingIds.size === 0 && spkStr.includes('???') && list.length === 1) {
+        speakingIds.add(list[0].id);
+      }
+    }
+
+    Object.values(slots).forEach(slot => {
+      if (!slot) return;
+      slot.classList.remove('is-speaking', 'is-dimmed', 'is-fading-out');
+      const cid = slot.dataset.charId;
+      if (!cid || !slot.classList.contains('visible')) return;
+      if (speakingIds.size > 0) {
+        slot.classList.add(speakingIds.has(cid) ? 'is-speaking' : 'is-dimmed');
+      }
+    });
+  }
+
+  // 항목 3: 캐릭터 스프라이트 0.5초 페이드아웃 후 정리
+  fadeOutCharacters(duration = 500, onDone = null) {
+    const slots = [
+      document.getElementById('char-slot-left'),
+      document.getElementById('char-slot-center'),
+      document.getElementById('char-slot-right'),
+    ].filter(s => s && s.classList.contains('visible'));
+
+    if (slots.length === 0 || duration <= 0) {
+      this._clearAllCharacterSlots();
+      if (typeof onDone === 'function') onDone();
+      return;
+    }
+
+    slots.forEach(s => s.classList.add('is-fading-out'));
+    setTimeout(() => {
+      slots.forEach(s => s.classList.remove('is-fading-out'));
+      this._clearAllCharacterSlots();
+      if (typeof onDone === 'function') onDone();
+    }, duration);
   }
 
   _makePlaceholderBox(charId, displayName, expression) {
@@ -536,48 +602,125 @@ class Renderer {
     }
   }
 
-  startTyping(text, textSpeed, onComplete) {
+  setNarrationMode(isCenter, opts = {}) {
+    const variant = opts.variant || 'default';
+    const mode = isCenter ? `center:${variant}` : 'bottom';
+    const modeChanged = this._lastBoxMode !== mode || !!opts.forceEnter;
+    this._isCenterMode = !!isCenter;
+    this._lastBoxMode = mode;
+
+    if (this.centerNarrationBox) {
+      this.centerNarrationBox.classList.toggle('hidden', !isCenter);
+      this.centerNarrationBox.classList.remove('narration-flashback-ex', 'narration-flashback-player', 'narration-billboard');
+      if (isCenter) {
+        if (variant === 'flashback-ex') this.centerNarrationBox.classList.add('narration-flashback-ex');
+        else if (variant === 'flashback-player') this.centerNarrationBox.classList.add('narration-flashback-player');
+        else if (variant === 'billboard') this.centerNarrationBox.classList.add('narration-billboard');
+      }
+    }
+    if (this.centerNarrationSpeaker) {
+      const cSpk = isCenter && opts.centerSpeaker ? String(opts.centerSpeaker) : '';
+      this.centerNarrationSpeaker.textContent = cSpk;
+      this.centerNarrationSpeaker.classList.toggle('hidden', !cSpk);
+    }
+    if (this.dialogueBox) {
+      this.dialogueBox.classList.toggle('hidden', !!isCenter);
+    }
+
+    if (modeChanged && !opts.fastMode) {
+      if (isCenter && this.centerNarrationBox) {
+        this.centerNarrationBox.classList.remove('narration-enter');
+        void this.centerNarrationBox.offsetWidth;
+        this.centerNarrationBox.classList.add('narration-enter');
+      } else if (!isCenter && this.dialogueBox) {
+        this.dialogueBox.classList.remove('dialogue-enter');
+        void this.dialogueBox.offsetWidth;
+        this.dialogueBox.classList.add('dialogue-enter');
+      }
+    }
+  }
+
+  isTyping() {
+    return this._typingTimer !== null;
+  }
+
+  _getActiveTextEl() {
+    return this._isCenterMode && this.centerNarrationText
+      ? this.centerNarrationText
+      : this.dialogueText;
+  }
+
+  startTyping(text, textSpeed, onComplete, opts = {}) {
     this.completeTyping();
 
+    const parsed = typeof parseInlineTags === 'function'
+      ? parseInlineTags(text || '')
+      : { plainText: text || '', tokens: Array.from(text || '').map(ch => ({ type: 'char', char: ch, slow: false, shake: false })) };
+
     this._typingText = text || '';
+    this._typingPlain = parsed.plainText;
+    this._typingTokens = parsed.tokens;
     this._typingIdx = 0;
     this._typingCallback = onComplete;
-    if (this.dialogueText) this.dialogueText.textContent = '';
+
+    const targetEl = this._getActiveTextEl();
+    if (targetEl) targetEl.textContent = '';
 
     this.setArrow(false);
 
-    if (textSpeed <= 0) {
-      if (this.dialogueText) this.dialogueText.textContent = this._typingText;
+    const fastMode = !!opts.fastMode;
+    if (textSpeed <= 0 || opts.instant) {
+      if (targetEl) targetEl.textContent = this._typingPlain;
       this.setArrow(true);
       if (typeof onComplete === 'function') onComplete();
       return;
     }
 
-    this._typingTimer = setInterval(() => {
-      if (this._typingIdx < this._typingText.length) {
-        if (this.dialogueText) {
-          this.dialogueText.textContent += this._typingText[this._typingIdx];
-        }
-        this._typingIdx++;
-      } else {
-        clearInterval(this._typingTimer);
-        this._typingTimer = null;
+    const allowShake = !this.reducedMotion && !fastMode;
+    const step = () => {
+      this._typingTimer = null;
+      if (this._typingIdx >= this._typingTokens.length) {
         this.setArrow(true);
         if (typeof this._typingCallback === 'function') {
           const cb = this._typingCallback;
           this._typingCallback = null;
           cb();
         }
+        return;
       }
-    }, textSpeed);
+
+      const tok = this._typingTokens[this._typingIdx++];
+      if (tok.type === 'pause') {
+        const delay = fastMode ? 0 : tok.ms;
+        this._typingTimer = setTimeout(step, delay);
+        return;
+      }
+
+      if (targetEl) {
+        if (tok.shake && allowShake && typeof document !== 'undefined') {
+          const sp = document.createElement('span');
+          sp.className = 'inline-shake';
+          sp.textContent = tok.char;
+          targetEl.appendChild(sp);
+        } else {
+          targetEl.appendChild(document.createTextNode(tok.char));
+        }
+      }
+
+      const nextDelay = (tok.slow && !fastMode) ? Math.round(textSpeed * 2.4) : textSpeed;
+      this._typingTimer = setTimeout(step, nextDelay);
+    };
+
+    this._typingTimer = setTimeout(step, textSpeed);
   }
 
   completeTyping() {
     if (this._typingTimer !== null) {
-      clearInterval(this._typingTimer);
+      clearTimeout(this._typingTimer);
       this._typingTimer = null;
-      if (this.dialogueText) {
-        this.dialogueText.textContent = this._typingText;
+      const targetEl = this._getActiveTextEl();
+      if (targetEl) {
+        targetEl.textContent = this._typingPlain;
       }
       this.setArrow(true);
       if (typeof this._typingCallback === 'function') {
@@ -590,7 +733,10 @@ class Renderer {
 
   setArrow(show) {
     if (this.dialogueArrow) {
-      this.dialogueArrow.style.visibility = show ? 'visible' : 'hidden';
+      this.dialogueArrow.style.visibility = (!this._isCenterMode && show) ? 'visible' : 'hidden';
+    }
+    if (this.centerNarrationArrow) {
+      this.centerNarrationArrow.style.visibility = (this._isCenterMode && show) ? 'visible' : 'hidden';
     }
   }
 
@@ -791,8 +937,16 @@ class Renderer {
   showChoices(question, options, onSelect, opts = {}) {
     if (!this.choicesContainer) return;
     this.setArrow(false);
+    this._choiceSelectPending = false;
     this.choicesContainer.innerHTML = '';
     this.choicesContainer.classList.remove('hidden', 'choices-left-aligned');
+
+    // 작업 4: 선택지 배경 딤 오버레이 표시
+    if (this.choicesDimOverlay) {
+      this.choicesDimOverlay.classList.remove('hidden');
+      void this.choicesDimOverlay.offsetWidth;
+      this.choicesDimOverlay.classList.add('visible');
+    }
 
     if (question) {
       const qEl = document.createElement('div');
@@ -803,6 +957,7 @@ class Renderer {
       this.choicesContainer.appendChild(qEl);
     }
 
+    const buttons = [];
     options.forEach((opt, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -810,9 +965,11 @@ class Renderer {
       const isLocked = !!opt.disabled && !isCompleted;
       btn.className = [
         'choice-btn',
+        'choice-enter',
         isLocked ? 'disabled-choice locked-choice' : '',
         isCompleted ? 'completed-choice' : '',
       ].filter(Boolean).join(' ');
+      btn.style.setProperty('--choice-idx', String(idx));
 
       const cleanText = (opt.text || '')
         .replace(/\s*—\s*효과\s*:.*$/, '')
@@ -850,19 +1007,95 @@ class Renderer {
           btn.textContent = cleanText;
         }
         btn.addEventListener('click', () => {
-          this.hideChoices();
-          if (typeof onSelect === 'function') onSelect(idx);
+          if (this._choiceSelectPending) return;
+          this._choiceSelectPending = true;
+
+          // 선택한 버튼 0.3초 반짝임 + 나머지 페이드아웃
+          const duration = opts.instant ? 0 : (this.reducedMotion ? 180 : 300);
+          buttons.forEach((b, bIdx) => {
+            if (bIdx === idx) b.classList.add('is-selected-flash');
+            else b.classList.add('is-other-fadeout');
+          });
+          if (this.choicesDimOverlay) this.choicesDimOverlay.classList.remove('visible');
+
+          if (duration <= 0) {
+            this.hideChoices();
+            if (typeof onSelect === 'function') onSelect(idx);
+          } else {
+            setTimeout(() => {
+              this.hideChoices();
+              if (typeof onSelect === 'function') onSelect(idx);
+            }, duration);
+          }
         });
       }
 
+      buttons.push(btn);
       this.choicesContainer.appendChild(btn);
     });
   }
 
   hideChoices() {
+    this._choiceSelectPending = false;
+    if (this.choicesDimOverlay) {
+      this.choicesDimOverlay.classList.remove('visible');
+      this.choicesDimOverlay.classList.add('hidden');
+    }
     if (this.choicesContainer) {
       this.choicesContainer.innerHTML = '';
       this.choicesContainer.classList.add('hidden');
+    }
+  }
+
+  // ─── 작업 5: 장소 도착 타이틀 카드 (페이드인 0.4s -> 유지 1.2s -> 페이드아웃 0.4s, 터치 스킵) ───
+
+  showPlaceTitleCard(placeName, onComplete) {
+    this.clearPlaceTitleCard();
+    if (!this.placeTitleCard || !this.placeTitleText || !placeName) {
+      if (typeof onComplete === 'function') onComplete();
+      return;
+    }
+
+    if (this.dialogueBox) this.dialogueBox.classList.add('hidden');
+    if (this.centerNarrationBox) this.centerNarrationBox.classList.add('hidden');
+    this._lastBoxMode = null;
+
+    this.placeTitleText.textContent = placeName;
+    this.placeTitleCard.classList.remove('hidden', 'visible');
+    void this.placeTitleCard.offsetWidth;
+    this.placeTitleCard.classList.add('visible');
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      this.clearPlaceTitleCard();
+      if (typeof onComplete === 'function') onComplete();
+    };
+    this._placeCardDone = finish;
+
+    this.placeTitleCard.onclick = (e) => {
+      if (e) e.stopPropagation();
+      finish();
+    };
+
+    const holdEnd = setTimeout(() => {
+      if (this.placeTitleCard) this.placeTitleCard.classList.remove('visible');
+    }, 1600);
+    const fadeEnd = setTimeout(finish, 2050);
+    this._placeCardTimers.push(holdEnd, fadeEnd);
+  }
+
+  clearPlaceTitleCard() {
+    if (this._placeCardTimers && this._placeCardTimers.length) {
+      this._placeCardTimers.forEach(t => clearTimeout(t));
+      this._placeCardTimers = [];
+    }
+    this._placeCardDone = null;
+    if (this.placeTitleCard) {
+      this.placeTitleCard.onclick = null;
+      this.placeTitleCard.classList.remove('visible');
+      this.placeTitleCard.classList.add('hidden');
     }
   }
 
@@ -1176,6 +1409,7 @@ class Renderer {
     const sliderSfx = document.getElementById('slider-sfx');
     const labelSfx = document.getElementById('label-sfx');
     const toggleAffinity = document.getElementById('toggle-affinity');
+    const toggleReducedMotion = document.getElementById('toggle-reduced-motion');
 
     if (sliderSpeed) {
       sliderSpeed.value = settings.textSpeed ?? 40;
@@ -1195,6 +1429,9 @@ class Renderer {
     if (toggleAffinity) {
       toggleAffinity.checked = settings.showAffinity !== false;
     }
+    if (toggleReducedMotion) {
+      toggleReducedMotion.checked = !!settings.reducedMotion;
+    }
 
     const saveBtn = document.getElementById('btn-settings-save');
     const cancelBtn = document.getElementById('btn-settings-cancel');
@@ -1206,6 +1443,7 @@ class Renderer {
           bgmVolume: Number(sliderBgm ? sliderBgm.value : 0.5),
           sfxVolume: Number(sliderSfx ? sliderSfx.value : 0.7),
           showAffinity: toggleAffinity ? toggleAffinity.checked : true,
+          reducedMotion: toggleReducedMotion ? toggleReducedMotion.checked : false,
         };
         if (typeof onSave === 'function') onSave(newSettings);
         this.hideSettingsModal();

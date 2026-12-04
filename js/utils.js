@@ -294,6 +294,63 @@ function resolveTextVariables(text, variables = {}) {
   return result;
 }
 
+/**
+ * 인라인 연출 태그([slow]...[/slow], [shake]...[/shake], [pause=ms]) 제거
+ * - 태그 제거 후 문자열은 원본 텍스트와 완전히 같아야 함
+ */
+const INLINE_TAG_REGEX = /\[(\/?)(slow|shake)\]|\[pause=(\d+)\]/g;
+
+function stripInlineTags(text) {
+  if (!text || typeof text !== 'string') return text || '';
+  return text.replace(INLINE_TAG_REGEX, '');
+}
+
+/**
+ * 인라인 연출 태그 파서
+ * @param {string} text
+ * @returns {{ plainText: string, tokens: Array<{ type: 'char', char: string, slow: boolean, shake: boolean } | { type: 'pause', ms: number }> }}
+ */
+function parseInlineTags(text) {
+  const src = typeof text === 'string' ? text : '';
+  const tokens = [];
+  let plainText = '';
+  let slowDepth = 0;
+  let shakeDepth = 0;
+  let lastIndex = 0;
+
+  INLINE_TAG_REGEX.lastIndex = 0;
+  let m;
+  while ((m = INLINE_TAG_REGEX.exec(src)) !== null) {
+    if (m.index > lastIndex) {
+      const seg = src.slice(lastIndex, m.index);
+      for (const ch of seg) {
+        tokens.push({ type: 'char', char: ch, slow: slowDepth > 0, shake: shakeDepth > 0 });
+        plainText += ch;
+      }
+    }
+    if (m[3] !== undefined) {
+      const ms = Math.max(0, Math.min(5000, parseInt(m[3], 10) || 0));
+      if (ms > 0) tokens.push({ type: 'pause', ms });
+    } else {
+      const isClose = m[1] === '/';
+      const tag = m[2];
+      if (tag === 'slow') slowDepth = Math.max(0, slowDepth + (isClose ? -1 : 1));
+      else if (tag === 'shake') shakeDepth = Math.max(0, shakeDepth + (isClose ? -1 : 1));
+    }
+    lastIndex = INLINE_TAG_REGEX.lastIndex;
+  }
+
+  if (lastIndex < src.length) {
+    const tail = src.slice(lastIndex);
+    for (const ch of tail) {
+      tokens.push({ type: 'char', char: ch, slow: slowDepth > 0, shake: shakeDepth > 0 });
+      plainText += ch;
+    }
+  }
+
+  return { plainText, tokens };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     deepClone,
@@ -306,7 +363,9 @@ if (typeof module !== 'undefined' && module.exports) {
     appendJosa,
     getDisplayName,
     CHARACTER_DISPLAY_NAMES,
-    resolveTextVariables
+    resolveTextVariables,
+    stripInlineTags,
+    parseInlineTags
   };
 }
 

@@ -197,21 +197,22 @@ class UIController {
   }
 
   _bindEvents() {
-    // 1. 대사창 터치 및 클릭 (모바일 중복 탭 방지)
-    const dialogueBox = document.getElementById('dialogue-box');
-    if (dialogueBox) {
+    // 1. 대사창(하단 + 중앙 나레이션) 터치 및 클릭 (모바일 중복 탭 방지)
+    ['dialogue-box', 'center-narration-box'].forEach(boxId => {
+      const box = document.getElementById(boxId);
+      if (!box) return;
       let lastTouchTime = 0;
-      dialogueBox.addEventListener('touchstart', (e) => {
+      box.addEventListener('touchstart', () => {
         lastTouchTime = Date.now();
         this._handleAdvanceDialogue();
       }, { passive: true });
 
-      dialogueBox.addEventListener('click', (e) => {
+      box.addEventListener('click', () => {
         // touchstart 직후 350ms 이내에 합성되는 click 이벤트 중복 실행 차단
         if (Date.now() - lastTouchTime < 350) return;
         this._handleAdvanceDialogue();
       });
-    }
+    });
 
     // 2. 키보드 단축키
     window.addEventListener('keydown', (e) => {
