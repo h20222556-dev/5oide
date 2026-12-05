@@ -3856,6 +3856,522 @@ body.reduced-motion #center-narration-box.narration-flashback-player.narration-e
   filter: none !important;
 }
 
+/* ============================================================
+   기록실 — 엔딩 특별 씬 앨범 갤러리 (3D 카드 뒤집기 · 잠금 흔들림 · 확대 보기)
+   ============================================================ */
+#modal-gallery .modal-gallery-content {
+  width: min(860px, 94vw);
+  max-height: 88vh;
+  max-height: 88svh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.gallery-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(244, 169, 196, 0.55);
+  flex-shrink: 0;
+}
+
+.gallery-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gallery-progress {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--lavender-soft);
+  border: 1px solid var(--lavender);
+  color: var(--plum);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.gallery-close-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: var(--lavender-soft);
+  color: var(--plum);
+  border: var(--ui-border-width) solid rgba(185, 168, 226, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gallery-close-btn:hover,
+.gallery-close-btn:focus-visible {
+  background: var(--pink-soft);
+  border-color: var(--pink-main);
+  outline: 2px solid var(--plum);
+  outline-offset: 2px;
+}
+
+/* 개발 환경 전용 테스트 바 */
+.gallery-dev-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border-radius: var(--ui-radius-sm);
+  background: rgba(238, 233, 250, 0.72);
+  border: 1px dashed var(--lavender);
+  font-size: 12px;
+  color: var(--plum);
+  flex-shrink: 0;
+}
+
+.gallery-dev-bar.hidden {
+  display: none !important;
+}
+
+.gallery-dev-btn {
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--ivory);
+  border: 1px solid var(--lavender);
+  color: var(--plum);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gallery-dev-btn:hover {
+  background: var(--pink-soft);
+  border-color: var(--pink-main);
+}
+
+/* 앨범 그리드 */
+#gallery-grid.gallery-album-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 4px 2px 8px;
+}
+
+/* 폴라로이드 / 앨범 카드 래퍼 (3D 시점) */
+.gallery-album-card {
+  position: relative;
+  aspect-ratio: 4 / 3.5;
+  min-height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gallery-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  border-radius: var(--ui-radius-md);
+}
+
+.gallery-album-card.is-unlocked.is-flipped .gallery-card-inner {
+  transform: rotateY(180deg);
+}
+
+.gallery-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--ui-radius-md);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 해금 앞면 (폴라로이드 느낌: 아이보리/연핑크 배경, 얇은 핑크 테두리) */
+.gallery-album-card.is-unlocked .gallery-card-front {
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--pink-soft) 100%);
+  border: var(--ui-border-width) solid var(--pink-main);
+  box-shadow: var(--ui-shadow);
+  padding: 10px 10px 10px;
+  gap: 8px;
+}
+
+.gallery-thumb-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  border-radius: var(--ui-radius-sm);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender-soft) 100%);
+  border: 1px solid rgba(244, 169, 196, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-thumb-placeholder {
+  padding: 12px;
+  text-align: center;
+  color: var(--plum);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.gallery-thumb-placeholder small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gray-violet-text);
+  word-break: break-all;
+}
+
+.gallery-new-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pink-main);
+  color: var(--plum-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 8px rgba(112, 67, 95, 0.22);
+}
+
+.gallery-front-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.gallery-flip-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-violet-text);
+}
+
+.gallery-zoom-btn {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ivory);
+  border: 1px solid var(--pink-main);
+  color: var(--plum);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.gallery-zoom-btn:hover,
+.gallery-zoom-btn:focus-visible {
+  background: var(--pink-tag-bg);
+  outline: 2px solid var(--plum);
+  outline-offset: 1px;
+}
+
+/* 해금 뒷면 (엔딩 제목 · 관련 캐릭터 · 요약) */
+.gallery-album-card.is-unlocked .gallery-card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, var(--ivory) 0%, #FDF2F7 100%);
+  border: var(--ui-border-width) solid var(--pink-main);
+  box-shadow: var(--ui-shadow);
+  padding: 18px 16px 14px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.gallery-back-char {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--pink-tag-bg);
+  border: 1px solid var(--pink-main);
+  color: var(--plum);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.gallery-back-title {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--plum);
+  line-height: 1.42;
+  word-break: keep-all;
+  margin: 0;
+}
+
+.gallery-back-summary {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gray-violet-text);
+  word-break: keep-all;
+  margin: 0;
+}
+
+.gallery-back-hint {
+  margin-top: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray-violet-text);
+}
+
+/* 미달성 잠금 카드 (연라벤더 배경 · 회색 보라 글자 · 잠금 아이콘 · 힌트 비노출) */
+.gallery-album-card.is-locked .gallery-card-front {
+  background: var(--lavender-soft);
+  border: var(--ui-border-width) solid var(--lavender);
+  box-shadow: 0 4px 14px rgba(112, 67, 95, 0.10);
+  padding: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.gallery-locked-frame {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 92px;
+  border-radius: var(--ui-radius-sm);
+  background: linear-gradient(135deg, rgba(185, 168, 226, 0.28) 0%, rgba(244, 169, 196, 0.18) 100%);
+  border: 1px dashed var(--gray-violet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-violet);
+  backdrop-filter: blur(4px);
+}
+
+.gallery-locked-title {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gray-violet-text);
+  margin: 2px 0 0;
+}
+
+.gallery-locked-desc {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray-violet-text);
+  line-height: 1.4;
+  word-break: keep-all;
+  margin: 0;
+}
+
+@keyframes galleryLockedShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-5px); }
+  40%      { transform: translateX(5px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(3px); }
+}
+
+.gallery-album-card.is-locked.is-locked-shake {
+  animation: galleryLockedShake 0.34s ease;
+}
+
+/* 모션 줄이기: 3D 회전 대신 짧은 페이드 전환 + 잠금 흔들림 생략 */
+body.reduced-motion .gallery-card-inner {
+  transition: none !important;
+  transform: none !important;
+}
+
+body.reduced-motion .gallery-album-card.is-unlocked .gallery-card-front,
+body.reduced-motion .gallery-album-card.is-unlocked .gallery-card-back {
+  transform: none !important;
+  transition: opacity 0.2s ease !important;
+}
+
+body.reduced-motion .gallery-album-card.is-unlocked:not(.is-flipped) .gallery-card-back {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.reduced-motion .gallery-album-card.is-unlocked.is-flipped .gallery-card-front {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.reduced-motion .gallery-album-card.is-unlocked.is-flipped .gallery-card-back {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.reduced-motion .gallery-album-card.is-locked.is-locked-shake {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+  .gallery-album-card.is-unlocked .gallery-card-front,
+  .gallery-album-card.is-unlocked .gallery-card-back {
+    transform: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+  .gallery-album-card.is-unlocked:not(.is-flipped) .gallery-card-back,
+  .gallery-album-card.is-unlocked.is-flipped .gallery-card-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gallery-album-card.is-locked.is-locked-shake {
+    animation: none !important;
+  }
+}
+
+/* 확대 보기 라이트박스 */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(20, 12, 28, 0.80);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.gallery-lightbox.hidden {
+  display: none !important;
+}
+
+.gallery-lightbox-card {
+  position: relative;
+  width: min(880px, 94vw);
+  max-height: 90vh;
+  max-height: 90svh;
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--pink-soft) 100%);
+  border: var(--ui-border-width) solid var(--pink-main);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 253, 251, 0.94);
+  border: var(--ui-border-width) solid var(--pink-main);
+  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-lightbox-media {
+  width: 100%;
+  max-height: 70vh;
+  min-height: 220px;
+  border-radius: var(--ui-radius-md);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender-soft) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-lightbox-media img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+}
+
+.gallery-lightbox-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 6px;
+  color: var(--plum);
+  flex-wrap: wrap;
+}
+
+.gallery-lightbox-caption strong {
+  font-family: var(--font-title);
+  font-size: 1rem;
+}
+
+.gallery-lightbox-caption span {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gray-violet-text);
+}
+
+@media (max-width: 600px) {
+  #modal-gallery .modal-gallery-content {
+    width: 94vw;
+    max-height: 90svh;
+    padding: 14px 14px;
+  }
+
+  #gallery-grid.gallery-album-grid {
+    grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+    gap: 12px;
+  }
+
+  .gallery-album-card {
+    min-height: 196px;
+  }
+}
+
 /* 작업 3: 인라인 [shake] 구간 글자 떨림 */
 @keyframes inlineTextShake {
   0%, 100% { transform: translate(0, 0); }

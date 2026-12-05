@@ -60,6 +60,7 @@ class GameEngine {
     this._currentSprites = [];
     this.choiceShuffleConfig = { enabled: true, seed: null, excludeChoiceIds: [], excludeKinds: [] };
     this.dialogueTagsConfig = { rules: [] };
+    this.endingsCatalog = [];
     this._pendingRestoredChoiceOrder = null;
     this._shuffleRng = null;
     this._shuffleSeedUsed = null;
@@ -105,8 +106,8 @@ class GameEngine {
   setAchievedEndings() {}
 
   async init() {
-    // 1. config 및 에셋 매니페스트, 배경 설정, 선택지 셔플 설정, 대사 인라인 태그 설정 병렬 로드
-    const [cfg, scale, chars, manifest, bgConfig, shuffleConfig, tagsConfig] = await Promise.all([
+    // 1. config 및 에셋 매니페스트, 배경 설정, 선택지 셔플 설정, 대사 인라인 태그, 엔딩 목록 병렬 로드
+    const [cfg, scale, chars, manifest, bgConfig, shuffleConfig, tagsConfig, endingsConfig] = await Promise.all([
       loadJSON('config/game_config.json'),
       loadJSON('config/score_scale.json'),
       loadJSON('config/characters.json'),
@@ -126,6 +127,10 @@ class GameEngine {
         console.warn('[GameEngine] dialogue_tags.json 로드 실패:', err);
         return null;
       }),
+      loadJSON('config/endings.json').catch(err => {
+        console.warn('[GameEngine] endings.json 로드 실패:', err);
+        return null;
+      }),
     ]);
     this.config = cfg;
     this.scoreScale = scale;
@@ -140,6 +145,9 @@ class GameEngine {
     }
     if (tagsConfig && Array.isArray(tagsConfig.rules)) {
       this.dialogueTagsConfig = tagsConfig;
+    }
+    if (Array.isArray(endingsConfig)) {
+      this.endingsCatalog = endingsConfig;
     }
     this._resetShuffleRng();
 
@@ -545,13 +553,6 @@ class GameEngine {
     if (sceneId === 's03_lego' && !this.state.day1Visited.includes('lego')) this.state.day1Visited.push('lego');
     else if (sceneId === 's03_skywalk' && !this.state.day1Visited.includes('skywalk')) this.state.day1Visited.push('skywalk');
     else if (sceneId === 's03_myeongdong' && !this.state.day1Visited.includes('myeongdong')) this.state.day1Visited.push('myeongdong');
-
-    // 엔딩 씬이면 갤러리 등록
-    if (scene.type === 'ending') {
-      if (this.saveManager) {
-        this.saveManager.addEndingToGallery(scene.id);
-      }
-    }
 
     // 작업 5: Day 1 3개 장소 첫 도착 시 장소 타이틀 카드 표시 후 기존 장소 소개 나레이션 이어감
     const PLACE_TITLE_MAP = {
@@ -967,12 +968,28 @@ class GameEngine {
       return;
     }
 
-    // 4. 엔딩 씬 대사 종료 후 -> 엔딩 타이틀 + 타이틀 복귀 버튼
+    // 4. 엔딩 씬 대사 종료 후 -> 엔딩 달성 저장(완료 시점) + 해금 팝업 + 타이틀 복귀 버튼
     if (scene.type === 'ending') {
+      let newlyUnlocked = false;
+      if (this.saveManager && typeof this.saveManager.addEndingToGallery === 'function') {
+        newlyUnlocked = !!this.saveManager.addEndingToGallery(scene.id);
+      }
       const endLabel = scene.endingTitle ? `엔딩: ${scene.endingTitle}` : '이야기가 마무리되었습니다.';
       this._presentChoices(endLabel, [
         { text: '타이틀 화면으로 돌아가기', next: '__TITLE__' }
       ], { isEndingTitle: true, choiceId: 'ending_return_title', choiceKind: 'ending_action' });
+
+      if (newlyUnlocked) {
+        if (this.ui && this.ui.confirmPopup && typeof this.ui.confirmPopup.show === 'function') {
+          this.ui.confirmPopup.show({
+            message: '새로운 추억이 해금되었습니다!',
+            confirmLabel: '확인',
+            alertOnly: true,
+          });
+        } else if (this.renderer && typeof this.renderer.showToast === 'function') {
+          this.renderer.showToast('새로운 추억이 해금되었습니다!');
+        }
+      }
       return;
     }
 
@@ -1687,24 +1704,47 @@ class GameEngine {
     }
   }
 
-  // ─── 기록실 데이터 ─────────────────────────────────────────────────────────
+  // ─── 기록실 데이터 (config/endings.json 기반) ──────────────────────────────
 
   getGalleryData() {
-    const dakgalbiName = this.currentCharacters.dakgalbi?.name || '닭갈비';
-    const yangnyeomName = this.currentCharacters.yangnyeom?.name || '양념';
-    const gogumaName = this.currentCharacters.goguma?.name || '고구마';
-    const bokkeumbapName = this.currentCharacters.bokkeumbap?.name || '볶음밥';
+    const gender = this.state.gender || 'female';
+    const vars = {
+      player: this.state.playerName || '주인공',
+      dakgalbi: this.currentCharacters.dakgalbi?.name || (gender === 'male' ? '다고길' : '다곡희'),
+      양념: this.currentCharacters.yangnyeom?.name || (gender === 'male' ? '양연우' : '양연미'),
+      yangnyeom: this.currentCharacters.yangnyeom?.name || (gender === 'male' ? '양연우' : '양연미'),
+      고구마: this.currentCharacters.goguma?.name || (gender === 'male' ? '고구민' : '고규미'),
+      goguma: this.currentCharacters.goguma?.name || (gender === 'male' ? '고구민' : '고규미'),
+      볶음밥: this.currentCharacters.bokkeumbap?.name || (gender === 'male' ? '박복검' : '박복은'),
+      bokkeumbap: this.currentCharacters.bokkeumbap?.name || (gender === 'male' ? '박복검' : '박복은'),
+    };
+    const resolveStr = (s) => (typeof resolveTextVariables === 'function' ? resolveTextVariables(s || '', vars) : (s || ''));
 
-    const allEndings = [
-      { id: 'ending_dakgalbi', title: `${dakgalbiName} 엔딩: 너와 함께하는 춘천`, badge: 'NORMAL', description: `${dakgalbiName}에게 마음을 전하고 둘만의 여행을 시작하는 엔딩.` },
-      { id: 'ending_yangnyeom', title: `${yangnyeomName} 엔딩: 솔직해지는 순간`, badge: 'NORMAL', description: `${yangnyeomName}와 솔직한 마음을 나누는 엔딩.` },
-      { id: 'ending_goguma', title: `${gogumaName} 엔딩: 나를 위한 선택`, badge: 'NORMAL', description: `${gogumaName}와 함께 행복해지는 방법을 찾아가는 엔딩.` },
-      { id: 'ending_bokkeumbap_reunion', title: `${bokkeumbapName} 히든 엔딩: 다시, 우리라는 이름으로.`, badge: 'SECRET', description: `선착장에서 재회한 ${bokkeumbapName}와 다시 시작하는 엔딩.` },
-      { id: 'ending_bokkeumbap_normal', title: `${bokkeumbapName} 노멀 엔딩: 각자의 속도로`, badge: 'NORMAL', description: `선착장에서 ${bokkeumbapName}와의 약속에 마침표를 찍는 엔딩.` },
-      { id: 'ending_alone', title: '혼자 돌아가기 엔딩: 나만의 여행', badge: 'SOLO', description: '누구에게도 마음을 전하지 않고 춘천을 떠나며 다시 올 날을 기약하는 엔딩.' },
-    ];
+    const sourceList = Array.isArray(this.endingsCatalog) && this.endingsCatalog.length > 0
+      ? this.endingsCatalog
+      : [
+          { id: 'ending_dakgalbi', title: '(자리표시자) 닭갈비 엔딩 제목', character: '{닭갈비}', sceneImage: 'assets/cg/ending_dakgalbi.png', summary: '' },
+          { id: 'ending_yangnyeom', title: '(자리표시자) 양념 엔딩 제목', character: '{양념}', sceneImage: 'assets/cg/ending_yangnyeom.png', summary: '' },
+          { id: 'ending_goguma', title: '(자리표시자) 고구마 엔딩 제목', character: '{고구마}', sceneImage: 'assets/cg/ending_goguma.png', summary: '' },
+          { id: 'ending_bokkeumbap', title: '(자리표시자) 볶음밥 히든 엔딩 제목', character: '{볶음밥}', sceneImage: 'assets/cg/ending_bokkeumbap.png', summary: '', isHidden: true },
+          { id: 'ending_alone', title: '(자리표시자) 혼자 돌아가는 엔딩 제목', character: '{주인공}', sceneImage: 'assets/cg/ending_alone.png', summary: '' },
+        ];
+
+    const allEndings = sourceList.map(ed => ({
+      id: ed.id,
+      title: resolveStr(ed.title),
+      character: resolveStr(ed.character),
+      sceneImage: ed.sceneImage || '',
+      summary: resolveStr(ed.summary || ''),
+      isHidden: !!ed.isHidden,
+      isPlaceholderTitle: !!ed.isPlaceholderTitle,
+      isPlaceholderImage: !!ed.isPlaceholderImage,
+    }));
 
     const achievedEndings = this.saveManager ? this.saveManager.loadAchievements() : new Set();
-    return { allEndings, achievedEndings };
+    const newEndings = (this.saveManager && typeof this.saveManager.loadNewEndings === 'function')
+      ? this.saveManager.loadNewEndings()
+      : new Set();
+    return { allEndings, achievedEndings, newEndings };
   }
 }
