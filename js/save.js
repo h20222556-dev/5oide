@@ -240,38 +240,92 @@ class SaveManager {
     }
   }
 
-  // ─── 기록실 (영구 달성 엔딩) ─────────────────────────────────────────────────
+  // ─── 기록실 (영구 달성 엔딩, 세이브 슬롯과 독립) ─────────────────────────────
+
+  static normalizeEndingId(endingId) {
+    if (!endingId) return '';
+    if (endingId === 'ending_bokkeumbap_reunion' || endingId === 'ending_bokkeumbap_normal') {
+      return 'ending_bokkeumbap';
+    }
+    return String(endingId);
+  }
 
   saveGallery(galleryData) {
     try {
       localStorage.setItem(`${this.KEY_PREFIX}gallery`, JSON.stringify(galleryData));
+      return true;
     } catch (err) {
       console.warn('[SaveManager] 갤러리 저장 실패:', err);
+      return false;
     }
   }
 
   loadGallery() {
     try {
       const raw = localStorage.getItem(`${this.KEY_PREFIX}gallery`);
-      if (!raw) return { endings: [] };
-      return JSON.parse(raw);
+      if (!raw) return { endings: [], seenInGallery: [] };
+      const parsed = JSON.parse(raw);
+      const rawEndings = Array.isArray(parsed?.endings) ? parsed.endings : [];
+      const endings = Array.from(new Set(rawEndings.map(SaveManager.normalizeEndingId).filter(Boolean)));
+      const rawSeen = Array.isArray(parsed?.seenInGallery) ? parsed.seenInGallery : [];
+      const seenInGallery = Array.from(new Set(rawSeen.map(SaveManager.normalizeEndingId).filter(Boolean)));
+      return { endings, seenInGallery };
     } catch (err) {
       console.warn('[SaveManager] 갤러리 로드 실패:', err);
-      return { endings: [] };
+      return { endings: [], seenInGallery: [] };
     }
   }
 
   loadAchievements() {
     const gallery = this.loadGallery();
-    return new Set(gallery.endings || []);
+    return new Set(gallery.endings);
+  }
+
+  loadNewEndings() {
+    const gallery = this.loadGallery();
+    const seen = new Set(gallery.seenInGallery);
+    return new Set(gallery.endings.filter(id => !seen.has(id)));
   }
 
   addEndingToGallery(endingId) {
+    const canonical = SaveManager.normalizeEndingId(endingId);
+    if (!canonical) return false;
     const gallery = this.loadGallery();
-    if (!gallery.endings) gallery.endings = [];
-    if (!gallery.endings.includes(endingId)) {
-      gallery.endings.push(endingId);
+    if (gallery.endings.includes(canonical)) {
+      return false;
+    }
+    gallery.endings.push(canonical);
+    this.saveGallery(gallery);
+    return true;
+  }
+
+  markGalleryEndingsSeen(endingIds) {
+    const ids = Array.isArray(endingIds) ? endingIds.map(SaveManager.normalizeEndingId).filter(Boolean) : [];
+    if (ids.length === 0) return;
+    const gallery = this.loadGallery();
+    const seen = new Set(gallery.seenInGallery);
+    let changed = false;
+    for (const id of ids) {
+      if (gallery.endings.includes(id) && !seen.has(id)) {
+        seen.add(id);
+        changed = true;
+      }
+    }
+    if (changed) {
+      gallery.seenInGallery = Array.from(seen);
       this.saveGallery(gallery);
     }
+  }
+
+  removeEndingFromGallery(endingId) {
+    const canonical = SaveManager.normalizeEndingId(endingId);
+    const gallery = this.loadGallery();
+    gallery.endings = gallery.endings.filter(id => id !== canonical);
+    gallery.seenInGallery = gallery.seenInGallery.filter(id => id !== canonical);
+    this.saveGallery(gallery);
+  }
+
+  resetGallery() {
+    this.saveGallery({ endings: [], seenInGallery: [] });
   }
 }

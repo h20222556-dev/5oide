@@ -236,6 +236,11 @@ class UIController {
 
       if (e.code === 'Escape') {
         if (this.confirmPopup?.isOpen() || this.saveModal?.isOpen()) return;
+        if (this.renderer && typeof this.renderer.isGalleryLightboxOpen === 'function' && this.renderer.isGalleryLightboxOpen()) {
+          e.preventDefault();
+          this.renderer.closeGalleryLightbox();
+          return;
+        }
         e.preventDefault();
         const nameModal = document.getElementById('modal-name');
         const genderModal = document.getElementById('modal-gender');
@@ -441,11 +446,40 @@ class UIController {
     if (this.renderer) this.renderer.hideSettingsModal();
   }
 
+  _isLocalDevHost() {
+    if (typeof window === 'undefined' || !window.location) return false;
+    const h = window.location.hostname;
+    return window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
+  }
+
   openGalleryModal() {
     if (!this.renderer || !this.engine) return;
     this._galleryModalOpen = true;
-    const { allEndings, achievedEndings } = this.engine.getGalleryData();
-    this.renderer.showGalleryModal(allEndings, achievedEndings);
+    const { allEndings, achievedEndings, newEndings } = this.engine.getGalleryData();
+    const isDev = this._isLocalDevHost();
+
+    this.renderer.showGalleryModal(allEndings, achievedEndings, {
+      newEndings,
+      devMode: isDev,
+      onDevAction: isDev ? (action, endingId) => {
+        if (!this.saveManager) return;
+        if (action === 'toggle') {
+          const cur = this.saveManager.loadAchievements();
+          if (cur.has(endingId)) this.saveManager.removeEndingFromGallery(endingId);
+          else this.saveManager.addEndingToGallery(endingId);
+        } else if (action === 'unlockAll') {
+          allEndings.forEach(ed => this.saveManager.addEndingToGallery(ed.id));
+        } else if (action === 'reset') {
+          this.saveManager.resetGallery();
+        }
+        this.openGalleryModal();
+      } : null,
+    });
+
+    // 기록실에서 한 번 본 NEW 엔딩은 다음 방문부터 NEW 배지 제거
+    if (this.saveManager && typeof this.saveManager.markGalleryEndingsSeen === 'function' && newEndings && newEndings.size > 0) {
+      this.saveManager.markGalleryEndingsSeen(Array.from(newEndings));
+    }
   }
 
   closeGalleryModal() {

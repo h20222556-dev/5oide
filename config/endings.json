@@ -1,0 +1,49 @@
+[
+  {
+    "id": "ending_dakgalbi",
+    "title": "(자리표시자) 닭갈비 엔딩 제목",
+    "character": "{닭갈비}",
+    "sceneImage": "assets/cg/ending_dakgalbi.png",
+    "summary": "",
+    "isPlaceholderTitle": true,
+    "isPlaceholderImage": true
+  },
+  {
+    "id": "ending_yangnyeom",
+    "title": "(자리표시자) 양념 엔딩 제목",
+    "character": "{양념}",
+    "sceneImage": "assets/cg/ending_yangnyeom.png",
+    "summary": "",
+    "isPlaceholderTitle": true,
+    "isPlaceholderImage": true
+  },
+  {
+    "id": "ending_goguma",
+    "title": "(자리표시자) 고구마 엔딩 제목",
+    "character": "{고구마}",
+    "sceneImage": "assets/cg/ending_goguma.png",
+    "summary": "",
+    "isPlaceholderTitle": true,
+    "isPlaceholderImage": true
+  },
+  {
+    "id": "ending_bokkeumbap",
+    "sceneIds": ["ending_bokkeumbap_reunion", "ending_bokkeumbap_normal"],
+    "title": "(자리표시자) 볶음밥 히든 엔딩 제목",
+    "character": "{볶음밥}",
+    "sceneImage": "assets/cg/ending_bokkeumbap.png",
+    "summary": "",
+    "isHidden": true,
+    "isPlaceholderTitle": true,
+    "isPlaceholderImage": true
+  },
+  {
+    "id": "ending_alone",
+    "title": "(자리표시자) 혼자 돌아가는 엔딩 제목",
+    "character": "{주인공}",
+    "sceneImage": "assets/cg/ending_alone.png",
+    "summary": "",
+    "isPlaceholderTitle": true,
+    "isPlaceholderImage": true
+  }
+]

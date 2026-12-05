@@ -1460,33 +1460,268 @@ class Renderer {
     if (this.settingsModal) this.settingsModal.classList.add('hidden');
   }
 
-  // ─── 기록실 모달 ───────────────────────────────────────────────────────────
+  // ─── 기록실 모달 (엔딩 특별 씬 3D 앨범 갤러리 + 확대 보기) ────────────────
 
-  showGalleryModal(allEndings, achievedEndings) {
+  showGalleryModal(allEndings, achievedEndings, opts = {}) {
     if (!this.galleryModal) return;
+
+    const list = Array.isArray(allEndings) ? allEndings : [];
+    const achievedSet = achievedEndings instanceof Set ? achievedEndings : new Set(achievedEndings || []);
+    const newSet = opts.newEndings instanceof Set ? opts.newEndings : new Set(opts.newEndings || []);
+
+    const progressEl = document.getElementById('gallery-progress');
+    const achievedCount = list.filter(ed => achievedSet.has(ed.id)).length;
+    if (progressEl) {
+      progressEl.textContent = `달성 ${achievedCount} / 전체 ${list.length}`;
+    }
+
+    // 개발 환경 전용 테스트 바 (배포 환경에서는 표시하지 않음)
+    const devBar = document.getElementById('gallery-dev-bar');
+    if (devBar) {
+      devBar.innerHTML = '';
+      if (opts.devMode && typeof opts.onDevAction === 'function') {
+        devBar.classList.remove('hidden');
+        const label = document.createElement('span');
+        label.textContent = '[DEV]';
+        label.style.fontWeight = '800';
+        devBar.appendChild(label);
+
+        list.forEach(ed => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gallery-dev-btn';
+          const isUnlocked = achievedSet.has(ed.id);
+          btn.textContent = `${isUnlocked ? '✓ ' : '+ '}${ed.id.replace('ending_', '')}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            opts.onDevAction('toggle', ed.id);
+          });
+          devBar.appendChild(btn);
+        });
+
+        const btnAll = document.createElement('button');
+        btnAll.type = 'button';
+        btnAll.className = 'gallery-dev-btn';
+        btnAll.textContent = '전체 해금';
+        btnAll.addEventListener('click', (e) => {
+          e.stopPropagation();
+          opts.onDevAction('unlockAll');
+        });
+        devBar.appendChild(btnAll);
+
+        const btnReset = document.createElement('button');
+        btnReset.type = 'button';
+        btnReset.className = 'gallery-dev-btn';
+        btnReset.textContent = '초기화';
+        btnReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          opts.onDevAction('reset');
+        });
+        devBar.appendChild(btnReset);
+      } else {
+        devBar.classList.add('hidden');
+      }
+    }
 
     const grid = document.getElementById('gallery-grid');
     if (grid) {
       grid.innerHTML = '';
-      allEndings.forEach(ed => {
-        const achieved = achievedEndings.has(ed.id);
+      list.forEach(ed => {
+        const achieved = achievedSet.has(ed.id);
         const card = document.createElement('div');
-        card.className = `gallery-card ${achieved ? 'achieved' : 'locked'}`;
+        card.className = `gallery-album-card ${achieved ? 'is-unlocked' : 'is-locked'}`;
+        card.dataset.endingId = ed.id;
+        card.tabIndex = 0;
 
-        if (achieved) {
-          const displayTitle = ed.title;
+        if (!achieved) {
+          // 미달성 상태: 제목·캐릭터·이미지 힌트 일절 비노출
+          card.setAttribute('aria-label', '미달성 엔딩. 아직 도달하지 못한 엔딩입니다.');
           card.innerHTML = `
-            <div class="gallery-card-badge">${ed.badge || '엔딩'}</div>
-            <h3 class="gallery-card-title">${displayTitle}</h3>
-            <p class="gallery-card-desc">${ed.description}</p>
+            <div class="gallery-card-inner">
+              <div class="gallery-card-face gallery-card-front">
+                <div class="gallery-locked-frame" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  </svg>
+                </div>
+                <h3 class="gallery-locked-title">???</h3>
+                <p class="gallery-locked-desc">아직 도달하지 못한 엔딩입니다</p>
+              </div>
+            </div>
           `;
+          const triggerShake = () => {
+            if (this.reducedMotion) return;
+            card.classList.remove('is-locked-shake');
+            void card.offsetWidth;
+            card.classList.add('is-locked-shake');
+          };
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerShake();
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              triggerShake();
+            }
+          });
         } else {
-          card.innerHTML = `
-            <div class="gallery-card-badge">미달성</div>
-            <h3 class="gallery-card-title">???</h3>
-            <p class="gallery-card-desc">${ed.id === 'ending_bokkeumbap' ? '특별한 조건으로 맞이하는 히든 엔딩' : '아직 도달하지 못한 엔딩입니다.'}</p>
+          // 달성 상태: 폴라로이드 앞면(썸네일 + NEW + 확대 버튼) <-> 0.6s 3D 뒤집기 뒷면(제목·캐릭터·요약)
+          const isNew = newSet.has(ed.id);
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-pressed', 'false');
+          card.setAttribute('aria-label', `${ed.title} 카드. 클릭하면 뒤집힙니다.`);
+
+          const inner = document.createElement('div');
+          inner.className = 'gallery-card-inner';
+
+          // 앞면
+          const front = document.createElement('div');
+          front.className = 'gallery-card-face gallery-card-front';
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'gallery-thumb-wrap';
+
+          if (isNew) {
+            const badge = document.createElement('span');
+            badge.className = 'gallery-new-badge';
+            badge.textContent = 'NEW';
+            thumbWrap.appendChild(badge);
+          }
+
+          const renderPlaceholder = (container) => {
+            container.innerHTML = `
+              <div class="gallery-thumb-placeholder">
+                특별 씬 이미지 자리표시자
+                <small>${ed.sceneImage || ''}</small>
+              </div>
+            `;
+          };
+
+          if (ed.sceneImage) {
+            const img = document.createElement('img');
+            img.className = 'gallery-thumb-img';
+            img.src = ed.sceneImage;
+            img.alt = ed.title || '엔딩 특별 씬';
+            img.draggable = false;
+            img.onerror = () => {
+              img.remove();
+              const ph = document.createElement('div');
+              renderPlaceholder(ph);
+              thumbWrap.appendChild(ph);
+            };
+            thumbWrap.appendChild(img);
+          } else {
+            const ph = document.createElement('div');
+            renderPlaceholder(ph);
+            thumbWrap.appendChild(ph);
+          }
+
+          const frontBar = document.createElement('div');
+          frontBar.className = 'gallery-front-bar';
+
+          const hint = document.createElement('span');
+          hint.className = 'gallery-flip-hint';
+          hint.textContent = '클릭해 뒤집기';
+
+          const zoomBtn = document.createElement('button');
+          zoomBtn.type = 'button';
+          zoomBtn.className = 'gallery-zoom-btn';
+          zoomBtn.setAttribute('aria-label', `${ed.title} 이미지 확대 보기`);
+          zoomBtn.innerHTML = `
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5"/>
+              <path d="M13.5 13.5L17 17" stroke-linecap="round"/>
+            </svg>
+            <span>확대</span>
           `;
+          zoomBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!card.classList.contains('is-flipped')) {
+              this.openGalleryLightbox(ed);
+            }
+          });
+
+          frontBar.appendChild(hint);
+          frontBar.appendChild(zoomBtn);
+          front.appendChild(thumbWrap);
+          front.appendChild(frontBar);
+
+          // 뒷면
+          const back = document.createElement('div');
+          back.className = 'gallery-card-face gallery-card-back';
+
+          if (ed.character) {
+            const charEl = document.createElement('span');
+            charEl.className = 'gallery-back-char';
+            charEl.textContent = ed.character;
+            back.appendChild(charEl);
+          }
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'gallery-back-title';
+          titleEl.textContent = ed.title || '';
+          back.appendChild(titleEl);
+
+          if (ed.summary) {
+            const sumEl = document.createElement('p');
+            sumEl.className = 'gallery-back-summary';
+            sumEl.textContent = ed.summary;
+            back.appendChild(sumEl);
+          }
+
+          const backHint = document.createElement('span');
+          backHint.className = 'gallery-back-hint';
+          backHint.textContent = '다시 클릭하면 앞면으로';
+          back.appendChild(backHint);
+
+          inner.appendChild(front);
+          inner.appendChild(back);
+          card.appendChild(inner);
+
+          const toggleFlip = () => {
+            const flipped = card.classList.toggle('is-flipped');
+            card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+          };
+
+          // 터치 길게 누르기(450ms)로 앞면 확대 보기 지원
+          let longPressTimer = null;
+          let longPressed = false;
+          card.addEventListener('touchstart', (e) => {
+            if (e.target && e.target.closest('.gallery-zoom-btn')) return;
+            if (card.classList.contains('is-flipped')) return;
+            longPressed = false;
+            longPressTimer = setTimeout(() => {
+              longPressed = true;
+              this.openGalleryLightbox(ed);
+            }, 450);
+          }, { passive: true });
+          const cancelLongPress = () => {
+            if (longPressTimer) {
+              clearTimeout(longPressTimer);
+              longPressTimer = null;
+            }
+          };
+          card.addEventListener('touchend', cancelLongPress, { passive: true });
+          card.addEventListener('touchmove', cancelLongPress, { passive: true });
+
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (longPressed) {
+              longPressed = false;
+              return;
+            }
+            toggleFlip();
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFlip();
+            }
+          });
         }
+
         grid.appendChild(card);
       });
     }
@@ -1494,7 +1729,63 @@ class Renderer {
     this.galleryModal.classList.remove('hidden');
   }
 
+  openGalleryLightbox(ending) {
+    const lb = document.getElementById('gallery-lightbox');
+    const media = document.getElementById('gallery-lightbox-media');
+    const titleEl = document.getElementById('gallery-lightbox-title');
+    const charEl = document.getElementById('gallery-lightbox-char');
+    const closeBtn = document.getElementById('btn-close-lightbox');
+    if (!lb || !media || !ending) return;
+
+    media.innerHTML = '';
+    const renderFallback = () => {
+      media.innerHTML = `
+        <div class="gallery-thumb-placeholder" style="padding:32px;font-size:15px;">
+          특별 씬 이미지 자리표시자
+          <small style="margin-top:8px;font-size:13px;">${ending.sceneImage || ''}</small>
+        </div>
+      `;
+    };
+    if (ending.sceneImage) {
+      const img = document.createElement('img');
+      img.src = ending.sceneImage;
+      img.alt = ending.title || '특별 씬 확대 이미지';
+      img.draggable = false;
+      img.onerror = renderFallback;
+      media.appendChild(img);
+    } else {
+      renderFallback();
+    }
+
+    if (titleEl) titleEl.textContent = ending.title || '';
+    if (charEl) charEl.textContent = ending.character || '';
+
+    lb.onclick = (e) => {
+      if (e.target === lb) this.closeGalleryLightbox();
+    };
+    if (closeBtn) {
+      closeBtn.onclick = (e) => {
+        e.stopPropagation();
+        this.closeGalleryLightbox();
+      };
+    }
+
+    lb.classList.remove('hidden');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  isGalleryLightboxOpen() {
+    const lb = document.getElementById('gallery-lightbox');
+    return !!(lb && !lb.classList.contains('hidden'));
+  }
+
+  closeGalleryLightbox() {
+    const lb = document.getElementById('gallery-lightbox');
+    if (lb) lb.classList.add('hidden');
+  }
+
   hideGalleryModal() {
+    this.closeGalleryLightbox();
     if (this.galleryModal) this.galleryModal.classList.add('hidden');
   }
 

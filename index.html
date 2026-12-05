@@ -272,15 +272,39 @@
   </div>
 
   <!-- ══════════════════════════════════════
-       7. 기록실 모달
+       7. 기록실 모달 (엔딩 특별 씬 앨범 갤러리)
   ══════════════════════════════════════ -->
-  <div id="modal-gallery" class="modal-overlay hidden">
+  <div id="modal-gallery" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-gallery-title">
     <div class="modal-content modal-gallery-content">
-      <div class="modal-header">
-        <h2>기록실 — 엔딩 컬렉션</h2>
-        <button class="modal-close" id="btn-close-gallery">✕</button>
+      <div class="modal-header gallery-modal-header">
+        <div class="gallery-header-left">
+          <h2 id="modal-gallery-title">기록실</h2>
+          <span id="gallery-progress" class="gallery-progress" aria-live="polite">달성 0 / 전체 5</span>
+        </div>
+        <button type="button" class="modal-close gallery-close-btn" id="btn-close-gallery" aria-label="닫기">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
-      <div id="gallery-grid"></div>
+      <div id="gallery-dev-bar" class="gallery-dev-bar hidden" aria-label="개발용 기록실 테스트 도구"></div>
+      <div id="gallery-grid" class="gallery-album-grid"></div>
+    </div>
+  </div>
+
+  <!-- 기록실 특별 씬 이미지 확대 보기 라이트박스 -->
+  <div id="gallery-lightbox" class="gallery-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-title">
+    <div class="gallery-lightbox-card">
+      <button type="button" class="modal-close gallery-lightbox-close" id="btn-close-lightbox" aria-label="확대 보기 닫기">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="gallery-lightbox-media" id="gallery-lightbox-media"></div>
+      <div class="gallery-lightbox-caption">
+        <strong id="gallery-lightbox-title"></strong>
+        <span id="gallery-lightbox-char"></span>
+      </div>
     </div>
   </div>
 

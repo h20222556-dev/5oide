@@ -78,5 +78,39 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // 6. 개발자 디버그 및 콘솔 접근용 전역 객체
   window.game = { engine, renderer, ui, save, audio };
+
+  // 로컬 개발 환경에서만 기록실 테스트용 콘솔 도구 활성화 (배포 도메인에서는 미노출)
+  const isLocalDev = window.location.protocol === 'file:'
+    || ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+  if (isLocalDev) {
+    window.galleryDebug = {
+      list: () => {
+        const { allEndings, achievedEndings } = engine.getGalleryData();
+        return allEndings.map(e => ({ id: e.id, unlocked: achievedEndings.has(e.id), title: e.title }));
+      },
+      unlock: (id) => {
+        const added = save.addEndingToGallery(id);
+        if (ui._galleryModalOpen) ui.openGalleryModal();
+        return added;
+      },
+      unlockAll: () => {
+        const { allEndings } = engine.getGalleryData();
+        allEndings.forEach(e => save.addEndingToGallery(e.id));
+        if (ui._galleryModalOpen) ui.openGalleryModal();
+        return Array.from(save.loadAchievements());
+      },
+      lock: (id) => {
+        save.removeEndingFromGallery(id);
+        if (ui._galleryModalOpen) ui.openGalleryModal();
+        return Array.from(save.loadAchievements());
+      },
+      reset: () => {
+        save.resetGallery();
+        if (ui._galleryModalOpen) ui.openGalleryModal();
+        return [];
+      },
+    };
+  }
+
   console.log('[오이데] 미연시 엔진 초기화 완료. window.game 사용 가능. (D키: 디버그 모드)');
 });
