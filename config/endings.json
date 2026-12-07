@@ -3,39 +3,55 @@
     "id": "ending_dakgalbi",
     "title": "(자리표시자) 닭갈비 엔딩 제목",
     "character": "{닭갈비}",
-    "sceneImage": "assets/cg/ending_dakgalbi.png",
+    "sceneImage": "assets/cg/ending_dakgalbi_f.png",
+    "sceneImages": {
+      "male": "assets/cg/ending_dakgalbi_m.png",
+      "female": "assets/cg/ending_dakgalbi_f.png"
+    },
     "summary": "",
     "isPlaceholderTitle": true,
-    "isPlaceholderImage": true
+    "isPlaceholderImage": false
   },
   {
     "id": "ending_yangnyeom",
     "title": "(자리표시자) 양념 엔딩 제목",
     "character": "{양념}",
-    "sceneImage": "assets/cg/ending_yangnyeom.png",
+    "sceneImage": "assets/cg/ending_yangnyeom_f.png",
+    "sceneImages": {
+      "male": "assets/cg/ending_yangnyeom_m.png",
+      "female": "assets/cg/ending_yangnyeom_f.png"
+    },
     "summary": "",
     "isPlaceholderTitle": true,
-    "isPlaceholderImage": true
+    "isPlaceholderImage": false
   },
   {
     "id": "ending_goguma",
     "title": "(자리표시자) 고구마 엔딩 제목",
     "character": "{고구마}",
-    "sceneImage": "assets/cg/ending_goguma.png",
+    "sceneImage": "assets/cg/ending_goguma_f.png",
+    "sceneImages": {
+      "male": "assets/cg/ending_goguma_m.png",
+      "female": "assets/cg/ending_goguma_f.png"
+    },
     "summary": "",
     "isPlaceholderTitle": true,
-    "isPlaceholderImage": true
+    "isPlaceholderImage": false
   },
   {
     "id": "ending_bokkeumbap",
     "sceneIds": ["ending_bokkeumbap_reunion", "ending_bokkeumbap_normal"],
     "title": "(자리표시자) 볶음밥 히든 엔딩 제목",
     "character": "{볶음밥}",
-    "sceneImage": "assets/cg/ending_bokkeumbap.png",
+    "sceneImage": "assets/cg/ending_bokkeumbap_f.png",
+    "sceneImages": {
+      "male": "assets/cg/ending_bokkeumbap_m.png",
+      "female": "assets/cg/ending_bokkeumbap_f.png"
+    },
     "summary": "",
     "isHidden": true,
     "isPlaceholderTitle": true,
-    "isPlaceholderImage": true
+    "isPlaceholderImage": false
   },
   {
     "id": "ending_alone",

@@ -48,6 +48,7 @@ class Renderer {
     this._billboardActive = false;
     this._preloadedUrls   = new Set();
     this._loadedUrls      = new Set();
+    this._currentCgKey    = null;
     this.transitionMode   = 'cut';
     this.showChoiceImages = false;
     this.showLikeFeedbackEnabled = true;
@@ -1896,35 +1897,105 @@ class Renderer {
     }
   }
 
+  preloadImageUrl(url) {
+    if (!url || this._preloadedUrls.has(url)) return;
+    this._preloadedUrls.add(url);
+    const img = new Image();
+    img.onload = () => { this._loadedUrls.add(url); };
+    img.src = url;
+    if (img.complete && img.naturalWidth > 0) {
+      this._loadedUrls.add(url);
+    }
+  }
+
   showCG(cgObj) {
-    const wrapper = this.gameWrapper || document.body;
-    const old = wrapper.querySelector('.cg-display-layer');
-    if (old) old.remove();
-    if (!cgObj) return;
+    const container = this.screenGame || this.gameWrapper || document.body;
+    const existing = container.querySelector('.cg-display-layer');
+
+    if (!cgObj) {
+      if (existing) existing.remove();
+      this._currentCgKey = null;
+      return;
+    }
+
+    const imgPath = cgObj.src || (cgObj.id ? `assets/cg/${cgObj.id}.png` : '');
+    if (!imgPath) {
+      if (existing) existing.remove();
+      this._currentCgKey = null;
+      return;
+    }
+
+    const isFullscreen = !!cgObj.fullscreen;
+    const cgKey = `${isFullscreen ? 'fs' : 'card'}::${imgPath}`;
+    if (existing && this._currentCgKey === cgKey) {
+      return;
+    }
+
+    if (existing) existing.remove();
+    this._currentCgKey = cgKey;
 
     const layer = document.createElement('div');
-    layer.className = 'cg-display-layer';
+    layer.className = 'cg-display-layer' + (isFullscreen ? ' cg-fullscreen' : '');
+    if (!cgObj.fastMode && !this.reducedMotion) {
+      layer.classList.add('cg-enter');
+    }
 
-    const img = new Image();
-    const imgPath = `assets/cg/${cgObj.id}.png`;
-    img.onload = () => {
-      layer.innerHTML = `<img class="cg-image" src="${imgPath}" alt="${cgObj.caption || '엔딩 CG'}">`;
+    const caption = cgObj.caption || '엔딩 CG';
+    const renderLoaded = () => {
+      if (this._currentCgKey !== cgKey) return;
+      layer.innerHTML = '';
+      if (isFullscreen) {
+        const backdrop = document.createElement('img');
+        backdrop.className = 'cg-backdrop';
+        backdrop.src = imgPath;
+        backdrop.alt = '';
+        backdrop.setAttribute('aria-hidden', 'true');
+        backdrop.draggable = false;
+        layer.appendChild(backdrop);
+      }
+      const imgEl = document.createElement('img');
+      imgEl.className = 'cg-image';
+      imgEl.src = imgPath;
+      imgEl.alt = caption;
+      imgEl.draggable = false;
+      layer.appendChild(imgEl);
+      layer.classList.add('is-loaded');
     };
-    img.onerror = () => {
-      layer.innerHTML = `
-        <div class="cg-placeholder-box">
-          <div class="cg-placeholder-tag">엔딩 CG (${cgObj.id}.png)</div>
-          <div class="cg-placeholder-caption">${cgObj.caption || ''}</div>
-        </div>
-      `;
-    };
-    img.src = imgPath;
+
+    if (this._loadedUrls.has(imgPath)) {
+      renderLoaded();
+    } else {
+      const img = new Image();
+      img.onload = () => {
+        this._loadedUrls.add(imgPath);
+        renderLoaded();
+      };
+      img.onerror = () => {
+        if (this._currentCgKey !== cgKey) return;
+        if (isFullscreen) {
+          layer.remove();
+          this._currentCgKey = null;
+          return;
+        }
+        layer.innerHTML = `
+          <div class="cg-placeholder-box">
+            <div class="cg-placeholder-tag">엔딩 CG (${cgObj.id || imgPath})</div>
+            <div class="cg-placeholder-caption">${caption}</div>
+          </div>
+        `;
+      };
+      img.src = imgPath;
+      if (img.complete && img.naturalWidth > 0) {
+        this._loadedUrls.add(imgPath);
+        renderLoaded();
+      }
+    }
 
     const dialogueBox = this.dialogueBox;
-    if (dialogueBox && dialogueBox.parentNode === wrapper) {
-      wrapper.insertBefore(layer, dialogueBox);
+    if (dialogueBox && dialogueBox.parentNode === container) {
+      container.insertBefore(layer, dialogueBox);
     } else {
-      wrapper.appendChild(layer);
+      container.appendChild(layer);
     }
   }
 }
