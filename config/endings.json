@@ -39,14 +39,27 @@
     "isPlaceholderImage": false
   },
   {
-    "id": "ending_bokkeumbap",
-    "sceneIds": ["ending_bokkeumbap_reunion", "ending_bokkeumbap_normal"],
-    "title": "엔딩 : 다시, 우리라는 이름으로. / 각자의 속도로",
+    "id": "ending_bokkeumbap_reunion",
+    "title": "엔딩 : 다시, 우리라는 이름으로.",
     "character": "{볶음밥}",
     "sceneImage": "assets/cg/ending_bokkeumbap_f.png",
     "sceneImages": {
       "male": "assets/cg/ending_bokkeumbap_m.png",
       "female": "assets/cg/ending_bokkeumbap_f.png"
+    },
+    "summary": "",
+    "isHidden": true,
+    "isPlaceholderTitle": false,
+    "isPlaceholderImage": false
+  },
+  {
+    "id": "ending_bokkeumbap_normal",
+    "title": "엔딩 : 각자의 속도로",
+    "character": "{볶음밥}",
+    "sceneImage": "assets/cg/ending_alone_m.png",
+    "sceneImages": {
+      "male": "assets/cg/ending_alone_f.png",
+      "female": "assets/cg/ending_alone_m.png"
     },
     "summary": "",
     "isHidden": true,
