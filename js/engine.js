@@ -274,6 +274,7 @@ class GameEngine {
       this.renderer.hidePhoneMessages();
       if (typeof this.renderer.hideChatList === 'function') this.renderer.hideChatList();
       if (typeof this.renderer.hidePromoBillboard === 'function') this.renderer.hidePromoBillboard();
+      if (typeof this.renderer.showCG === 'function') this.renderer.showCG(null);
       if (typeof this.renderer.clearLikeFeedback === 'function') this.renderer.clearLikeFeedback();
       if (typeof this.renderer.setTitleBackground === 'function') this.renderer.setTitleBackground(this.state.gender);
       this.renderer.showScreen('title');
@@ -525,6 +526,15 @@ class GameEngine {
       this.renderer.setTime(scene.time);
       this.renderer.updateDebugPanel(this.state, Array.from(this.scenes.values()));
       if (typeof this.renderer.showCG === 'function') this.renderer.showCG(null);
+      // 엔딩 씬 진입(또는 볶음밥 인트로) 시 해당 성별 엔딩 CG 사전 로드
+      if (typeof this.renderer.preloadImageUrl === 'function') {
+        const preloadId = sceneId === 'ending_bokkeumbap_intro' ? 'ending_bokkeumbap' : sceneId;
+        const edEntry = this._resolveEndingCatalogEntry(preloadId);
+        if (edEntry && !edEntry.isPlaceholderImage) {
+          const cgSrc = this._resolveEndingCgSrc(edEntry, this.state.gender);
+          if (cgSrc) this.renderer.preloadImageUrl(cgSrc);
+        }
+      }
       if (typeof this.renderer.setAffinityVisible === 'function') {
         this.renderer.setAffinityVisible(this.config?.SHOW_HUD === true && this.settings.showAffinity !== false);
       }
@@ -772,12 +782,15 @@ class GameEngine {
           forceEnter: this.state.dialogueIndex === 0,
           variant: centerInfo.variant,
           centerSpeaker: centerInfo.centerSpeaker,
+          gender: this.state.gender,
         });
       }
       this.renderer.setSpeaker(isCenter ? null : speakerDisplayName, speakerColor, d.speakerType);
-      if (typeof this.renderer.showCG === 'function') this.renderer.showCG(d.cg || null);
+      const activeCg = d.cg || this._resolveEndingCg(scene, this.state.dialogueIndex, isFastMode);
+      if (typeof this.renderer.showCG === 'function') this.renderer.showCG(activeCg);
       this.renderer.setDialogueStyle(d.speakerType, !!d.textLarge);
-      this.renderer.setCharacters(d.characters, d.speaker, this.state.gender, this.currentCharacters);
+      const charsForRender = (activeCg && activeCg.fullscreen) ? [] : d.characters;
+      this.renderer.setCharacters(charsForRender, d.speaker, this.state.gender, this.currentCharacters);
       this.renderer.updateDebugPanel(this.state, Array.from(this.scenes.values()));
     }
 
@@ -970,6 +983,13 @@ class GameEngine {
 
     // 4. 엔딩 씬 대사 종료 후 -> 엔딩 달성 저장(완료 시점) + 해금 팝업 + 타이틀 복귀 버튼
     if (scene.type === 'ending') {
+      const endCg = this._resolveEndingCg(scene, (scene.dialogues || []).length, false);
+      if (endCg && this.renderer) {
+        if (typeof this.renderer.showCG === 'function') this.renderer.showCG(endCg);
+        if (endCg.fullscreen && typeof this.renderer.setCharacters === 'function') {
+          this.renderer.setCharacters([], null, this.state.gender, this.currentCharacters);
+        }
+      }
       let newlyUnlocked = false;
       if (this.saveManager && typeof this.saveManager.addEndingToGallery === 'function') {
         newlyUnlocked = !!this.saveManager.addEndingToGallery(scene.id);
@@ -1704,7 +1724,110 @@ class GameEngine {
     }
   }
 
-  // ─── 기록실 데이터 (config/endings.json 기반) ──────────────────────────────
+  // ─── 엔딩 CG & 기록실 데이터 (config/endings.json 기반) ────────────────────
+
+  _getEndingCatalogList() {
+    return Array.isArray(this.endingsCatalog) && this.endingsCatalog.length > 0
+      ? this.endingsCatalog
+      : [
+          {
+            id: 'ending_dakgalbi',
+            title: '엔딩 : 너와 함께하는 춘천',
+            character: '{닭갈비}',
+            sceneImage: 'assets/cg/ending_dakgalbi_f.png',
+            sceneImages: { male: 'assets/cg/ending_dakgalbi_m.png', female: 'assets/cg/ending_dakgalbi_f.png' },
+            summary: '',
+            isPlaceholderTitle: false,
+            isPlaceholderImage: false,
+          },
+          {
+            id: 'ending_yangnyeom',
+            title: '엔딩 : 솔직해지는 순간',
+            character: '{양념}',
+            sceneImage: 'assets/cg/ending_yangnyeom_f.png',
+            sceneImages: { male: 'assets/cg/ending_yangnyeom_m.png', female: 'assets/cg/ending_yangnyeom_f.png' },
+            summary: '',
+            isPlaceholderTitle: false,
+            isPlaceholderImage: false,
+          },
+          {
+            id: 'ending_goguma',
+            title: '엔딩 : 나를 위한 선택',
+            character: '{고구마}',
+            sceneImage: 'assets/cg/ending_goguma_f.png',
+            sceneImages: { male: 'assets/cg/ending_goguma_m.png', female: 'assets/cg/ending_goguma_f.png' },
+            summary: '',
+            isPlaceholderTitle: false,
+            isPlaceholderImage: false,
+          },
+          {
+            id: 'ending_bokkeumbap',
+            sceneIds: ['ending_bokkeumbap_reunion', 'ending_bokkeumbap_normal'],
+            title: '엔딩 : 다시, 우리라는 이름으로. / 각자의 속도로',
+            character: '{볶음밥}',
+            sceneImage: 'assets/cg/ending_bokkeumbap_f.png',
+            sceneImages: { male: 'assets/cg/ending_bokkeumbap_m.png', female: 'assets/cg/ending_bokkeumbap_f.png' },
+            summary: '',
+            isHidden: true,
+            isPlaceholderTitle: false,
+            isPlaceholderImage: false,
+          },
+          {
+            id: 'ending_alone',
+            title: '엔딩 : 나만의 여행',
+            character: '{주인공}',
+            sceneImage: 'assets/cg/ending_alone_m.png',
+            sceneImages: { male: 'assets/cg/ending_alone_f.png', female: 'assets/cg/ending_alone_m.png' },
+            summary: '',
+            isPlaceholderTitle: false,
+            isPlaceholderImage: false,
+          },
+        ];
+  }
+
+  _resolveEndingCatalogEntry(sceneId) {
+    if (!sceneId) return null;
+    const list = this._getEndingCatalogList();
+    return list.find(ed => ed && (ed.id === sceneId || (Array.isArray(ed.sceneIds) && ed.sceneIds.includes(sceneId)))) || null;
+  }
+
+  _resolveEndingCgSrc(entry, gender) {
+    if (!entry) return '';
+    const g = gender === 'male' ? 'male' : 'female';
+    if (entry.sceneImages && entry.sceneImages[g]) {
+      return entry.sceneImages[g];
+    }
+    return entry.sceneImage || '';
+  }
+
+  _resolveEndingCg(scene, dialogueIndex, fastMode = false) {
+    if (!scene || scene.type !== 'ending') return null;
+    const entry = this._resolveEndingCatalogEntry(scene.id);
+    if (!entry || entry.isPlaceholderImage) return null;
+
+    const src = this._resolveEndingCgSrc(entry, this.state.gender);
+    if (!src) return null;
+
+    // 고백 수락 인라인 선택지가 있는 엔딩은 선택 직후부터,
+    // 혼자 돌아가기 엔딩은 춘천역 배웅(인덱스 0~2) 뒤 주인공 독백(V.O.) 시작부터,
+    // 이미 분기된 볶음밥 엔딩은 씬 시작부터 표시
+    const dialogues = Array.isArray(scene.dialogues) ? scene.dialogues : [];
+    const inlineChoiceIdx = dialogues.findIndex(item => item && item.type === 'choice');
+    let startIdx = inlineChoiceIdx >= 0 ? inlineChoiceIdx + 1 : 0;
+    if (scene.id === 'ending_alone') {
+      const voStartIdx = dialogues.findIndex(item => item && item.speaker === '주인공' && item.speakerType === 'vo');
+      if (voStartIdx >= 0) startIdx = voStartIdx;
+    }
+    if (dialogueIndex < startIdx) return null;
+
+    return {
+      id: entry.id,
+      src,
+      caption: scene.endingTitle || scene.title || '엔딩 CG',
+      fullscreen: true,
+      fastMode: !!fastMode,
+    };
+  }
 
   getGalleryData() {
     const gender = this.state.gender || 'female';
@@ -1720,21 +1843,13 @@ class GameEngine {
     };
     const resolveStr = (s) => (typeof resolveTextVariables === 'function' ? resolveTextVariables(s || '', vars) : (s || ''));
 
-    const sourceList = Array.isArray(this.endingsCatalog) && this.endingsCatalog.length > 0
-      ? this.endingsCatalog
-      : [
-          { id: 'ending_dakgalbi', title: '(자리표시자) 닭갈비 엔딩 제목', character: '{닭갈비}', sceneImage: 'assets/cg/ending_dakgalbi.png', summary: '' },
-          { id: 'ending_yangnyeom', title: '(자리표시자) 양념 엔딩 제목', character: '{양념}', sceneImage: 'assets/cg/ending_yangnyeom.png', summary: '' },
-          { id: 'ending_goguma', title: '(자리표시자) 고구마 엔딩 제목', character: '{고구마}', sceneImage: 'assets/cg/ending_goguma.png', summary: '' },
-          { id: 'ending_bokkeumbap', title: '(자리표시자) 볶음밥 히든 엔딩 제목', character: '{볶음밥}', sceneImage: 'assets/cg/ending_bokkeumbap.png', summary: '', isHidden: true },
-          { id: 'ending_alone', title: '(자리표시자) 혼자 돌아가는 엔딩 제목', character: '{주인공}', sceneImage: 'assets/cg/ending_alone.png', summary: '' },
-        ];
+    const sourceList = this._getEndingCatalogList();
 
     const allEndings = sourceList.map(ed => ({
       id: ed.id,
       title: resolveStr(ed.title),
       character: resolveStr(ed.character),
-      sceneImage: ed.sceneImage || '',
+      sceneImage: this._resolveEndingCgSrc(ed, gender),
       summary: resolveStr(ed.summary || ''),
       isHidden: !!ed.isHidden,
       isPlaceholderTitle: !!ed.isPlaceholderTitle,
