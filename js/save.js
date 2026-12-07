@@ -244,8 +244,10 @@ class SaveManager {
 
   static normalizeEndingId(endingId) {
     if (!endingId) return '';
-    if (endingId === 'ending_bokkeumbap_reunion' || endingId === 'ending_bokkeumbap_normal') {
-      return 'ending_bokkeumbap';
+    // 구버전 통합 키 호환: 기존 'ending_bokkeumbap'은 재회 루트로 이관하고,
+    // 분리된 'ending_bokkeumbap_reunion' / 'ending_bokkeumbap_normal'은 개별 유지
+    if (endingId === 'ending_bokkeumbap') {
+      return 'ending_bokkeumbap_reunion';
     }
     return String(endingId);
   }

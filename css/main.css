@@ -4622,11 +4622,311 @@ body.reduced-motion .inline-shake {
   }
 }
 
+/* ============================================================
+   상단 게임 시스템 메뉴 — 햄버거 토글 + 파스텔 드롭다운 (UI 디자인 가이드 준수)
+   ============================================================ */
+#game-menu-bar.game-menu-hamburger {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  left: max(14px, env(safe-area-inset-left, 0px));
+  right: auto;
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  overflow: visible;
+  z-index: 46;
+}
+
+.game-menu-trigger-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hamburger-toggle-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0.96) 0%, rgba(251, 229, 237, 0.94) 100%);
+  border: var(--ui-border-width) solid var(--pink-main);
+  box-shadow: var(--ui-shadow);
+  backdrop-filter: blur(6px);
+  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.hamburger-toggle-btn .hamburger-icon-close {
+  display: none;
+}
+
+#game-menu-bar.game-menu-hamburger.is-open .hamburger-toggle-btn {
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--lavender-soft) 100%);
+  border-color: var(--lavender);
+}
+
+#game-menu-bar.game-menu-hamburger.is-open .hamburger-icon-bars {
+  display: none;
+}
+
+#game-menu-bar.game-menu-hamburger.is-open .hamburger-icon-close {
+  display: block;
+}
+
+.hamburger-toggle-btn.has-active-mode {
+  box-shadow: var(--ui-shadow-pink);
+}
+
+@media (hover: hover) {
+  .hamburger-toggle-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--ui-shadow-pink);
+    border-color: #DF82A6;
+  }
+}
+
+.hamburger-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+.hamburger-toggle-btn:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(244, 169, 196, 0.55);
+}
+
+.menu-active-indicator {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--plum);
+  border: 1.5px solid var(--pink-main);
+  background: rgba(255, 253, 251, 0.94);
+  box-shadow: 0 3px 10px rgba(112, 67, 95, 0.18);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-active-indicator.mode-auto {
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--pink-soft) 100%);
+  border-color: var(--pink-main);
+}
+
+.menu-active-indicator.mode-skip {
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--lavender-soft) 100%);
+  border-color: var(--lavender);
+}
+
+.menu-active-indicator.hidden {
+  display: none !important;
+}
+
+@keyframes hamburgerDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.game-menu-dropdown {
+  min-width: 178px;
+  max-width: min(220px, 78vw);
+  padding: 8px;
+  border-radius: var(--ui-radius-md);
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0.97) 0%, rgba(251, 229, 237, 0.95) 100%);
+  border: var(--ui-border-width) solid var(--pink-main);
+  box-shadow: var(--ui-shadow);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-sizing: border-box;
+  transform-origin: top left;
+  animation: hamburgerDropdownIn 0.18s ease-out both;
+}
+
+.game-menu-dropdown.hidden {
+  display: none !important;
+}
+
+.hamburger-menu-divider {
+  height: 1px;
+  margin: 2px 6px;
+  background: rgba(244, 169, 196, 0.55);
+}
+
+.hamburger-menu-item {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--ui-radius-sm);
+  border: 1.5px solid transparent;
+  background: rgba(255, 253, 251, 0.72);
+  color: var(--plum);
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+}
+
+.hamburger-item-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--plum);
+}
+
+.hamburger-menu-item.theme-pink .hamburger-item-icon {
+  color: #C9658B;
+}
+
+.hamburger-menu-item.theme-lavender .hamburger-item-icon {
+  color: #7E6AB8;
+}
+
+.hamburger-item-label {
+  flex: 1 1 auto;
+  line-height: 1.25;
+}
+
+.hamburger-on-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--plum);
+  background: var(--ivory);
+  border: 1.5px solid var(--pink-main);
+  flex-shrink: 0;
+}
+
+.hamburger-menu-item.theme-lavender .hamburger-on-badge {
+  border-color: var(--lavender);
+}
+
+.hamburger-menu-item.active .hamburger-on-badge {
+  display: inline-flex;
+}
+
+.hamburger-menu-item.active.theme-pink {
+  background: linear-gradient(180deg, #FFF5F8 0%, var(--pink-tag-bg) 100%);
+  border-color: var(--pink-main);
+  box-shadow: 0 3px 10px rgba(244, 169, 196, 0.38);
+}
+
+.hamburger-menu-item.active.theme-lavender {
+  background: linear-gradient(180deg, #F7F4FD 0%, var(--lavender-soft) 100%);
+  border-color: var(--lavender);
+  box-shadow: 0 3px 10px rgba(185, 168, 226, 0.38);
+}
+
+@media (hover: hover) {
+  .hamburger-menu-item.theme-pink:hover {
+    background: var(--pink-soft);
+    border-color: var(--pink-main);
+  }
+  .hamburger-menu-item.theme-lavender:hover {
+    background: var(--lavender-soft);
+    border-color: var(--lavender);
+  }
+}
+
+.hamburger-menu-item:active {
+  transform: scale(0.98);
+}
+
+.hamburger-menu-item:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 1px;
+}
+
+@media (max-width: 768px), (orientation: portrait) {
+  #game-menu-bar.game-menu-hamburger {
+    top: max(8px, env(safe-area-inset-top, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #game-menu-bar.game-menu-hamburger {
+    top: max(6px, env(safe-area-inset-top, 0px));
+    left: max(8px, env(safe-area-inset-left, 0px));
+    overflow: visible;
+    padding: 0;
+  }
+  .game-menu-dropdown {
+    max-height: calc(100svh - 64px);
+    overflow-y: auto;
+  }
+  .hamburger-menu-item {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+  }
+}
+
+body.reduced-motion .game-menu-dropdown {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #dialogue-box.dialogue-enter {
     animation: centerNarrationFadeIn 0.18s ease-out both !important;
   }
-  .cg-display-layer.cg-enter.is-loaded {
+  .cg-display-layer.cg-enter.is-loaded,
+  .game-menu-dropdown {
     animation: none !important;
   }
   #center-narration-arrow,

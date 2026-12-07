@@ -1236,10 +1236,34 @@ class Renderer {
     if (this.autoBtn) {
       this.autoBtn.classList.toggle('active', !!isAuto);
       this.autoBtn.setAttribute('aria-pressed', isAuto ? 'true' : 'false');
+      this.autoBtn.setAttribute('aria-checked', isAuto ? 'true' : 'false');
     }
     if (this.skipBtn) {
       this.skipBtn.classList.toggle('active', !!isSkip);
       this.skipBtn.setAttribute('aria-pressed', isSkip ? 'true' : 'false');
+      this.skipBtn.setAttribute('aria-checked', isSkip ? 'true' : 'false');
+    }
+
+    const toggleBtn = document.getElementById('btn-menu-toggle');
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('has-active-mode', !!(isAuto || isSkip));
+    }
+
+    const indicator = document.getElementById('menu-active-indicator');
+    if (indicator) {
+      indicator.classList.remove('mode-auto', 'mode-skip');
+      if (isSkip) {
+        indicator.textContent = '스킵 ON';
+        indicator.classList.add('mode-skip');
+        indicator.classList.remove('hidden');
+      } else if (isAuto) {
+        indicator.textContent = '자동 ON';
+        indicator.classList.add('mode-auto');
+        indicator.classList.remove('hidden');
+      } else {
+        indicator.textContent = '';
+        indicator.classList.add('hidden');
+      }
     }
   }
 

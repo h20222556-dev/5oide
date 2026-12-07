@@ -528,12 +528,16 @@ class GameEngine {
       if (typeof this.renderer.showCG === 'function') this.renderer.showCG(null);
       // 엔딩 씬 진입(또는 볶음밥 인트로) 시 해당 성별 엔딩 CG 사전 로드
       if (typeof this.renderer.preloadImageUrl === 'function') {
-        const preloadId = sceneId === 'ending_bokkeumbap_intro' ? 'ending_bokkeumbap' : sceneId;
-        const edEntry = this._resolveEndingCatalogEntry(preloadId);
-        if (edEntry && !edEntry.isPlaceholderImage) {
-          const cgSrc = this._resolveEndingCgSrc(edEntry, this.state.gender);
-          if (cgSrc) this.renderer.preloadImageUrl(cgSrc);
-        }
+        const preloadIds = sceneId === 'ending_bokkeumbap_intro'
+          ? ['ending_bokkeumbap_reunion', 'ending_bokkeumbap_normal']
+          : [sceneId];
+        preloadIds.forEach(pid => {
+          const edEntry = this._resolveEndingCatalogEntry(pid);
+          if (edEntry && !edEntry.isPlaceholderImage) {
+            const cgSrc = this._resolveEndingCgSrc(edEntry, this.state.gender);
+            if (cgSrc) this.renderer.preloadImageUrl(cgSrc);
+          }
+        });
       }
       if (typeof this.renderer.setAffinityVisible === 'function') {
         this.renderer.setAffinityVisible(this.config?.SHOW_HUD === true && this.settings.showAffinity !== false);
@@ -1761,12 +1765,22 @@ class GameEngine {
             isPlaceholderImage: false,
           },
           {
-            id: 'ending_bokkeumbap',
-            sceneIds: ['ending_bokkeumbap_reunion', 'ending_bokkeumbap_normal'],
-            title: '엔딩 : 다시, 우리라는 이름으로. / 각자의 속도로',
+            id: 'ending_bokkeumbap_reunion',
+            title: '엔딩 : 다시, 우리라는 이름으로.',
             character: '{볶음밥}',
             sceneImage: 'assets/cg/ending_bokkeumbap_f.png',
             sceneImages: { male: 'assets/cg/ending_bokkeumbap_m.png', female: 'assets/cg/ending_bokkeumbap_f.png' },
+            summary: '',
+            isHidden: true,
+            isPlaceholderTitle: false,
+            isPlaceholderImage: false,
+          },
+          {
+            id: 'ending_bokkeumbap_normal',
+            title: '엔딩 : 각자의 속도로',
+            character: '{볶음밥}',
+            sceneImage: 'assets/cg/ending_alone_m.png',
+            sceneImages: { male: 'assets/cg/ending_alone_f.png', female: 'assets/cg/ending_alone_m.png' },
             summary: '',
             isHidden: true,
             isPlaceholderTitle: false,
@@ -1809,12 +1823,12 @@ class GameEngine {
     if (!src) return null;
 
     // 고백 수락 인라인 선택지가 있는 엔딩은 선택 직후부터,
-    // 혼자 돌아가기 엔딩은 춘천역 배웅(인덱스 0~2) 뒤 주인공 독백(V.O.) 시작부터,
-    // 이미 분기된 볶음밥 엔딩은 씬 시작부터 표시
+    // 혼자 돌아가기·볶음밥 노멀 엔딩은 배웅/이별 뒤 주인공 독백(V.O.) 시작부터,
+    // 볶음밥 재회 엔딩은 씬 시작부터 표시
     const dialogues = Array.isArray(scene.dialogues) ? scene.dialogues : [];
     const inlineChoiceIdx = dialogues.findIndex(item => item && item.type === 'choice');
     let startIdx = inlineChoiceIdx >= 0 ? inlineChoiceIdx + 1 : 0;
-    if (scene.id === 'ending_alone') {
+    if (scene.id === 'ending_alone' || scene.id === 'ending_bokkeumbap_normal') {
       const voStartIdx = dialogues.findIndex(item => item && item.speaker === '주인공' && item.speakerType === 'vo');
       if (voStartIdx >= 0) startIdx = voStartIdx;
     }

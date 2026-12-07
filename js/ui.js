@@ -37,6 +37,7 @@ class UIController {
     this.audioManager = null;
 
     this._choicesActive = false;
+    this._menuOpen = false;
     this._saveModalOpen = false;
     this._settingsModalOpen = false;
     this._galleryModalOpen = false;
@@ -108,6 +109,7 @@ class UIController {
       this.qrTrigger.init(engine, this);
       if (this.renderer) {
         this.renderer.onScreenChange = (screenId) => {
+          if (screenId !== 'game') this.closeGameMenu();
           if (this.qrTrigger) this.qrTrigger.setScreen(screenId);
         };
       }
@@ -309,6 +311,11 @@ class UIController {
   }
 
   _handleAdvanceDialogue() {
+    // 햄버거 메뉴가 열려 있을 때는 대사를 넘기지 않고 메뉴만 닫음
+    if (this._menuOpen) {
+      this.closeGameMenu();
+      return;
+    }
     // 모달이 열려있거나 선택지가 떠 있거나 DAY 전환 중이면 대사 넘김 차단
     if (this._saveModalOpen || this._settingsModalOpen || this._galleryModalOpen || this._qrModalOpen || this._specialSceneOpen) return;
     if (this._choicesActive || this.engine?.state?.isTransitioning) return;
@@ -318,7 +325,72 @@ class UIController {
     }
   }
 
+  openGameMenu() {
+    const bar = document.getElementById('game-menu-bar');
+    const dropdown = document.getElementById('game-menu-dropdown');
+    const toggleBtn = document.getElementById('btn-menu-toggle');
+    if (!dropdown || !toggleBtn) return;
+    this._menuOpen = true;
+    dropdown.classList.remove('hidden');
+    if (bar) bar.classList.add('is-open');
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    toggleBtn.setAttribute('aria-label', '게임 메뉴 닫기');
+  }
+
+  closeGameMenu() {
+    const bar = document.getElementById('game-menu-bar');
+    const dropdown = document.getElementById('game-menu-dropdown');
+    const toggleBtn = document.getElementById('btn-menu-toggle');
+    this._menuOpen = false;
+    if (dropdown) dropdown.classList.add('hidden');
+    if (bar) bar.classList.remove('is-open');
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', '게임 메뉴 열기');
+    }
+  }
+
+  toggleGameMenu() {
+    if (this._menuOpen) this.closeGameMenu();
+    else this.openGameMenu();
+  }
+
   _bindMenuBar() {
+    const toggleBtn = document.getElementById('btn-menu-toggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleGameMenu();
+      });
+    }
+
+    const activeIndicator = document.getElementById('menu-active-indicator');
+    if (activeIndicator) {
+      activeIndicator.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleGameMenu();
+      });
+    }
+
+    const menuBar = document.getElementById('game-menu-bar');
+    if (menuBar) {
+      menuBar.addEventListener('touchstart', (e) => {
+        e.stopPropagation();
+      }, { passive: true });
+      menuBar.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    }
+
+    // 메뉴 바깥 영역 클릭 시 닫기 (자동/스킵 상태 유지)
+    document.addEventListener('click', (e) => {
+      if (!this._menuOpen) return;
+      const bar = document.getElementById('game-menu-bar');
+      if (bar && !bar.contains(e.target)) {
+        this.closeGameMenu();
+      }
+    });
+
     const bindBtn = (id, handler) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener('click', (e) => {
@@ -327,19 +399,31 @@ class UIController {
       });
     };
 
-    bindBtn('btn-save', () => this.openSaveModal('save'));
-    bindBtn('btn-load', () => this.openSaveModal('load'));
-    bindBtn('btn-settings', () => this.openSettingsModal());
+    bindBtn('btn-save', () => {
+      this.closeGameMenu();
+      this.openSaveModal('save');
+    });
+    bindBtn('btn-load', () => {
+      this.closeGameMenu();
+      this.openSaveModal('load');
+    });
+    bindBtn('btn-settings', () => {
+      this.closeGameMenu();
+      this.openSettingsModal();
+    });
     bindBtn('btn-to-title', () => {
+      this.closeGameMenu();
       if (confirm('타이틀로 돌아가시겠습니까? 저장하지 않은 진행 상태는 사라집니다.')) {
         if (this.engine) this.engine.goToTitle();
       }
     });
     bindBtn('btn-auto', () => {
       if (this.engine) this.engine.toggleAuto();
+      this.closeGameMenu();
     });
     bindBtn('btn-skip', () => {
       if (this.engine) this.engine.toggleSkip();
+      this.closeGameMenu();
     });
   }
 
@@ -397,6 +481,7 @@ class UIController {
   }
 
   _closeAllModals() {
+    this.closeGameMenu();
     this.closeSaveModal();
     this.closeSettingsModal();
     this.closeGalleryModal();
