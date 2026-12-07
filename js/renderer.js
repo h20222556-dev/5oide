@@ -305,7 +305,7 @@ class Renderer {
       }
     };
 
-    if (this.transitionMode === 'fade' && this.sceneFadeOverlay && this.bgLayer.dataset.bgUrl) {
+    if (!this._fastSkipMode && this.transitionMode === 'fade' && this.sceneFadeOverlay && this.bgLayer.dataset.bgUrl) {
       const ov = this.sceneFadeOverlay;
       ov.classList.remove('hidden');
       void ov.offsetWidth;
