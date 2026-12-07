@@ -605,18 +605,27 @@ class Renderer {
 
   setNarrationMode(isCenter, opts = {}) {
     const variant = opts.variant || 'default';
-    const mode = isCenter ? `center:${variant}` : 'bottom';
+    const genderKey = opts.gender === 'male' ? 'male' : 'female';
+    const mode = isCenter ? `center:${variant}${variant === 'billboard' ? `:${genderKey}` : ''}` : 'bottom';
     const modeChanged = this._lastBoxMode !== mode || !!opts.forceEnter;
     this._isCenterMode = !!isCenter;
     this._lastBoxMode = mode;
 
     if (this.centerNarrationBox) {
       this.centerNarrationBox.classList.toggle('hidden', !isCenter);
-      this.centerNarrationBox.classList.remove('narration-flashback-ex', 'narration-flashback-player', 'narration-billboard');
+      this.centerNarrationBox.classList.remove(
+        'narration-flashback-ex',
+        'narration-flashback-player',
+        'narration-billboard',
+        'billboard-female',
+        'billboard-male'
+      );
       if (isCenter) {
         if (variant === 'flashback-ex') this.centerNarrationBox.classList.add('narration-flashback-ex');
         else if (variant === 'flashback-player') this.centerNarrationBox.classList.add('narration-flashback-player');
-        else if (variant === 'billboard') this.centerNarrationBox.classList.add('narration-billboard');
+        else if (variant === 'billboard') {
+          this.centerNarrationBox.classList.add('narration-billboard', genderKey === 'male' ? 'billboard-male' : 'billboard-female');
+        }
       }
     }
     if (this.centerNarrationSpeaker) {

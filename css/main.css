@@ -3876,24 +3876,51 @@ body.reduced-motion .cg-display-layer.cg-enter.is-loaded {
   animation: flashbackVoiceFadeIn 0.42s ease-out both;
 }
 
-/* 항목 5: 선착장 전광판 영상 속 대사 (어두운 청색 배경 + 얇은 밝은 청색 테두리) */
-#center-narration-box.narration-billboard {
-  background: rgba(10, 26, 58, 0.90);
-  border: 1.5px solid #7DD3FC;
-  box-shadow: 0 12px 34px rgba(0, 10, 30, 0.55), 0 0 22px rgba(125, 211, 252, 0.24);
+/* 항목 5: 선착장 전광판 영상 속 대사 — 성별 규칙(여성: 연핑크, 남성: 연라벤더) 반영 */
+#center-narration-box.narration-billboard,
+#center-narration-box.narration-billboard.billboard-female {
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0.95) 0%, rgba(251, 229, 237, 0.93) 100%);
+  border: var(--ui-border-width) solid var(--pink-main);
+  box-shadow: var(--ui-shadow-pink);
+  color: var(--plum);
 }
 
-#center-narration-box.narration-billboard #center-narration-speaker {
+#center-narration-box.narration-billboard #center-narration-speaker,
+#center-narration-box.narration-billboard.billboard-female #center-narration-speaker {
   display: inline-block;
   padding: 4px 14px;
   border-radius: 999px;
-  background: rgba(125, 211, 252, 0.16);
-  border: 1px solid rgba(125, 211, 252, 0.75);
-  color: #BAE6FD;
+  background: linear-gradient(180deg, #FCE3EC 0%, var(--pink-tag-bg) 100%);
+  border: 1.5px solid var(--pink-main);
+  color: var(--plum);
 }
 
-#center-narration-box.narration-billboard #center-narration-text {
-  color: #F0F9FF;
+#center-narration-box.narration-billboard #center-narration-text,
+#center-narration-box.narration-billboard.billboard-female #center-narration-text {
+  color: var(--plum);
+  text-shadow: none;
+}
+
+#center-narration-box.narration-billboard.billboard-male {
+  background: linear-gradient(180deg, rgba(250, 248, 254, 0.95) 0%, rgba(238, 233, 250, 0.93) 100%);
+  border: var(--ui-border-width) solid var(--lavender);
+  box-shadow: 0 6px 20px rgba(185, 168, 226, 0.45);
+  color: var(--plum);
+}
+
+#center-narration-box.narration-billboard.billboard-male #center-narration-speaker {
+  background: linear-gradient(180deg, #F6F3FD 0%, var(--lavender-soft) 100%);
+  border: 1.5px solid var(--lavender);
+  color: var(--plum);
+}
+
+#center-narration-box.narration-billboard.billboard-male #center-narration-text {
+  color: var(--plum);
+  text-shadow: none;
+}
+
+#center-narration-box.narration-billboard.billboard-male #center-narration-arrow {
+  color: var(--lavender);
 }
 
 body.reduced-motion #center-narration-box.narration-flashback-ex.narration-enter,
@@ -3907,6 +3934,7 @@ body.reduced-motion #center-narration-box.narration-flashback-player.narration-e
    ============================================================ */
 #modal-gallery .modal-gallery-content {
   width: min(860px, 94vw);
+  max-width: 860px;
   max-height: 88vh;
   max-height: 88svh;
   display: flex;
@@ -4010,22 +4038,37 @@ body.reduced-motion #center-narration-box.narration-flashback-player.narration-e
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-auto-rows: 236px;
+  align-content: start;
+  align-items: stretch;
   gap: 16px;
-  padding: 4px 2px 8px;
+  padding: 6px 4px 12px;
+  box-sizing: border-box;
 }
 
-/* 폴라로이드 / 앨범 카드 래퍼 (3D 시점) */
+/* 폴라로이드 / 앨범 카드 래퍼 (3D 시점, Grid 행 높이와 1:1 일치시켜 겹침 차단) */
 .gallery-album-card {
   position: relative;
-  aspect-ratio: 4 / 3.5;
-  min-height: 220px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   perspective: 1000px;
+  isolation: isolate;
+  z-index: 1;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+  box-sizing: border-box;
+}
+
+.gallery-album-card:hover,
+.gallery-album-card.is-flipped {
+  z-index: 3;
 }
 
 .gallery-card-inner {
@@ -4033,6 +4076,7 @@ body.reduced-motion #center-narration-box.narration-flashback-player.narration-e
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
   border-radius: var(--ui-radius-md);
 }
@@ -4044,6 +4088,8 @@ body.reduced-motion #center-narration-box.narration-flashback-player.narration-e
 .gallery-card-face {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: var(--ui-radius-md);
@@ -4055,6 +4101,7 @@ body.reduced-motion #center-narration-box.narration-flashback-player.narration-e
 
 /* 해금 앞면 (폴라로이드 느낌: 아이보리/연핑크 배경, 얇은 핑크 테두리) */
 .gallery-album-card.is-unlocked .gallery-card-front {
+  transform: rotateY(0deg);
   background: linear-gradient(180deg, var(--ivory) 0%, var(--pink-soft) 100%);
   border: var(--ui-border-width) solid var(--pink-main);
   box-shadow: var(--ui-shadow);
@@ -4062,9 +4109,17 @@ body.reduced-motion #center-narration-box.narration-flashback-player.narration-e
   gap: 8px;
 }
 
+.gallery-album-card.is-unlocked:not(.is-flipped) .gallery-card-back {
+  pointer-events: none;
+}
+
+.gallery-album-card.is-unlocked.is-flipped .gallery-card-front {
+  pointer-events: none;
+}
+
 .gallery-thumb-wrap {
   position: relative;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   width: 100%;
   border-radius: var(--ui-radius-sm);
@@ -4080,6 +4135,7 @@ body.reduced-motion #center-narration-box.narration-flashback-player.narration-e
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 35%;
   display: block;
 }
 
@@ -4404,17 +4460,27 @@ body.reduced-motion .gallery-album-card.is-locked.is-locked-shake {
 @media (max-width: 600px) {
   #modal-gallery .modal-gallery-content {
     width: 94vw;
+    max-width: 94vw;
     max-height: 90svh;
     padding: 14px 14px;
   }
 
   #gallery-grid.gallery-album-grid {
-    grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-auto-rows: 204px;
     gap: 12px;
   }
 
   .gallery-album-card {
-    min-height: 196px;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  #gallery-grid.gallery-album-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 210px;
   }
 }
 

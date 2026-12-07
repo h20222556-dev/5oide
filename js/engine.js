@@ -782,6 +782,7 @@ class GameEngine {
           forceEnter: this.state.dialogueIndex === 0,
           variant: centerInfo.variant,
           centerSpeaker: centerInfo.centerSpeaker,
+          gender: this.state.gender,
         });
       }
       this.renderer.setSpeaker(isCenter ? null : speakerDisplayName, speakerColor, d.speakerType);
@@ -1731,49 +1732,55 @@ class GameEngine {
       : [
           {
             id: 'ending_dakgalbi',
-            title: '(자리표시자) 닭갈비 엔딩 제목',
+            title: '엔딩 : 너와 함께하는 춘천',
             character: '{닭갈비}',
             sceneImage: 'assets/cg/ending_dakgalbi_f.png',
             sceneImages: { male: 'assets/cg/ending_dakgalbi_m.png', female: 'assets/cg/ending_dakgalbi_f.png' },
             summary: '',
+            isPlaceholderTitle: false,
             isPlaceholderImage: false,
           },
           {
             id: 'ending_yangnyeom',
-            title: '(자리표시자) 양념 엔딩 제목',
+            title: '엔딩 : 솔직해지는 순간',
             character: '{양념}',
             sceneImage: 'assets/cg/ending_yangnyeom_f.png',
             sceneImages: { male: 'assets/cg/ending_yangnyeom_m.png', female: 'assets/cg/ending_yangnyeom_f.png' },
             summary: '',
+            isPlaceholderTitle: false,
             isPlaceholderImage: false,
           },
           {
             id: 'ending_goguma',
-            title: '(자리표시자) 고구마 엔딩 제목',
+            title: '엔딩 : 나를 위한 선택',
             character: '{고구마}',
             sceneImage: 'assets/cg/ending_goguma_f.png',
             sceneImages: { male: 'assets/cg/ending_goguma_m.png', female: 'assets/cg/ending_goguma_f.png' },
             summary: '',
+            isPlaceholderTitle: false,
             isPlaceholderImage: false,
           },
           {
             id: 'ending_bokkeumbap',
             sceneIds: ['ending_bokkeumbap_reunion', 'ending_bokkeumbap_normal'],
-            title: '(자리표시자) 볶음밥 히든 엔딩 제목',
+            title: '엔딩 : 다시, 우리라는 이름으로. / 각자의 속도로',
             character: '{볶음밥}',
             sceneImage: 'assets/cg/ending_bokkeumbap_f.png',
             sceneImages: { male: 'assets/cg/ending_bokkeumbap_m.png', female: 'assets/cg/ending_bokkeumbap_f.png' },
             summary: '',
             isHidden: true,
+            isPlaceholderTitle: false,
             isPlaceholderImage: false,
           },
           {
             id: 'ending_alone',
-            title: '(자리표시자) 혼자 돌아가는 엔딩 제목',
+            title: '엔딩 : 나만의 여행',
             character: '{주인공}',
-            sceneImage: 'assets/cg/ending_alone.png',
+            sceneImage: 'assets/cg/ending_alone_m.png',
+            sceneImages: { male: 'assets/cg/ending_alone_f.png', female: 'assets/cg/ending_alone_m.png' },
             summary: '',
-            isPlaceholderImage: true,
+            isPlaceholderTitle: false,
+            isPlaceholderImage: false,
           },
         ];
   }
@@ -1801,10 +1808,16 @@ class GameEngine {
     const src = this._resolveEndingCgSrc(entry, this.state.gender);
     if (!src) return null;
 
-    // 고백 수락 인라인 선택지가 있는 엔딩은 선택 직후부터, 이미 분기된 볶음밥 엔딩은 씬 시작부터 표시
+    // 고백 수락 인라인 선택지가 있는 엔딩은 선택 직후부터,
+    // 혼자 돌아가기 엔딩은 춘천역 배웅(인덱스 0~2) 뒤 주인공 독백(V.O.) 시작부터,
+    // 이미 분기된 볶음밥 엔딩은 씬 시작부터 표시
     const dialogues = Array.isArray(scene.dialogues) ? scene.dialogues : [];
     const inlineChoiceIdx = dialogues.findIndex(item => item && item.type === 'choice');
-    const startIdx = inlineChoiceIdx >= 0 ? inlineChoiceIdx + 1 : 0;
+    let startIdx = inlineChoiceIdx >= 0 ? inlineChoiceIdx + 1 : 0;
+    if (scene.id === 'ending_alone') {
+      const voStartIdx = dialogues.findIndex(item => item && item.speaker === '주인공' && item.speakerType === 'vo');
+      if (voStartIdx >= 0) startIdx = voStartIdx;
+    }
     if (dialogueIndex < startIdx) return null;
 
     return {
