@@ -2851,6 +2851,31 @@ body.reduced-motion .cg-display-layer.cg-enter.is-loaded {
   margin-top: 10px;
 }
 
+/* TODO: 테스트용 버튼 (배포/제출 전 제거) */
+#modal-settings .settings-test-row {
+  justify-content: center;
+  padding: 10px 14px;
+}
+
+#modal-settings .settings-unlock-all-btn {
+  width: 100%;
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--plum);
+  background: var(--lavender-soft);
+  border: var(--ui-border-width) solid var(--lavender);
+  border-radius: var(--ui-radius-sm);
+  cursor: pointer;
+}
+
+#modal-settings .settings-unlock-all-btn:hover,
+#modal-settings .settings-unlock-all-btn:focus-visible {
+  background: var(--pink-soft);
+  border-color: var(--pink-main);
+}
+/* TODO: 테스트용 버튼 끝 (배포/제출 전 제거) */
+
 @media (max-width: 768px), (orientation: portrait) {
   #modal-gender .modal-content,
   #modal-gallery .modal-content,

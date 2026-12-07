@@ -1409,7 +1409,7 @@ class Renderer {
 
   // ─── 설정 모달 ─────────────────────────────────────────────────────────────
 
-  showSettingsModal(settings, onSave) {
+  showSettingsModal(settings, onSave, opts = {}) {
     if (!this.settingsModal) return;
 
     const sliderSpeed = document.getElementById('slider-text-speed');
@@ -1462,6 +1462,17 @@ class Renderer {
     if (cancelBtn) {
       cancelBtn.onclick = () => this.hideSettingsModal();
     }
+
+    // TODO: 테스트용 버튼 (배포/제출 전 제거)
+    const unlockAllBtn = document.getElementById('btn-settings-unlock-all-endings');
+    if (unlockAllBtn) {
+      unlockAllBtn.onclick = () => {
+        if (typeof opts.onUnlockAllEndings === 'function') {
+          opts.onUnlockAllEndings();
+        }
+      };
+    }
+    // TODO: 테스트용 버튼 끝 (배포/제출 전 제거)
 
     this.settingsModal.classList.remove('hidden');
   }

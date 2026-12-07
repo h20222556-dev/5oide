@@ -438,6 +438,24 @@ class UIController {
         this.renderer.showToast(ok ? '설정이 저장되었습니다.' : '저장에 실패했습니다.');
       }
       this._settingsModalOpen = false;
+    }, {
+      // TODO: 테스트용 버튼 (배포/제출 전 제거)
+      onUnlockAllEndings: () => {
+        if (!this.saveManager || !this.engine) return;
+        const { allEndings } = this.engine.getGalleryData();
+        allEndings.forEach(ed => this.saveManager.addEndingToGallery(ed.id));
+        const achieved = this.saveManager.loadAchievements();
+        const allUnlocked = allEndings.every(ed => achieved.has(ed.id));
+        if (this._galleryModalOpen) {
+          this.openGalleryModal();
+        }
+        if (this.renderer && typeof this.renderer.showToast === 'function') {
+          this.renderer.showToast(
+            allUnlocked ? '모든 엔딩이 해금되었습니다.' : '엔딩 해금 저장에 실패했습니다.'
+          );
+        }
+      },
+      // TODO: 테스트용 버튼 끝 (배포/제출 전 제거)
     });
   }
 
