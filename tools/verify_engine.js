@@ -153,6 +153,17 @@ async function runPlaythrough({ gender = 'male', seat = 'dakgalbi', day2Idx = 0,
   engine.state.gender = gender;
   engine.state.playerName = '테스터';
   engine._initNewGameState();
+  const origGoToScene = engine.goToScene.bind(engine);
+  engine.goToScene = (sceneId, startIdx = 0) => {
+    if (sceneId && (!visitedScenes.length || visitedScenes[visitedScenes.length - 1] !== sceneId)) {
+      visitedScenes.push(sceneId);
+    }
+    if (sceneId === 's03_2_day1_messages' && engine.state.day1Visited.length >= 3) {
+      sawNextPlaceAfterThird = true;
+    }
+    return origGoToScene(sceneId, startIdx);
+  };
+
   engine.goToScene('s01_prologue', 0);
 
   let steps = 0;

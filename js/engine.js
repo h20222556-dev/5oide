@@ -62,6 +62,7 @@ class GameEngine {
     this.dialogueTagsConfig = { rules: [] };
     this.endingsCatalog = [];
     this._pendingRestoredChoiceOrder = null;
+    this._isFastSkipping = false;
     this._shuffleRng = null;
     this._shuffleSeedUsed = null;
     this.state.activeChoiceOrder = null;
@@ -248,7 +249,9 @@ class GameEngine {
     this.state.isSkip = false;
     this.state.isTyping = false;
     this.state.choiceActive = false;
+    this._isFastSkipping = false;
     this._stopAutoTimer();
+    this._syncFastModeClass();
 
     if (this.renderer) {
       this.renderer.updateMenuBar(false, false);
@@ -263,6 +266,11 @@ class GameEngine {
     this.state.isSkip = false;
     this.state.isTyping = false;
     this.state.choiceActive = false;
+    this._isFastSkipping = false;
+    this._syncFastModeClass();
+    if (this.renderer) {
+      this.renderer.updateMenuBar(false, false);
+    }
 
     if (this.ui && this.ui.qrTrigger) {
       this.ui.qrTrigger.setSuppressed(false);
@@ -357,6 +365,9 @@ class GameEngine {
     this.state.isSkip = false;
     this.state.isTyping = false;
     this.state.choiceActive = false;
+    this._isFastSkipping = false;
+    this._stopAutoTimer();
+    this._syncFastModeClass();
     this.state.activeChoiceOrder = null;
     this._pendingRestoredChoiceOrder = (saved.activeChoiceOrder && typeof saved.activeChoiceOrder === 'object' && Array.isArray(saved.activeChoiceOrder.optionIds))
       ? {
@@ -798,13 +809,11 @@ class GameEngine {
       this.renderer.updateDebugPanel(this.state, Array.from(this.scenes.values()));
     }
 
-    // 스킵 모드 + 이미 본 대사 -> 타이핑 없이 즉시 넘김
-    if (this.state.isSkip && alreadySeen) {
+    // 스킵 실행 중에는 타이핑 애니메이션 없이 현재 대사를 즉시 완성 표시 (직전 대사·배경·캐릭터 유지)
+    if (this._isFastSkipping) {
       this.state.isTyping = false;
       if (this.renderer) {
-        this.renderer.startTyping(processedText, 0, () => {
-          this._scheduleNext(this.settings.skipSpeed || 25);
-        }, { fastMode: true, instant: true });
+        this.renderer.startTyping(processedText, 0, null, { fastMode: true, instant: true });
       }
       return;
     }
@@ -825,6 +834,24 @@ class GameEngine {
 
   // ─── 휴대폰 메시지 전용 렌더링 (V.O. 2줄 -> 말풍선 팝업 -> V.O. 1줄 -> 다음 씬) ───
   _renderPhoneMessageScene(scene) {
+    // 스킵 실행 중에는 말풍선 팝업을 열지 않고 해당 씬의 다음 분기로 즉시 진행
+    if (this._isFastSkipping) {
+      this._stopAutoTimer();
+      this.state.isTyping = false;
+      for (let i = 0; i <= 3; i++) {
+        this.state.seenDialogues.add(`${scene.id}::${i}`);
+      }
+      if (this.renderer && typeof this.renderer.hidePhoneMessages === 'function') {
+        this.renderer.hidePhoneMessages();
+      }
+      if (this.state.day1Visited.length >= 3) {
+        this.goToScene('s06_day1_end');
+      } else {
+        this.goToScene(scene.next || 's03_2_day1_messages');
+      }
+      return;
+    }
+
     const vars = {
       player: this.state.playerName,
       dakgalbi: this.currentCharacters.dakgalbi?.name || (this.state.gender === 'male' ? '다고길' : '다곡희'),
@@ -907,6 +934,12 @@ class GameEngine {
   nextDialogue() {
     if (this.state.choiceActive || this.state.isTransitioning) return;
 
+    // 스킵 모드가 ON이면 타이핑 중이라도 멈추지 않고 다음 선택지/엔딩/종료 지점까지 한 번에 스킵
+    if (this.state.isSkip && !this._isFastSkipping) {
+      this.skipToNextStop();
+      return;
+    }
+
     const scene = this.scenes.get(this.state.sceneId);
     if (scene && scene.type === 'phone_message') {
       if (this.state.isTyping) {
@@ -933,6 +966,59 @@ class GameEngine {
     this._stopAutoTimer();
     this.state.dialogueIndex++;
     this._renderCurrentDialogue();
+  }
+
+  // ─── 다음 선택지 / 엔딩 / 스크립트 종료 지점까지 일괄 스킵 ─────────────────
+  skipToNextStop() {
+    if (this._isFastSkipping || this.state.choiceActive || this.state.isTransitioning) return;
+
+    const MAX_SKIP_STEPS = 1000;
+    this._stopAutoTimer();
+    this.state.isAuto = false;
+    this._isFastSkipping = true;
+
+    const prevRendererFastSkip = this.renderer ? !!this.renderer._fastSkipMode : false;
+    if (this.renderer) {
+      this.renderer._fastSkipMode = true;
+      if (this.state.isTyping) {
+        this.state.isTyping = false;
+        this.renderer.completeTyping();
+      }
+    } else {
+      this.state.isTyping = false;
+    }
+
+    try {
+      let steps = 0;
+      while (steps++ < MAX_SKIP_STEPS) {
+        if (this.state.choiceActive || this.state.isTransitioning) break;
+        const curSceneId = this.state.sceneId;
+        if (!curSceneId || !this.scenes.has(curSceneId)) break;
+
+        const curScene = this.scenes.get(curSceneId);
+        const beforeKey = `${curSceneId}::${this.state.dialogueIndex}::${this.state.choiceActive}`;
+
+        if (curScene.type === 'phone_message') {
+          this._renderPhoneMessageScene(curScene);
+        } else {
+          this.state.dialogueIndex++;
+          this._renderCurrentDialogue();
+        }
+
+        const afterKey = `${this.state.sceneId}::${this.state.dialogueIndex}::${this.state.choiceActive}`;
+        if (afterKey === beforeKey) {
+          // 더 이상 진행할 대사/다음 씬이 없는 스크립트 종료 지점
+          break;
+        }
+      }
+    } finally {
+      this._isFastSkipping = false;
+      if (this.renderer) {
+        this.renderer._fastSkipMode = prevRendererFastSkip;
+      }
+      // 선택지·엔딩·스크립트 종료·안전 한도 도달 시 스킵 모드 자동 OFF 및 UI 동기화
+      this.setSkipMode(false);
+    }
   }
 
   // ════════════════════════════════════════════════════════════════════════════
@@ -1048,6 +1134,10 @@ class GameEngine {
       this.goToScene(scene.next);
       return;
     }
+
+    // 8. 다음 씬이 없는 스크립트 종료 시 스킵/자동 안전 OFF
+    this.state.isAuto = false;
+    this.setSkipMode(false);
   }
 
   // ─── Day 1 & Day 2 순차 선택 핸들러 ─────────────────────────────────────────
@@ -1095,9 +1185,13 @@ class GameEngine {
   // ─── DAY 전환 연출 (입력 잠금은 연출 중에만, 종료/안전장치로 반드시 해제) ───
   _runDayTransition(dayNum, subtitle, nextSceneId) {
     this._stopAutoTimer();
+    // 스킵 실행 중에는 DAY 전환 대기 애니메이션을 건너뛰고 즉시 다음 DAY 씬으로 이동
+    if (this._isFastSkipping) {
+      this.goToScene(nextSceneId);
+      return;
+    }
     this.state.isAuto = false;
-    this.state.isSkip = false;
-    if (this.renderer) this.renderer.updateMenuBar(false, false);
+    this.setSkipMode(false);
     this.state.isTransitioning = true;
     let switched = false;
     const doSwitch = () => {
@@ -1448,7 +1542,7 @@ class GameEngine {
   _presentChoices(question, options, choiceOpts = {}) {
     this.state.choiceActive = true;
     this._stopAutoTimer();
-    this.state.isSkip = false;
+    this.setSkipMode(false);
 
     const choiceId = choiceOpts.choiceId || `${this.state.sceneId || 'scene'}::choice_${this.state.dialogueIndex || 0}`;
     const choiceKind = choiceOpts.choiceKind || 'reactive';
@@ -1668,21 +1762,23 @@ class GameEngine {
     }
   }
 
-  toggleSkip() {
-    if (this.state.isTransitioning) return;
-    this.state.isSkip = !this.state.isSkip;
-    if (this.state.isSkip) {
+  setSkipMode(enabled) {
+    const next = !!enabled;
+    this.state.isSkip = next;
+    if (next) {
       this.state.isAuto = false;
       this._stopAutoTimer();
-      if (!this.state.isTyping && !this.state.choiceActive) {
-        this.nextDialogue();
-      }
     }
+    this._syncFastModeClass();
     if (this.renderer) {
-      this._syncFastModeClass();
       this.renderer.updateMenuBar(this.state.isAuto, this.state.isSkip);
       this.renderer.updateDebugPanel(this.state, Array.from(this.scenes.values()));
     }
+  }
+
+  toggleSkip() {
+    if (this.state.isTransitioning) return;
+    this.setSkipMode(!this.state.isSkip);
   }
 
   toggleDebug() {
@@ -1721,9 +1817,7 @@ class GameEngine {
 
   resumeFromModal() {
     if (this.state.choiceActive || this.state.isTyping || this.state.isTransitioning) return;
-    if (this.state.isSkip) {
-      this._scheduleNext(this.settings.skipSpeed || 25);
-    } else if (this.state.isAuto) {
+    if (this.state.isAuto) {
       this._scheduleNext(this.settings.autoSpeed || 2000);
     }
   }
