@@ -379,16 +379,23 @@ class Renderer {
     }
   }
 
-  _clearAllCharacterSlots() {
-    ['char-slot-left', 'char-slot-center', 'char-slot-right'].forEach(id => {
-      const s = document.getElementById(id);
+  _clearCharacterSlots(slots) {
+    Object.values(slots || {}).forEach(s => {
       if (s) {
         s.innerHTML = '';
         delete s.dataset.charKey;
         delete s.dataset.charId;
         delete s.dataset.charExpr;
-        s.classList.remove('visible');
+        s.classList.remove('visible', 'is-speaking', 'is-dimmed', 'is-fading-out');
       }
+    });
+  }
+
+  _clearAllCharacterSlots() {
+    this._clearCharacterSlots({
+      left: document.getElementById('char-slot-left'),
+      center: document.getElementById('char-slot-center'),
+      right: document.getElementById('char-slot-right'),
     });
   }
 
@@ -416,6 +423,15 @@ class Renderer {
       center: document.getElementById('char-slot-center'),
       right: document.getElementById('char-slot-right'),
     };
+    this.renderCharactersToSlots(slots, characterList, speakingId, gender, charactersMap);
+  }
+
+  /**
+   * 본편과 QR 외전이 공통으로 사용하는 캐릭터 슬롯 렌더러
+   * @param {{left?: HTMLElement, center?: HTMLElement, right?: HTMLElement}} slots
+   */
+  renderCharactersToSlots(slots, characterList, speakingId, gender = 'female', charactersMap = null) {
+    if (!slots) return;
 
     const list = Array.isArray(characterList) ? characterList : [];
     const usedPositions = new Set(list.map(c => c.position || 'center'));
@@ -427,7 +443,7 @@ class Renderer {
         delete s.dataset.charKey;
         delete s.dataset.charId;
         delete s.dataset.charExpr;
-        s.classList.remove('visible');
+        s.classList.remove('visible', 'is-speaking', 'is-dimmed', 'is-fading-out');
       }
     }
 
@@ -444,8 +460,10 @@ class Renderer {
         || (typeof getDisplayName === 'function' ? getDisplayName(c.id, gender) : c.id);
 
       const exprMap = this.assetManifest?.expressionMap?.[c.id] || {};
-      const mappedKey = c.id === 'bokkeumbap' ? 'default' : (exprMap[rawExpr] || 'default');
       const genderTable = this.assetManifest?.characters?.[gender]?.[c.id] || {};
+      const mappedKey = c.id === 'bokkeumbap'
+        ? 'default'
+        : (exprMap[rawExpr] || (genderTable[rawExpr] ? rawExpr : 'default'));
       const imgPath = genderTable[mappedKey] || genderTable['default'] || null;
 
       const charKey = `${c.id}|${imgPath || 'placeholder'}|${rawExpr}|${displayName}`;
@@ -481,6 +499,7 @@ class Renderer {
 
       const img = document.createElement('img');
       img.alt = `${displayName} (${rawExpr})`;
+      img.draggable = false;
       img.style.cssText = 'max-height:90%;max-width:100%;object-fit:contain;';
 
       img.onerror = () => {
@@ -496,7 +515,7 @@ class Renderer {
     const speakingIds = new Set();
     if (spkStr && !spkStr.includes('주인공') && !spkStr.includes('안내방송') && !spkStr.includes('관광객')) {
       const checks = [
-        ['dakgalbi', ['닭갈비', '닭고기', '다고길', '다곡희', 'dakgalbi']],
+        ['dakgalbi', ['닭갈비', '닭고기', '다고길', '다곡희', 'dakgalbi', 'dakgogi']],
         ['yangnyeom', ['양념', '양연우', '양연미', 'yangnyeom']],
         ['goguma', ['고구마', '고구민', '고규미', 'goguma']],
         ['bokkeumbap', ['볶음밥', '박복검', '박복은', 'bokkeumbap']],

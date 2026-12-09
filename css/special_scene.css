@@ -8,13 +8,27 @@
   position: fixed;
   inset: 0;
   z-index: 190;
-  background: #140f1c;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   opacity: 0;
   transition: opacity 0.4s ease;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
+}
+
+/* 본편 #game-wrapper와 동일한 스테이지 프레임 (PC 16:9 / 모바일 세로 풀스크린) */
+.special-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 100vw;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background: var(--color-bg-dark, #140f1c);
 }
 
 .special-scene-overlay.is-visible {
@@ -101,52 +115,10 @@
   display: none !important;
 }
 
-/* ─── 캐릭터 스프라이트 레이어 (3슬롯 배치 + 발화 강조/비발화 어둡게) ─── */
+/* ─── 캐릭터 스프라이트 레이어 (본편 css/main.css .characters-layer / .char-slot 그대로 재사용) ─── */
 .special-sprites-layer {
-  position: absolute;
-  inset: 0;
   z-index: 5;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: end;
-  justify-items: center;
-  pointer-events: none;
-  padding: 0 3vw 11vh;
-  box-sizing: border-box;
   transition: opacity 0.3s ease;
-}
-
-.special-sprite-slot {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.28s ease, filter 0.22s ease;
-}
-
-.special-sprite-slot.visible {
-  opacity: 1;
-}
-
-.special-sprite-slot.is-speaking {
-  filter: brightness(1);
-}
-
-.special-sprite-slot.is-dimmed {
-  filter: brightness(0.74);
-}
-
-.special-sprite-img {
-  max-height: 78vh;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.28));
-  -webkit-user-drag: none;
 }
 
 .special-sprite-placeholder {
@@ -286,24 +258,25 @@
   outline-offset: 2px;
 }
 
-/* ─── 대화창 (본편 #dialogue-box 디자인 토큰 그대로 재사용) ─── */
+/* ─── 대화창 (본편 #dialogue-box 위치·크기·디자인 토큰 그대로 재사용) ─── */
 .special-dialogue-box {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  bottom: max(14px, env(safe-area-inset-bottom, 0px));
-  z-index: 20;
-  width: min(92%, 960px);
-  min-height: 118px;
-  max-height: 32vh;
-  padding: 24px 36px 18px 26px;
+  bottom: 16px;
+  z-index: 30;
+  width: min(90%, 1100px);
+  min-height: 124px;
+  max-height: 30%;
+  padding: 22px 34px 18px 28px;
   border-radius: var(--ui-radius-lg);
-  background: linear-gradient(180deg, rgba(255, 253, 251, 0.96) 0%, rgba(251, 229, 237, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0.94) 0%, rgba(251, 229, 237, 0.92) 100%);
   border: var(--ui-border-width) solid var(--pink-main);
   box-shadow: var(--ui-shadow);
   color: var(--plum);
   cursor: pointer;
   box-sizing: border-box;
+  backdrop-filter: blur(6px);
 }
 
 .special-speaker-name {
@@ -397,21 +370,15 @@
   }
 }
 
-/* ─── 모바일 세로: 16:9 이미지·컷씬 전체가 잘리지 않게 상단 배치 + 블러 배경 ─── */
-@media (max-width: 768px) and (orientation: portrait) {
-  .special-cg-blur-bg {
-    display: block;
-  }
-
-  .special-cg-img {
-    inset: auto;
-    top: calc(env(safe-area-inset-top, 0px) + 64px);
-    left: 0;
-    width: 100%;
-    height: auto;
-    max-height: 52vh;
-    object-fit: contain;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+/* ─── 모바일 세로: 본편 #game-wrapper / #dialogue-box 규칙과 일치 + 특별 컷 씬은 잘리지 않게 풀스크린 contain ─── */
+@media (max-width: 768px), (orientation: portrait) {
+  .special-stage {
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    max-width: 100vw !important;
+    max-height: 100dvh !important;
+    aspect-ratio: unset !important;
   }
 
   .special-cutscene-layer {
@@ -419,21 +386,15 @@
     box-sizing: border-box;
   }
 
-  .special-sprites-layer {
-    padding: 0 1vw 26vh;
-  }
-
-  .special-sprite-img {
-    max-height: 50vh;
-    max-width: 100%;
-  }
-
   .special-dialogue-box {
-    width: 94%;
-    min-height: 112px;
-    max-height: 36vh;
-    padding: 20px 28px 16px 18px;
-    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    transform: none;
+    width: auto;
+    min-height: 118px;
+    max-height: 36%;
+    padding: 22px 24px 18px 18px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
 
   .special-dialogue-text {
@@ -450,7 +411,7 @@
 @media (max-height: 500px) and (orientation: landscape) {
   .special-dialogue-box {
     min-height: 82px;
-    max-height: 36vh;
+    max-height: 36%;
     padding: 16px 28px 12px 18px;
     bottom: max(8px, env(safe-area-inset-bottom, 0px));
   }
@@ -468,14 +429,6 @@
 
   .special-dialogue-text.special-text-large {
     font-size: 18px;
-  }
-
-  .special-sprites-layer {
-    padding: 0 4vw 18vh;
-  }
-
-  .special-sprite-img {
-    max-height: 74vh;
   }
 }
 
