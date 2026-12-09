@@ -1,0 +1,1854 @@
+{
+  "id": "side_skywalk",
+  "slot": 1,
+  "title": "외전 1 · 소양강 스카이워크",
+  "image": "assets/backgrounds/bg_skywalk.jpg",
+  "overlay": null,
+  "sprites": [
+    {
+      "character": "dakgalbi",
+      "position": "left",
+      "expression": "default"
+    },
+    {
+      "character": "goguma",
+      "position": "center",
+      "expression": "default"
+    },
+    {
+      "character": "yangnyeom",
+      "position": "right",
+      "expression": "default"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "와, 여기 진짜 오랜만이다!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "그러게. 마지막으로 왔던 게 꽤 오래전이네.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "저희 셋이 함께 왔던 날이 생각나요.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "아! 그날 기억나! 내가 여기 꼭 가보고 싶다고 했었잖아.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "기억하지. 덕분에 우리까지 따라왔으니까.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "뭐 어때! 그날 재밌었잖아.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후. 맞아요. 그때는 정말 즐거웠어요.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그러고 보니 그날 여기서 있었던 일도 생각난다.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "또 무슨 일이 있었는데?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "너 진짜 기억 안 나?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "드디어 도착했다! 여기 진짜 와보고 싶었어!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "long_white_fade",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "그렇게 오고 싶었으면 진작 오지 그랬어.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "혼자 오는 거랑 다 같이 오는 건 다르잖아! 게다가 여기가 춘천의 대표적인 관광 명소잖아. 길이가 174m나 되고, 바닥도 대부분 투명한 강화유리로 되어 있대!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "오, 관광 안내는 아주 열심히 준비했네?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "당연하지! 소양강 위를 걷는 기분이 든다는데 어떻게 안 궁금하겠어?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "저는 가끔 혼자 산책하러 오곤 했어요. 그래도 이렇게 두 분과 함께 오니까 새롭네요.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "잠깐, [고구마]는 여기 와본 적 있어?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "뭐야! 그런 곳이면 우리도 진작 데려오지 그랬어!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "두 사람이랑 같이 오고 싶었던 건 오늘이 처음인걸요?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "...그런 말은 또 아무렇지도 않게 하네.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "우와! 밑에 물이 다 보여!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "short_fade",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "조심해. 너무 뛰어다니지 말고.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "알았어, 알았어! 그런데 여기서 사진 찍으면 정말 잘 나오겠다!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "다들 이리 와! 같이 사진 찍자!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "너 혼자 찍어. 난 됐어.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후, 두 분 같이 서 보세요. 제가 찍어드릴게요.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "너는?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "네?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "너는 사진 안 찍어?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "저는 괜찮아요. 두 사람 사진만으로도 충분해요.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그게 무슨 소리야! 우리 셋이 같이 찍어야지!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "정말 괜찮은데...",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "안 괜찮아! 오늘은 셋이 다 찍는 거야!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "세 사람이 함께 사진을 찍는다",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": "sfx_shutter",
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그러고 보니까 우리 어릴 때도 넷이서 참 많이 놀았잖아.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "갑자기 옛날 얘기는 왜 해?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "이렇게 높은 곳에서 아래를 내려다보고 있으니까, 옛날에 우리 [양념]이 정글짐 위에 올라갔다가 무섭다고 엉엉 울었던 게 생각나서~",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "뭐?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "그때 [양념]은 정말 귀여웠는데 말이죠~",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "너희 진짜!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그때는 맨날 같이 붙어 다녔는데... 걔도 있었고 말이야.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "laugh"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "smile"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "그러게요. 잘 지내고 있을까요?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "laugh"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "smile"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "하, 그 좋아 죽는 애인이랑 꽁냥꽁냥 잘 살고 있겠지.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "laugh"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "smile"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "크으~ 부러운 자식!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "laugh"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "smile"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "잠시 옛날을 떠올리는 세 사람.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "laugh"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "smile"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "오늘 진짜 재밌었다! 다음에는 어디 갈까?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "벌써 다음 여행이야?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "당연하지! 이번에는.... 음....",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "남이섬은 어때요? 다 같이 가면 재미있을 것 같은데.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "오, 좋은데? 춘천하면 역시 남이섬이지!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "또 이 셋이야? 미안하지만 난 조만간 새 친구를 사귈 예정이라 생각이 없네요~",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그런 게 어딨어!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그럼, 새로 사귄 친구도 껴서 같이 가는 걸로~♪",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후, 좋은 생각이에요.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "왜 얘기가 그렇게 흘러가는 건데?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": true,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "surprised"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "하... 그때 진짜 재밌었는데. 다음에 다같이 남이섬 가자고 했었고.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": "skywalk",
+      "transition": "long_white_fade",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "그것도, 특별한 친구를 초대해서요.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": "skywalk",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "그러게. 결국 그 약속을 진짜 지키게 될 줄은...",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": "skywalk",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "다음에도 기회가 있을까? 우리 다 같이 놀러 가는 거.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": "skywalk",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "smile"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "당연하지! 다음에도 꼭 같이 가자고!",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": "skywalk",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "smile"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "이번에는... 음...",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": "skywalk",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "smile"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "잠깐, 벌써 다음 여행 정하는 거야?",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": "skywalk",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "smile"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후후.",
+      "background": "assets/backgrounds/bg_skywalk.jpg",
+      "overlay": null,
+      "cutscene": "skywalk",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "smile"
+        }
+      ]
+    }
+  ],
+  "endTransition": null
+}

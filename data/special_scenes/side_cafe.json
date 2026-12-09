@@ -1,0 +1,1525 @@
+{
+  "id": "side_cafe",
+  "slot": 4,
+  "title": "외전 4 · 카페 (볶음밥)",
+  "image": "assets/backgrounds/bg_cafe.jpg",
+  "overlay": null,
+  "sprites": [],
+  "lines": [
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "vo",
+      "text": "오랜만에 시간이 맞아 [볶음밥]과 만나기로 했다. 특별한 계획은 없었지만, 함께 있다는 것만으로도 기분 좋은 오후였다.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": []
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "오래 기다렸어?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "아니, 나도 방금 왔어.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "다행이다! 오늘은 내가 조금 늦었네.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "괜찮아. 뭐 마실래?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "음... 네가 마시는 거랑 같은 걸로!",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "맨날 그렇게 고르잖아.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "그럼 오늘은 다른 걸로 마실까?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "그러고 싶으면.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "아니야. 그냥 같은 걸로 할래!",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "오늘은 우리 뭐 할까?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "short_fade",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "글쎄. 네가 하고 싶은 거 있어?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "너랑 같이 있으면 뭐든 좋은데?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "그런 말은 참 잘한다.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "진심인데!",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "vo",
+      "text": "음료를 마시며 이야기를 나누던 중, 볶음밥이 휴대전화를 꺼내 달력을 확인했다.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "아, 그러고 보니 우리 4주년도 얼마 안 남았네!",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "벌써 그렇게 됐나?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "응! 이번에는 어디 놀러 갈까?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "글쎄. 가고 싶은 곳 있어?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "음... 이번에는 조금 멀리 가보는 것도 좋을 것 같아.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "멀리? 여행이라도 가게?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "응! 하루 정도는 시간 내서 놀러 가자. 기념일이잖아!",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "좋은 생각인데? 어디가 좋을까?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "아, 잠깐만! 여기 어때?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "볶음밥이 휴대전화 화면을 보여준다.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "오, 괜찮은데?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "그렇지? 아직 정한 건 아니니까 다른 곳도 찾아보자!",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "그래. 우리 둘 다 마음에 드는 곳으로 가자.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "좋아! 이번 기념일은 제대로 즐겨보자고!",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "vo",
+      "text": "카페에서 나온 우리는 나란히 걸었다. [볶음밥]은 오늘 있었던 일들을 이야기하며 연신 웃었다.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "아, 오늘 진짜 좋았다.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "카페에서 이야기만 했는데?",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "그게 뭐 어때서? 너랑 같이 있었잖아.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "너는 참 별것 아닌 일에도 좋아하네.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "별것 아닌 일이 아니니까 그렇지.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "뭐가?",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "너랑 보내는 시간!",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "볶음밥이 주인공의 손을 잡는다.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "있잖아. 나 가끔 이런 생각 해.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "무슨 생각?",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "앞으로도 이렇게 계속 같이 지낼 수 있으면 좋겠다고.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "그럼 계속 같이 있으면 되지.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "하하, 맞아. 그럼 되는 거네.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "vo",
+      "text": "볶음밥은 잡은 손을 놓지 않은 채 다시 앞을 바라보았다.",
+      "background": "assets/backgrounds/bg_street_statue.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "vo",
+      "text": "산책로를 천천히 걷던 우리는 잠시 벤치에 앉아 쉬기로 했다. 볶음밥은 아까부터 무언가 보여주고 싶은 듯 휴대전화를 만지작거렸다.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "short_fade",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "아, 맞다! 이거 한번 봐봐.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "뭔데?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "볶음밥이 휴대전화 화면을 보여준다. 화면에는 남이섬의 풍경 사진이 떠 있다.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "남이섬?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "응! 여긴어때?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "춘천 맞지? 네 고향.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "응, 아까 여행 가자고 했잖아. 너랑 꼭 가고 싶어서. 엄청 예쁜 곳이거든.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "사진 보니까 예쁘긴 하다.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "그렇지?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "그럼 이번 기념일에 여기 갈까?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "정말? 좋아! 나 여기 가면 너랑 하고 싶은 거 엄청 많아!",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "뭐 하고 싶은데?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "일단 사진도 많이 찍고 싶고, 천천히 걸으면서 구경도 하고 싶어. 맛있는 것도 먹고!",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "벌써 계획 다 세운 거 아니야?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "아직 한참 남았거든!",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "하하. 기대되나 보네.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "당연하지! 내가 좋아하는 곳을 너랑 같이 가는 거잖아.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "vo",
+      "text": "어느새 헤어질 시간이 가까워졌다. 볶음밥은 아쉬운 듯 천천히 자리에서 일어났다.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "벌써 집에 가야 하네.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "내일도 만나잖아.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "그렇긴 한데, 오늘은 조금 아쉽다.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "다음에는 더 오래 같이 있자.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "좋아! 그리고 남이섬도 잊지 마.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "하하, 아직도 그 얘기야?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "당연하지.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "꼭 같이 가자, 남이섬.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "좋아, 꼭 같이 가자.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "약속!",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "볶음밥이 새끼손가락을 내민다.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "약속.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "나중에 꼭 지키기다?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "normal",
+      "text": "너야말로 잊으면 안된다?",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{볶음밥}",
+      "speakerId": "bokkeumbap",
+      "speakerType": "normal",
+      "text": "내가 어떻게 잊어버리겠어.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{player}",
+      "speakerId": "player",
+      "speakerType": "vo",
+      "text": "그날의 약속은 그렇게 남았다. 우리는 그 약속을 지킬 날이 올 거라고 생각했다.",
+      "background": "assets/backgrounds/bg_nami_riverside_walk.jpg",
+      "overlay": null,
+      "cutscene": "cafe",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "bokkeumbap",
+          "position": "center",
+          "expression": "default"
+        }
+      ]
+    }
+  ],
+  "endTransition": null
+}

@@ -1,6 +1,6 @@
 /* ============================================================
    춘천에서 5명의 이상한 데이트(오이데) — css/special_scene.css
-   QR/숫자 코드 특별 장면(Interlude) 전용 오버레이 스타일
+   QR/숫자 코드 특별 장면(외전 Interlude) 전용 오버레이 스타일
    - 본편 대화창 디자인 토큰(--ivory, --pink-main, --plum, --pink-tag-bg) 재사용
    ============================================================ */
 
@@ -37,6 +37,7 @@
   inset: 0;
   overflow: hidden;
   background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender-soft) 100%);
+  transition: opacity 0.3s ease;
 }
 
 .special-cg-blur-bg {
@@ -66,6 +67,21 @@
   display: none !important;
 }
 
+.special-cg-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+.special-cg-tint.overlay-sunset {
+  background: linear-gradient(180deg, rgba(255, 115, 50, 0.28) 0%, rgba(190, 65, 90, 0.36) 100%);
+}
+
+.special-cg-tint.overlay-night {
+  background: rgba(8, 14, 38, 0.62);
+}
+
 .special-cg-fallback {
   position: absolute;
   inset: 0;
@@ -85,22 +101,46 @@
   display: none !important;
 }
 
-/* ─── 캐릭터 스프라이트 레이어 (본편 규칙 동일: 깜빡임/어두워짐 없음) ─── */
+/* ─── 캐릭터 스프라이트 레이어 (3슬롯 배치 + 발화 강조/비발화 어둡게) ─── */
 .special-sprites-layer {
   position: absolute;
   inset: 0;
   z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  justify-items: center;
+  pointer-events: none;
+  padding: 0 3vw 11vh;
+  box-sizing: border-box;
+  transition: opacity 0.3s ease;
+}
+
+.special-sprite-slot {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 24px;
-  pointer-events: none;
-  padding-bottom: 12vh;
+  opacity: 0;
+  transition: opacity 0.28s ease, filter 0.22s ease;
+}
+
+.special-sprite-slot.visible {
+  opacity: 1;
+}
+
+.special-sprite-slot.is-speaking {
+  filter: brightness(1);
+}
+
+.special-sprite-slot.is-dimmed {
+  filter: brightness(0.74);
 }
 
 .special-sprite-img {
   max-height: 78vh;
-  max-width: 44vw;
+  max-width: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -110,8 +150,8 @@
 }
 
 .special-sprite-placeholder {
-  width: 160px;
-  min-height: 180px;
+  width: 150px;
+  min-height: 170px;
   margin-bottom: 16px;
   border-radius: var(--ui-radius-md);
   background: rgba(255, 253, 251, 0.92);
@@ -125,19 +165,102 @@
   box-shadow: var(--ui-shadow);
 }
 
+/* ─── 특별 컷 씬 레이어 (활성 시 배경·스프라이트 숨김, 비율 유지 풀스크린) ─── */
+.special-scene-overlay.is-cutscene-active .special-cg-stage,
+.special-scene-overlay.is-cutscene-active .special-sprites-layer {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.special-cutscene-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #140d18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.special-cutscene-layer.is-visible {
+  opacity: 1;
+}
+
+.special-cutscene-layer.hidden {
+  display: none !important;
+}
+
+.special-cutscene-blur {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.5);
+  transform: scale(1.1);
+}
+
+.special-cutscene-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+/* ─── 전환 페이드 베일 (긴 흰 화면 페이드 / 짧은 암전 / 화면 전환) ─── */
+.special-transition-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.special-transition-veil.hidden {
+  display: none !important;
+}
+
+.special-transition-veil.is-white {
+  background: #ffffff;
+}
+
+.special-transition-veil.is-black {
+  background: #0d0a12;
+}
+
+.special-transition-veil.is-long {
+  transition: opacity 0.72s ease;
+}
+
+.special-transition-veil.is-short {
+  transition: opacity 0.24s ease;
+}
+
+.special-transition-veil.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 /* ─── 우측 상단 "건너뛰기" 버튼 (높이 44px 이상) ─── */
 .special-skip-btn {
   position: absolute;
   top: max(12px, env(safe-area-inset-top, 0px));
   right: max(14px, env(safe-area-inset-right, 0px));
-  z-index: 25;
+  z-index: 30;
   min-height: 44px;
   min-width: 88px;
   padding: 8px 16px;
   border-radius: 999px;
   background: linear-gradient(180deg, var(--ivory) 0%, #FAF5FD 100%);
   border: var(--ui-border-width) solid var(--pink-main);
-  color: var(--plum); /* #70435F on #FFFDFB = 7.9:1 >= 4.5:1 */
+  color: var(--plum);
   font-family: var(--font-main);
   font-size: 14px;
   font-weight: 700;
@@ -172,7 +295,7 @@
   z-index: 20;
   width: min(92%, 960px);
   min-height: 118px;
-  max-height: 30vh;
+  max-height: 32vh;
   padding: 24px 36px 18px 26px;
   border-radius: var(--ui-radius-lg);
   background: linear-gradient(180deg, rgba(255, 253, 251, 0.96) 0%, rgba(251, 229, 237, 0.94) 100%);
@@ -189,17 +312,32 @@
   left: 22px;
   padding: 4px 16px;
   border-radius: 999px;
-  background: var(--pink-tag-bg); /* #F8C9DA */
+  background: var(--pink-tag-bg);
   border: var(--ui-border-width) solid var(--pink-main);
-  color: var(--plum); /* #70435F on #F8C9DA = 5.20:1 >= 4.5:1 */
+  color: var(--plum);
   font-family: var(--font-main);
   font-size: 14.5px;
   font-weight: 800;
   letter-spacing: 0.02em;
   box-shadow: 0 3px 10px rgba(112, 67, 95, 0.16);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .special-speaker-name.hidden {
+  display: none !important;
+}
+
+.special-speaker-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(112, 67, 95, 0.35);
+  flex-shrink: 0;
+}
+
+.special-speaker-dot.hidden {
   display: none !important;
 }
 
@@ -208,10 +346,27 @@
   font-size: 17px;
   font-weight: 500;
   line-height: 1.65;
-  color: var(--plum); /* #70435F on #FFFDFB / #FBE5ED >= 6.4:1 */
+  color: var(--plum);
   word-break: keep-all;
   white-space: pre-wrap;
   min-height: 2.2em;
+}
+
+.special-dialogue-text.special-text-vo {
+  font-style: italic;
+  color: #5E4A66;
+}
+
+.special-dialogue-text.special-text-narration {
+  font-style: italic;
+  text-align: center;
+  color: #5E4A66;
+}
+
+.special-dialogue-text.special-text-large {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.45;
 }
 
 .special-dialogue-arrow {
@@ -236,9 +391,13 @@
   .special-dialogue-arrow {
     animation: none !important;
   }
+  .special-cutscene-layer,
+  .special-transition-veil {
+    transition: none !important;
+  }
 }
 
-/* ─── 모바일 세로: 16:9 이미지 전체를 상단 절반에 contain + 남는 공간 블러 배경 ─── */
+/* ─── 모바일 세로: 16:9 이미지·컷씬 전체가 잘리지 않게 상단 배치 + 블러 배경 ─── */
 @media (max-width: 768px) and (orientation: portrait) {
   .special-cg-blur-bg {
     display: block;
@@ -255,19 +414,24 @@
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
   }
 
+  .special-cutscene-layer {
+    padding: calc(env(safe-area-inset-top, 0px) + 64px) 0 34%;
+    box-sizing: border-box;
+  }
+
   .special-sprites-layer {
-    padding-bottom: 24vh;
+    padding: 0 1vw 26vh;
   }
 
   .special-sprite-img {
-    max-height: 56vh;
-    max-width: 74vw;
+    max-height: 50vh;
+    max-width: 100%;
   }
 
   .special-dialogue-box {
     width: 94%;
     min-height: 112px;
-    max-height: 34vh;
+    max-height: 36vh;
     padding: 20px 28px 16px 18px;
     bottom: max(12px, env(safe-area-inset-bottom, 0px));
   }
@@ -275,6 +439,10 @@
   .special-dialogue-text {
     font-size: 15.5px;
     line-height: 1.58;
+  }
+
+  .special-dialogue-text.special-text-large {
+    font-size: 20px;
   }
 }
 
@@ -298,12 +466,16 @@
     line-height: 1.48;
   }
 
+  .special-dialogue-text.special-text-large {
+    font-size: 18px;
+  }
+
   .special-sprites-layer {
-    padding-bottom: 18vh;
+    padding: 0 4vw 18vh;
   }
 
   .special-sprite-img {
-    max-height: 76vh;
+    max-height: 74vh;
   }
 }
 

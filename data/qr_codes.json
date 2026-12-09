@@ -1,23 +1,32 @@
 [
   {
-    "id": "spot_legoland",
-    "code": "482915",
-    "title": "(샘플) 특별 장면 A",
-    "type": "scene",
-    "sceneId": "example_a"
-  },
-  {
     "id": "spot_skywalk",
     "code": "307268",
-    "title": "(샘플) 특별 장면 B",
+    "title": "외전 1 · 소양강 스카이워크",
     "type": "scene",
-    "sceneId": "example_b"
+    "sceneId": "side_skywalk"
   },
   {
-    "id": "spot_nami_pier",
+    "id": "spot_myeongdong",
     "code": "915034",
-    "title": "(샘플) 일반 정보",
-    "type": "info",
-    "message": "춘천과 남이섬을 잇는 직행 수상버스 승선 안내 코드예요. 선착장의 반짝이는 호수 풍경과 함께 특별한 여행을 기억해 보세요."
+    "title": "외전 2 · 춘천 명동 거리",
+    "type": "scene",
+    "sceneId": "side_myeongdong"
+  },
+  {
+    "id": "spot_legoland",
+    "code": "482915",
+    "title": "외전 3 · 레고랜드",
+    "type": "scene",
+    "sceneId": "side_legoland"
+  },
+  {
+    "id": "spot_cafe",
+    "code": "616316",
+    "title": "외전 4 · 카페",
+    "type": "scene",
+    "sceneId": "side_cafe",
+    "requiresFlag": "bokkeumbap_route",
+    "lockedMessage": "아직 열 수 없는 이야기예요. 숨겨진 루트를 진행한 뒤에 다시 열어 보세요."
   }
 ]

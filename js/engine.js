@@ -518,6 +518,16 @@ class GameEngine {
     this.state.dialogueIndex = startDialogueIndex;
     this.state.choiceActive = false;
     this.state.activeChoiceOrder = null;
+    if (
+      sceneId === 's12_hidden_bokkeumbap' ||
+      sceneId === 'ending_bokkeumbap_intro' ||
+      sceneId === 'ending_bokkeumbap_reunion' ||
+      sceneId === 'ending_bokkeumbap_normal'
+    ) {
+      if (this.saveManager && typeof this.saveManager.unlockBokkeumbapRoute === 'function') {
+        this.saveManager.unlockBokkeumbapRoute();
+      }
+    }
     if (sceneId !== '__followup__') this._inlineChoice = null;
     this._stopAutoTimer();
     this._currentBgKey = this._resolveBgKey(scene.background, scene.overlay || null);
@@ -1389,6 +1399,9 @@ class GameEngine {
     this.state.hiddenRoute = isHidden;
 
     if (isHidden) {
+      if (this.saveManager && typeof this.saveManager.unlockBokkeumbapRoute === 'function') {
+        this.saveManager.unlockBokkeumbapRoute();
+      }
       this.goToScene('s12_hidden_bokkeumbap');
     } else {
       this.goToScene('s12_final_choice');

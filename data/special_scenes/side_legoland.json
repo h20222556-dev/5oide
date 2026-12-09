@@ -1,0 +1,1216 @@
+{
+  "id": "side_legoland",
+  "slot": 3,
+  "title": "외전 3 · 레고랜드",
+  "image": "assets/backgrounds/bg_legoland.jpg",
+  "overlay": null,
+  "sprites": [
+    {
+      "character": "dakgalbi",
+      "position": "left",
+      "expression": "default"
+    },
+    {
+      "character": "goguma",
+      "position": "center",
+      "expression": "default"
+    },
+    {
+      "character": "yangnyeom",
+      "position": "right",
+      "expression": "default"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "오랜만이다! 여기 오니까 괜히 어릴 때 생각이 나네.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "우리 다 와본 곳인데, 너는 여전히 신나 보인다?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그야 여기는 내가 좋아하는 곳이니까! 어릴 때 레고를 정말 많이 가지고 놀았거든.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "그래서 레고랜드에서 일도 했던 거군요?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "하하, 그것도 이유 중 하나지! 오늘은 일하는 것도 아니고 안내하는 것도 아니니까 마음껏 놀아보자고!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "그래. 오늘은 네가 가고 싶은 곳으로 가자.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "우와, 이거 봐! 어릴 때 이런 거 만들겠다고 블록을 잔뜩 꺼내 놓곤 했는데.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "주로 어떤 걸 만들었어요?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "처음에는 자동차나 집을 만들었지. 그러다 점점 커져서 나중에는 도로랑 가게까지 있는 마을을 만들었어!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "혼자서 그걸 다 만들었다고?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "응! 피규어마다 이름도 붙이고, 나름대로 이야기도 만들었지. 그때는 블록 몇 개만 있어도 하루 종일 놀 수 있었거든.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "정말 즐거웠겠네요.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "맞아. 지금 다시 만들어도 재미있을 것 같아. 그때처럼 마음 가는 대로 이것저것 만들어 보고 싶네.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "오, 드래곤 코스터다! 우리 저거 타러 가자!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "좋아요! 저번에도 재밌게 탔잖아요.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "뭐, 저 정도야 별거 아니지.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그래? 그럼 오늘은 제일 앞자리에 앉을까?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "...굳이 그럴 필요까지 있을까?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "어라? 양념, 혹시 무서운 거예요?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "무섭긴 누가 무섭다고 그래? 그냥 어디에 앉을지 생각하는 중이야.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "하하! 알았어, 알았어. 얼른 타자!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "세 사람은 드래곤 코스터에 탑승한다. 안전바가 내려오고, 양념은 안전바를 두 손으로 꽉 붙잡는다.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "양념, 괜찮아요?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "당연하지. 이 정도는 아무렇지도 않아.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "자, 간다!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "으으으윽 !!!!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": "legoland",
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "하하하! 더 빨리 가도 좋겠는데?!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": "legoland",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후, 정말 신나네요!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": "legoland",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "와! 역시 드래곤 코스터는 탈 때마다 재밌다니까!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "그러게요. 양념도 재밌었죠?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "...다시는 안 탈 거야.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "에이, 다음에 또 타자!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "너 혼자 타.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "오늘은 닭고기 덕분에 즐거웠어요.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": "sunset",
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "나도! 어릴 때 생각도 나고, 놀이기구도 타고. 정말 오랜만에 신나게 놀았네.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": "sunset",
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "평소에는 다른 사람들한테 여기저기 소개해 주더니, 오늘은 네가 제일 즐거워 보이네.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": "sunset",
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "뭐, 가끔은 이렇게 아무 생각 없이 노는 것도 좋잖아?",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": "sunset",
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후. 저희도 오늘은 닭고기가 어떤 곳을 좋아하는지 더 알게 된 것 같아요.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": "sunset",
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "다음에도 이렇게 놀러 오자! 그때는 레고도 같이 만들어 보자고.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": "sunset",
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "좋아. 대신 놀이기구는 적당히 골라.",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": "sunset",
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "하하! 알았어. 다음에는 네가 탈 수 있는 걸로 골라줄게!",
+      "background": "assets/backgrounds/bg_legoland.jpg",
+      "overlay": "sunset",
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    }
+  ],
+  "endTransition": null
+}
