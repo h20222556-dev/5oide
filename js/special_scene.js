@@ -94,6 +94,7 @@
       this._cutsceneConfigLoaded = false;
 
       this._boundKeydown = this._handleKeydown.bind(this);
+      this._boundResize = this._syncStageSize.bind(this);
       this._buildDom();
     }
 
@@ -125,39 +126,41 @@
       el.tabIndex = -1;
 
       el.innerHTML = `
-        <div class="special-cg-stage" id="special-cg-stage">
-          <div class="special-cg-blur-bg" id="special-cg-blur-bg" aria-hidden="true"></div>
-          <img class="special-cg-img" id="special-cg-img" alt="" draggable="false" />
-          <div class="special-cg-tint" id="special-cg-tint" aria-hidden="true"></div>
-          <div class="special-cg-fallback hidden" id="special-cg-fallback">
-            <span>특별 장면 이미지를 불러오지 못했어요.</span>
+        <div class="special-stage" id="special-stage">
+          <div class="special-cg-stage" id="special-cg-stage">
+            <div class="special-cg-blur-bg" id="special-cg-blur-bg" aria-hidden="true"></div>
+            <img class="special-cg-img" id="special-cg-img" alt="" draggable="false" />
+            <div class="special-cg-tint" id="special-cg-tint" aria-hidden="true"></div>
+            <div class="special-cg-fallback hidden" id="special-cg-fallback">
+              <span>특별 장면 이미지를 불러오지 못했어요.</span>
+            </div>
           </div>
-        </div>
 
-        <div class="special-sprites-layer" id="special-sprites-layer" aria-hidden="true">
-          <div class="special-sprite-slot left" id="special-slot-left"></div>
-          <div class="special-sprite-slot center" id="special-slot-center"></div>
-          <div class="special-sprite-slot right" id="special-slot-right"></div>
-        </div>
-
-        <div class="special-cutscene-layer hidden" id="special-cutscene-layer" aria-hidden="true">
-          <div class="special-cutscene-blur" id="special-cutscene-blur"></div>
-          <img class="special-cutscene-img" id="special-cutscene-img" alt="" draggable="false" />
-        </div>
-
-        <div class="special-transition-veil hidden" id="special-transition-veil" aria-hidden="true"></div>
-
-        <button type="button" class="special-skip-btn" id="btn-special-skip" aria-label="특별 장면 건너뛰기">
-          <span>건너뛰기</span>
-        </button>
-
-        <div class="special-dialogue-box" id="special-dialogue-box" aria-live="polite">
-          <div class="special-speaker-name hidden" id="special-speaker-name">
-            <span class="special-speaker-dot" id="special-speaker-dot" aria-hidden="true"></span>
-            <span class="special-speaker-label" id="special-speaker-label"></span>
+          <div class="characters-layer special-sprites-layer" id="special-sprites-layer" aria-hidden="true">
+            <div class="char-slot left" id="special-slot-left"></div>
+            <div class="char-slot center" id="special-slot-center"></div>
+            <div class="char-slot right" id="special-slot-right"></div>
           </div>
-          <div class="special-dialogue-text" id="special-dialogue-text"></div>
-          <div class="special-dialogue-arrow hidden" id="special-dialogue-arrow" aria-hidden="true">▼</div>
+
+          <div class="special-cutscene-layer hidden" id="special-cutscene-layer" aria-hidden="true">
+            <div class="special-cutscene-blur" id="special-cutscene-blur"></div>
+            <img class="special-cutscene-img" id="special-cutscene-img" alt="" draggable="false" />
+          </div>
+
+          <div class="special-transition-veil hidden" id="special-transition-veil" aria-hidden="true"></div>
+
+          <button type="button" class="special-skip-btn" id="btn-special-skip" aria-label="특별 장면 건너뛰기">
+            <span>건너뛰기</span>
+          </button>
+
+          <div class="special-dialogue-box" id="special-dialogue-box" aria-live="polite">
+            <div class="special-speaker-name hidden" id="special-speaker-name">
+              <span class="special-speaker-dot" id="special-speaker-dot" aria-hidden="true"></span>
+              <span class="special-speaker-label" id="special-speaker-label"></span>
+            </div>
+            <div class="special-dialogue-text" id="special-dialogue-text"></div>
+            <div class="special-dialogue-arrow hidden" id="special-dialogue-arrow" aria-hidden="true">▼</div>
+          </div>
         </div>
       `;
 
@@ -169,6 +172,7 @@
 
     _cacheDom() {
       const q = (id) => document.getElementById(id);
+      this.stageEl = q('special-stage');
       this.cgStageEl = q('special-cg-stage');
       this.blurBgEl = q('special-cg-blur-bg');
       this.cgImgEl = q('special-cg-img');
@@ -324,8 +328,14 @@
       // 3. 시청 기록 저장 (specialScenesSeen)
       recordSceneSeen(sceneData.id);
 
-      // 4. 오버레이 표시 및 페이드 인 (0.4s)
+      // 4. 오버레이 표시 및 본편 #game-wrapper와 동일한 스테이지 비율 동기화 + 페이드 인 (0.4s)
       document.body.classList.add('is-special-scene-playing');
+      this._syncStageSize();
+      window.addEventListener('resize', this._boundResize);
+      window.addEventListener('orientationchange', this._boundResize);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', this._boundResize);
+      }
       this.overlay.classList.remove('hidden', 'is-visible');
       void this.overlay.offsetWidth;
       this.overlay.classList.add('is-visible');
@@ -609,13 +619,46 @@
       return null;
     }
 
+    /**
+     * 본편 #game-wrapper(ui.resizeGame)와 동일한 PC 16:9 / 모바일 세로 풀스크린 비율 적용
+     */
+    _syncStageSize() {
+      if (!this.stageEl) return;
+      const winW = window.innerWidth || 1280;
+      const winH = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 720;
+      const isPortrait = winW <= 768 || winW < winH;
+
+      if (isPortrait) {
+        this.stageEl.style.width = '100%';
+        this.stageEl.style.height = `${winH}px`;
+        this.stageEl.style.aspectRatio = 'unset';
+      } else {
+        const targetRatio = 16 / 9;
+        let w = winW;
+        let h = winW / targetRatio;
+        if (h > winH) {
+          h = winH;
+          w = winH * targetRatio;
+        }
+        this.stageEl.style.width = `${Math.floor(w)}px`;
+        this.stageEl.style.height = `${Math.floor(h)}px`;
+        this.stageEl.style.aspectRatio = '16 / 9';
+      }
+    }
+
     _clearAllSpriteSlots() {
+      const renderer = this.engine?.renderer;
+      if (renderer && typeof renderer._clearCharacterSlots === 'function') {
+        renderer._clearCharacterSlots(this.spriteSlots);
+        return;
+      }
       Object.values(this.spriteSlots).forEach((slot) => {
         if (!slot) return;
         slot.innerHTML = '';
         delete slot.dataset.charKey;
         delete slot.dataset.charId;
-        slot.classList.remove('visible', 'is-speaking', 'is-dimmed');
+        delete slot.dataset.charExpr;
+        slot.classList.remove('visible', 'is-speaking', 'is-dimmed', 'is-fading-out');
       });
     }
 
@@ -630,53 +673,65 @@
         ? ['center']
         : (list.length === 2 ? ['left', 'right'] : ['left', 'center', 'right']);
 
-      const usedPos = new Set();
-      list.forEach((sp, i) => {
-        const pos = sp.position || defaultPositions[i] || 'center';
-        usedPos.add(pos);
-      });
+      const normalizedList = list.map((sp, i) => ({
+        id: CHAR_ALIAS_MAP[sp.character] || sp.character,
+        position: sp.position || defaultPositions[i] || 'center',
+        expression: lineExpression || sp.expression || 'default',
+      }));
 
+      const gender = this._getCurrentGender();
+      const speakingCanonical = speakingCharId ? (CHAR_ALIAS_MAP[speakingCharId] || speakingCharId) : null;
+      const renderer = this.engine?.renderer;
+
+      // 본편 렌더러의 공통 캐릭터 배치 컴포넌트(renderCharactersToSlots) 직접 재사용
+      if (renderer && typeof renderer.renderCharactersToSlots === 'function') {
+        renderer.renderCharactersToSlots(
+          this.spriteSlots,
+          normalizedList,
+          speakingCanonical,
+          gender,
+          this.engine?.currentCharacters || null
+        );
+        return;
+      }
+
+      // 렌더러가 주입되지 않은 경량 테스트 환경 폴백 (본편과 동일한 .char-wrapper > img 구조)
+      const usedPos = new Set(normalizedList.map((c) => c.position));
       Object.entries(this.spriteSlots).forEach(([pos, slot]) => {
         if (slot && !usedPos.has(pos)) {
           slot.innerHTML = '';
           delete slot.dataset.charKey;
           delete slot.dataset.charId;
-          slot.classList.remove('visible', 'is-speaking', 'is-dimmed');
+          delete slot.dataset.charExpr;
+          slot.classList.remove('visible', 'is-speaking', 'is-dimmed', 'is-fading-out');
         }
       });
 
-      const gender = this._getCurrentGender();
-      const speakingCanonical = speakingCharId ? (CHAR_ALIAS_MAP[speakingCharId] || speakingCharId) : null;
-
-      list.forEach((sp, i) => {
-        const pos = sp.position || defaultPositions[i] || 'center';
-        const slot = this.spriteSlots[pos];
+      normalizedList.forEach((c) => {
+        const slot = this.spriteSlots[c.position];
         if (!slot) return;
-
-        const canonical = CHAR_ALIAS_MAP[sp.character] || sp.character;
-        const expr = lineExpression || sp.expression || 'default';
-        const url = this._resolveSpriteUrl(canonical, expr, sp.gender);
-        const charKey = `${canonical}|${gender}|${url || 'placeholder'}|${expr}`;
-
+        const url = this._resolveSpriteUrl(c.id, c.expression);
+        const charKey = `${c.id}|${url || 'placeholder'}|${c.expression}`;
         slot.classList.add('visible');
 
         if (slot.dataset.charKey !== charKey) {
-          if (slot.dataset.charId === canonical && url) {
-            const existingImg = slot.querySelector('img.special-sprite-img');
+          if (slot.dataset.charId === c.id && url) {
+            const existingImg = slot.querySelector('.char-wrapper img');
             if (existingImg) {
               existingImg.src = url;
               slot.dataset.charKey = charKey;
+              slot.dataset.charExpr = c.expression;
             } else {
-              this._mountSpriteIntoSlot(slot, canonical, url, charKey, sp.gender || gender);
+              this._mountSpriteIntoSlot(slot, c.id, url, charKey, gender);
             }
           } else {
-            this._mountSpriteIntoSlot(slot, canonical, url, charKey, sp.gender || gender);
+            this._mountSpriteIntoSlot(slot, c.id, url, charKey, gender);
           }
         }
 
-        slot.classList.remove('is-speaking', 'is-dimmed');
-        if (speakingCanonical && speakingCanonical !== 'player' && list.length > 1) {
-          slot.classList.add(canonical === speakingCanonical ? 'is-speaking' : 'is-dimmed');
+        slot.classList.remove('is-speaking', 'is-dimmed', 'is-fading-out');
+        if (speakingCanonical && speakingCanonical !== 'player' && normalizedList.length > 0) {
+          slot.classList.add(c.id === speakingCanonical ? 'is-speaking' : 'is-dimmed');
         }
       });
     }
@@ -686,12 +741,16 @@
       slot.dataset.charKey = charKey;
       slot.dataset.charId = canonical;
 
+      const wrap = document.createElement('div');
+      wrap.className = 'char-wrapper';
+      wrap.style.cssText = 'position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;';
+
       if (url) {
         const img = document.createElement('img');
-        img.className = 'special-sprite-img';
         img.src = url;
         img.alt = '';
         img.draggable = false;
+        img.style.cssText = 'max-height:90%;max-width:100%;object-fit:contain;';
         img.onerror = () => {
           const box = document.createElement('div');
           box.className = 'special-sprite-placeholder';
@@ -700,15 +759,16 @@
             : canonical;
           img.replaceWith(box);
         };
-        slot.appendChild(img);
+        wrap.appendChild(img);
       } else {
         const box = document.createElement('div');
         box.className = 'special-sprite-placeholder';
         box.textContent = typeof getDisplayName === 'function'
           ? getDisplayName(canonical, gender)
           : canonical;
-        slot.appendChild(box);
+        wrap.appendChild(box);
       }
+      slot.appendChild(wrap);
     }
 
     _getSpeakerColor(speakerId) {
@@ -939,6 +999,11 @@
       this._isTyping = false;
 
       document.removeEventListener('keydown', this._boundKeydown, true);
+      window.removeEventListener('resize', this._boundResize);
+      window.removeEventListener('orientationchange', this._boundResize);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', this._boundResize);
+      }
 
       const reduceMotion = this._prefersReducedMotion();
       const done = () => {

@@ -143,7 +143,8 @@ button {
 /* ──────────────────────────────────────────
    캐릭터 레이어
 ────────────────────────────────────────── */
-#characters-layer {
+#characters-layer,
+.characters-layer {
   position: absolute;
   top: 0; left: 0;
   width: 100%; height: 100%;
@@ -1210,7 +1211,8 @@ button {
     z-index: 1;
   }
 
-  #characters-layer {
+  #characters-layer,
+  .characters-layer {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 26%;
     width: 100%; height: auto;
