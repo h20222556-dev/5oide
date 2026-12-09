@@ -265,16 +265,21 @@ class SaveManager {
   loadGallery() {
     try {
       const raw = localStorage.getItem(`${this.KEY_PREFIX}gallery`);
-      if (!raw) return { endings: [], seenInGallery: [] };
+      if (!raw) return { endings: [], seenInGallery: [], bokkeumbapRouteUnlocked: false };
       const parsed = JSON.parse(raw);
       const rawEndings = Array.isArray(parsed?.endings) ? parsed.endings : [];
       const endings = Array.from(new Set(rawEndings.map(SaveManager.normalizeEndingId).filter(Boolean)));
       const rawSeen = Array.isArray(parsed?.seenInGallery) ? parsed.seenInGallery : [];
       const seenInGallery = Array.from(new Set(rawSeen.map(SaveManager.normalizeEndingId).filter(Boolean)));
-      return { endings, seenInGallery };
+      const bokkeumbapRouteUnlocked = Boolean(
+        parsed?.bokkeumbapRouteUnlocked ||
+        endings.includes('ending_bokkeumbap_reunion') ||
+        endings.includes('ending_bokkeumbap_normal')
+      );
+      return { endings, seenInGallery, bokkeumbapRouteUnlocked };
     } catch (err) {
       console.warn('[SaveManager] 갤러리 로드 실패:', err);
-      return { endings: [], seenInGallery: [] };
+      return { endings: [], seenInGallery: [], bokkeumbapRouteUnlocked: false };
     }
   }
 
@@ -293,12 +298,38 @@ class SaveManager {
     const canonical = SaveManager.normalizeEndingId(endingId);
     if (!canonical) return false;
     const gallery = this.loadGallery();
+    const isBokkeumbapEnding =
+      canonical === 'ending_bokkeumbap_reunion' || canonical === 'ending_bokkeumbap_normal';
     if (gallery.endings.includes(canonical)) {
+      if (isBokkeumbapEnding && !gallery.bokkeumbapRouteUnlocked) {
+        gallery.bokkeumbapRouteUnlocked = true;
+        this.saveGallery(gallery);
+      }
       return false;
     }
     gallery.endings.push(canonical);
+    if (isBokkeumbapEnding) {
+      gallery.bokkeumbapRouteUnlocked = true;
+    }
     this.saveGallery(gallery);
     return true;
+  }
+
+  unlockBokkeumbapRoute() {
+    const gallery = this.loadGallery();
+    if (gallery.bokkeumbapRouteUnlocked) return false;
+    gallery.bokkeumbapRouteUnlocked = true;
+    this.saveGallery(gallery);
+    return true;
+  }
+
+  isBokkeumbapRouteUnlocked() {
+    const gallery = this.loadGallery();
+    return Boolean(
+      gallery.bokkeumbapRouteUnlocked ||
+      gallery.endings.includes('ending_bokkeumbap_reunion') ||
+      gallery.endings.includes('ending_bokkeumbap_normal')
+    );
   }
 
   markGalleryEndingsSeen(endingIds) {
@@ -328,6 +359,6 @@ class SaveManager {
   }
 
   resetGallery() {
-    this.saveGallery({ endings: [], seenInGallery: [] });
+    this.saveGallery({ endings: [], seenInGallery: [], bokkeumbapRouteUnlocked: false });
   }
 }

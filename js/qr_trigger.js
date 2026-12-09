@@ -158,6 +158,7 @@ class QrTriggerController {
         if (typeof window.QrModal === 'function') {
           this._modalInstance = new window.QrModal({
             config: this.config,
+            checkEntryLocked: (entry) => this._checkEntryLocked(entry),
             onOpen: () => {
               if (this.ui) this.ui._qrModalOpen = true;
               if (this.engine && typeof this.engine.pauseForModal === 'function') {
@@ -173,14 +174,18 @@ class QrTriggerController {
               }
             },
             onPlayScene: async (entry, closeModalHandoff) => {
-              if (!this._specialPlayer || this._specialPlayer.isPlaying()) return false;
+              if (!this._specialPlayer || this._specialPlayer.isPlaying()) return { ok: false };
               try {
                 const sceneData = await this._specialPlayer.loadScene(entry.sceneId);
+                if (!sceneData || !Array.isArray(sceneData.lines) || sceneData.lines.length === 0) {
+                  return { ok: false, empty: true };
+                }
                 if (typeof closeModalHandoff === 'function') closeModalHandoff();
-                return this._specialPlayer.playData(sceneData);
+                const started = this._specialPlayer.playData(sceneData);
+                return { ok: !!started };
               } catch (err) {
                 console.warn('[QrTrigger] 특별 장면 로드 실패:', err);
-                return false;
+                return { ok: false, empty: !!(err && err.code === 'EMPTY_SCENE') };
               }
             },
           });
@@ -194,5 +199,27 @@ class QrTriggerController {
     })();
 
     return this._loadingPromise;
+  }
+
+  _checkEntryLocked(entry) {
+    if (!entry || !entry.requiresFlag) {
+      return { locked: false };
+    }
+    if (entry.requiresFlag === 'bokkeumbap_route') {
+      const unlocked = !!(
+        (this.engine &&
+          this.engine.saveManager &&
+          typeof this.engine.saveManager.isBokkeumbapRouteUnlocked === 'function' &&
+          this.engine.saveManager.isBokkeumbapRouteUnlocked()) ||
+        (this.engine && this.engine.state && this.engine.state.hiddenRoute === true)
+      );
+      if (!unlocked) {
+        return {
+          locked: true,
+          message: entry.lockedMessage || '아직 열 수 없는 이야기예요.',
+        };
+      }
+    }
+    return { locked: false };
   }
 }

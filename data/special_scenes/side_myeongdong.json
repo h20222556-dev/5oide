@@ -1,0 +1,1448 @@
+{
+  "id": "side_myeongdong",
+  "slot": 2,
+  "title": "외전 2 · 춘천 명동 거리",
+  "image": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+  "overlay": null,
+  "sprites": [
+    {
+      "character": "dakgalbi",
+      "position": "left",
+      "expression": "default"
+    },
+    {
+      "character": "goguma",
+      "position": "center",
+      "expression": "default"
+    },
+    {
+      "character": "yangnyeom",
+      "position": "right",
+      "expression": "default"
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "야! 드디어 끝났다며?",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "응. 이제 당분간 과제 생각은 안 해도 돼.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "정말 고생 많았어요. 복학하고 나서 적응하느라 바쁘셨잖아요.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "말도 마. 오랜만에 학교로 돌아왔더니 팀플에 발표 준비까지 겹쳐서 얼마나 정신없었는지 알아?",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "복학하니까 어때? 학교생활은 좀 할 만해?",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "처음에는 어색했는데, 이제는 나름 적응했어. 그래도 과제는 여전히 귀찮더라.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "하하. 그건 예나 지금이나 똑같나 보네.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "그러니까. 오늘만큼은 과제 생각 안 하고 놀 거야.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후, 좋아요. 오늘은 맛있는 것도 먹고 기분 전환해요.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그런데 왜 하필 닭갈비야?",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "과제 끝난 날에는 역시 맛있는 걸 먹어야지. 게다가 학생 지갑 사정도 생각해야 하고.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후, 대학생다운 이유네요.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "가격도 적당하고 양도 넉넉하잖아. 볶음밥까지 먹으면 완벽하지.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "오오! 역시 대학생은 다르구나!",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "뭘 또 감탄하고 있어?",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그런데 너 학교 다니면서 자주 가는 맛집도 꽤 많겠네?",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "뭐, 많긴 하지. 학교 근처에도 괜찮은 곳이 있거든.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그럼 우리한테도 몇 군데 좀 추천해 줘. 너가 자주 가는 곳은 어떤지 궁금하단 말이야.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "저도 궁금해요. [양념]이 추천해 주는 곳이라면 믿고 갈 수 있을 것 같아요.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "싫어. 그런 건 너희가 직접 찾아봐.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "에이, 한두 군데 알려주는 게 뭐가 어렵다고!",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "내가 넌 줄 알아? 누굴 데리고 여기저기 구경시켜 줄 일은 평생 없을 테니까 꿈도 꾸지 마.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후, 정말 단호하시네요.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "당연하지. 내가 그런 귀찮은 일을 자처할 리가 없잖아.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "알았어, 알았어! 그냥 물어본 거야.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "세 사람이 닭갈비 가게 안으로 들어간다.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그런데 복학하고 학교 생활은 좀 어때?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "글쎄. 수업 듣고 과제하고 팀플도 하다 보면 하루가 금방 가서.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "팀플은 여전히 힘든가 봐요?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "말도 마. 사람마다 일하는 방식이 다르니까 맞춰 가는 게 쉽지 않아.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "예전에도 팀플 때문에 골치 아팠던 기억이 나네.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "그래도 수업이 끝나고 친구들과 보내는 시간은 즐겁잖아요?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "맞아, 맞아. 그건 좋지. 같이 밥 먹으러 가거나 별일 없이 수다 떠는 것도 재밌고. 그렇지 않아?",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "하, 누구 놀리냐.",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "...",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "...",
+      "background": "assets/backgrounds/bg_cafe.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그래도 대학 생활 꽤 재밌어 보이네!",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "뭐, 나름 그렇지. 귀찮은 일이 더 많긴 하지만.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "그래도 오늘처럼 좋은 사람들과 함께 시간을 보내면 기분 전환도 되잖아요.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": ".....뭐, 그런가?",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "다음에는 새 친구도 좀 사귀어서 같이 데려와 봐!",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "....하",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "default"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "그래! 같이 밥도 먹고 놀면 재밌잖아!",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": null,
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "thinking"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후, 다음에도 좋은 시간을 보낼 수 있으면 좋겠네요.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": "myeongdong",
+      "transition": "scene_change",
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "thinking"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "아, 그리고 춘천 맛집 안내해 주기로 한 것도 잊지마 !",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": "myeongdong",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "thinking"
+        }
+      ]
+    },
+    {
+      "speaker": "{양념}",
+      "speakerId": "yangnyeom",
+      "speakerType": "normal",
+      "text": "내가 언제 그런다고 했어? 누굴 데리고 춘천을 구경시켜 줄 일은 평생 없을 테니까 꿈도 꾸지 마!",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": "myeongdong",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "thinking"
+        }
+      ]
+    },
+    {
+      "speaker": "{닭갈비}",
+      "speakerId": "dakgalbi",
+      "speakerType": "normal",
+      "text": "하하! 알았어, 알았어!",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": "myeongdong",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "thinking"
+        }
+      ]
+    },
+    {
+      "speaker": "{고구마}",
+      "speakerId": "goguma",
+      "speakerType": "normal",
+      "text": "후후, 정말 단호하시네요.",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": "myeongdong",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "thinking"
+        }
+      ]
+    },
+    {
+      "speaker": "",
+      "speakerId": null,
+      "speakerType": "narration",
+      "text": "헤어진다",
+      "background": "assets/backgrounds/bg_dakgalbi_alley.jpg",
+      "overlay": null,
+      "cutscene": "myeongdong",
+      "transition": null,
+      "sfx": null,
+      "textLarge": false,
+      "sprites": [
+        {
+          "character": "dakgalbi",
+          "position": "left",
+          "expression": "default"
+        },
+        {
+          "character": "goguma",
+          "position": "center",
+          "expression": "default"
+        },
+        {
+          "character": "yangnyeom",
+          "position": "right",
+          "expression": "thinking"
+        }
+      ]
+    }
+  ],
+  "endTransition": "blackout"
+}

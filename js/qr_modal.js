@@ -120,7 +120,7 @@
 
     const scannedMap = readScannedMap(storageKey, opts.storage);
     const isNew = !Object.prototype.hasOwnProperty.call(scannedMap, matched.id);
-    if (isNew) {
+    if (opts.recordScan !== false && isNew) {
       scannedMap[matched.id] = (opts.now instanceof Date ? opts.now : new Date()).toISOString();
       writeScannedMap(storageKey, scannedMap, opts.storage);
     }
@@ -131,6 +131,20 @@
       isNew,
       code: extractedDigits,
     };
+  }
+
+  function markScanned(entryId, options) {
+    if (!entryId) return false;
+    const opts = options || {};
+    const config = Object.assign({}, DEFAULT_CONFIG, opts.config || {});
+    const storageKey = String(config.QR_STORAGE_KEY || 'qrScannedCodes');
+    const scannedMap = readScannedMap(storageKey, opts.storage);
+    const isNew = !Object.prototype.hasOwnProperty.call(scannedMap, entryId);
+    if (isNew) {
+      scannedMap[entryId] = (opts.now instanceof Date ? opts.now : new Date()).toISOString();
+      writeScannedMap(storageKey, scannedMap, opts.storage);
+    }
+    return isNew;
   }
 
   function sanitizeNumericInput(raw, maxLen) {
@@ -162,6 +176,7 @@
     toHalfWidthDigits,
     sanitizeNumericInput,
     resolveCode,
+    markScanned,
     readScannedMap,
   };
 
@@ -187,6 +202,7 @@
       this.onOpenCallback = typeof opts.onOpen === 'function' ? opts.onOpen : null;
       this.onCloseCallback = typeof opts.onClose === 'function' ? opts.onClose : null;
       this.onPlaySceneCallback = typeof opts.onPlayScene === 'function' ? opts.onPlayScene : null;
+      this.checkEntryLockedCallback = typeof opts.checkEntryLocked === 'function' ? opts.checkEntryLocked : null;
       this._sceneTransitioning = false;
 
       this._isOpen = false;
@@ -918,6 +934,7 @@
       const result = QrResolver.resolveCode(raw, {
         entries,
         config: this.config,
+        recordScan: false,
       });
 
       if (!result.ok) {
@@ -937,22 +954,45 @@
         } catch (_) {}
       }
 
+      // 잠금 조건 확인 (예: 슬롯 4 볶음밥 루트 해금 필요)
+      if (this.checkEntryLockedCallback) {
+        const lockInfo = this.checkEntryLockedCallback(result.entry);
+        if (lockInfo && lockInfo.locked) {
+          this._showResult(
+            {
+              title: result.entry.title || '잠긴 이야기',
+              message: lockInfo.message || '아직 열 수 없는 이야기예요.',
+              badgeText: '잠긴 이야기',
+              isLocked: true,
+            },
+            false
+          );
+          return;
+        }
+      }
+
+      // 잠금 해제 상태일 때만 확인 기록 저장
+      QrResolver.markScanned(result.entry.id, { config: this.config });
+
       const entryType = result.entry.type || 'info';
       if (entryType === 'scene') {
         if (this._sceneTransitioning) return;
         this._sceneTransitioning = true;
-        let started = false;
+        let playRes = { ok: false };
         if (this.onPlaySceneCallback) {
-          started = await this.onPlaySceneCallback(result.entry, () => {
+          const ret = await this.onPlaySceneCallback(result.entry, () => {
             this.close({ handoffToScene: true });
           });
+          playRes = typeof ret === 'boolean' ? { ok: ret } : (ret || { ok: false });
         }
         this._sceneTransitioning = false;
-        if (!started) {
+        if (!playRes.ok) {
           this._showResult(
             {
               title: result.entry.title || '특별 장면',
-              message: '장면을 불러오지 못했어요.',
+              message: playRes.empty
+                ? '아직 준비 중인 외전 스토리예요.'
+                : '장면을 불러오지 못했어요.',
             },
             result.isNew
           );
@@ -972,8 +1012,13 @@
       this.contentEl.classList.add('is-result-view');
       this.resultView.classList.remove('hidden');
 
-      this.resultBadge.textContent = isNew ? '새로 확인한 코드' : '이미 확인한 코드예요.';
-      this.resultBadge.classList.toggle('is-repeat', !isNew);
+      if (entry.badgeText) {
+        this.resultBadge.textContent = entry.badgeText;
+        this.resultBadge.classList.toggle('is-repeat', !!entry.isLocked || !isNew);
+      } else {
+        this.resultBadge.textContent = isNew ? '새로 확인한 코드' : '이미 확인한 코드예요.';
+        this.resultBadge.classList.toggle('is-repeat', !isNew);
+      }
       this.resultTitle.textContent = entry.title || '';
       this.resultMessage.textContent = entry.message || '';
 

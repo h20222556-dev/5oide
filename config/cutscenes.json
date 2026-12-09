@@ -1,0 +1,18 @@
+{
+  "skywalk": {
+    "male": "assets/cutscenes/cutscene_skywalk_m.png",
+    "female": "assets/cutscenes/cutscene_skywalk_f.png"
+  },
+  "myeongdong": {
+    "male": "assets/cutscenes/cutscene_myeongdong_m.png",
+    "female": "assets/cutscenes/cutscene_myeongdong_f.png"
+  },
+  "legoland": {
+    "male": "assets/cutscenes/cutscene_legoland_m.png",
+    "female": "assets/cutscenes/cutscene_legoland_f.png"
+  },
+  "cafe": {
+    "male": "assets/cutscenes/cutscene_cafe_m.png",
+    "female": "assets/cutscenes/cutscene_cafe_f.png"
+  }
+}

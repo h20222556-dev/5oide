@@ -593,7 +593,9 @@ async function runPlaythrough({ gender = 'male', seat = 'dakgalbi', day2Idx = 0,
   const r3 = QrResolver.resolveCode('307-268', { entries: qrEntries, config: qrConfig, storage: qrMockStorage });
   assert(r3.ok === true && r3.entry.id === 'spot_skywalk' && r3.isNew === true, 'QR 통합 처리: 하이픈 포함 입력(307-268) 성공');
   const r4 = QrResolver.resolveCode('９１５０３４', { entries: qrEntries, config: qrConfig, storage: qrMockStorage });
-  assert(r4.ok === true && r4.entry.id === 'spot_nami_pier' && r4.isNew === true, 'QR 통합 처리: 전각 숫자(９１５０３４) 성공');
+  assert(r4.ok === true && r4.entry.id === 'spot_myeongdong' && r4.isNew === true, 'QR 통합 처리: 전각 숫자(９１５０３４) 성공');
+  const r5 = QrResolver.resolveCode('CCDATE:616316', { entries: qrEntries, config: qrConfig, storage: qrMockStorage, recordScan: false });
+  assert(r5.ok === true && r5.entry.id === 'spot_cafe' && r5.entry.requiresFlag === 'bokkeumbap_route', 'QR 통합 처리: 슬롯 4(616316) 매칭 및 잠금 플래그 확인');
   const rForeign = QrResolver.resolveCode('https://example.com/promo', { entries: qrEntries, config: qrConfig, storage: qrMockStorage });
   assert(rForeign.ok === false && rForeign.reason === 'not_our_qr', 'QR 통합 처리: 다른 QR/URL -> not_our_qr');
   const rNotFound = QrResolver.resolveCode('999999', { entries: qrEntries, config: qrConfig, storage: qrMockStorage });
@@ -607,17 +609,34 @@ async function runPlaythrough({ gender = 'male', seat = 'dakgalbi', day2Idx = 0,
   const rBlocked = QrResolver.resolveCode('482915', { entries: qrEntries, config: qrConfig, storage: blockedStorage });
   assert(rBlocked.ok === true && rBlocked.entry.id === 'spot_legoland', 'QR 통합 처리: localStorage 차단 시에도 정상 결과 반환');
 
-  // 19) 특별 장면 데이터, 자리표시 이미지, 가이드 문서 검증
-  assert(r1.entry.type === 'scene' && r1.entry.sceneId === 'example_a', '샘플 1: type=scene, sceneId=example_a');
-  assert(r3.entry.type === 'scene' && r3.entry.sceneId === 'example_b', '샘플 2: type=scene, sceneId=example_b');
-  assert(r4.entry.type === 'info' && !!r4.entry.message, '샘플 3: type=info 일반 정보 유지');
-  assert(fs.existsSync(path.join(rootDir, 'data', 'special_scenes', 'example_a.json')), '특별 장면 파일 존재: example_a.json');
-  assert(fs.existsSync(path.join(rootDir, 'data', 'special_scenes', 'example_b.json')), '특별 장면 파일 존재: example_b.json');
-  assert(fs.existsSync(path.join(rootDir, 'assets', 'special', 'cg_example_a.png')), '자리표시 CG 존재: cg_example_a.png');
-  assert(fs.existsSync(path.join(rootDir, 'assets', 'special', 'cg_example_b.png')), '자리표시 CG 존재: cg_example_b.png');
+  // 19) 외전 특별 장면 4종, 컷씬 설정, 슬롯 4 잠금 플래그 검증
+  assert(qrEntries.length === 4, 'QR 슬롯 총 4개 등록 확인');
+  assert(r3.entry.type === 'scene' && r3.entry.sceneId === 'side_skywalk', '슬롯 1: type=scene, sceneId=side_skywalk');
+  assert(r4.entry.type === 'scene' && r4.entry.sceneId === 'side_myeongdong', '슬롯 2: type=scene, sceneId=side_myeongdong');
+  assert(r1.entry.type === 'scene' && r1.entry.sceneId === 'side_legoland', '슬롯 3: type=scene, sceneId=side_legoland');
+  assert(r5.entry.type === 'scene' && r5.entry.sceneId === 'side_cafe', '슬롯 4: type=scene, sceneId=side_cafe');
+  for (const sid of ['side_skywalk', 'side_myeongdong', 'side_legoland', 'side_cafe']) {
+    const sp = path.join(rootDir, 'data', 'special_scenes', `${sid}.json`);
+    assert(fs.existsSync(sp), `외전 장면 파일 존재: ${sid}.json`);
+    const sd = JSON.parse(fs.readFileSync(sp, 'utf8'));
+    assert(Array.isArray(sd.lines) && sd.lines.length > 0, `외전 장면 대사 존재: ${sid}.json (${sd.lines?.length || 0}줄)`);
+  }
+  assert(fs.existsSync(path.join(rootDir, 'config', 'cutscenes.json')), '특별 컷씬 설정 존재: config/cutscenes.json');
+  assert(fs.existsSync(path.join(rootDir, 'assets', 'cutscenes')), '특별 컷씬 폴더 존재: assets/cutscenes/');
   assert(fs.existsSync(path.join(rootDir, 'js', 'special_scene.js')), '특별 장면 재생기 존재: js/special_scene.js');
   assert(fs.existsSync(path.join(rootDir, 'css', 'special_scene.css')), '특별 장면 스타일 존재: css/special_scene.css');
   assert(fs.existsSync(path.join(rootDir, 'docs', 'special_scenes.md')), '장면 추가 안내 문서 존재: docs/special_scenes.md');
+
+  // 슬롯 4 영구 잠금 플래그 (bokkeumbapRouteUnlocked) 검증
+  const smSide = new SM();
+  smSide.resetGallery();
+  assert(smSide.isBokkeumbapRouteUnlocked() === false, '초기 상태: 볶음밥 루트 해금 플래그 false');
+  smSide.unlockBokkeumbapRoute();
+  assert(smSide.isBokkeumbapRouteUnlocked() === true, 'unlockBokkeumbapRoute() 호출 후 영구 해금 true');
+  smSide.resetGallery();
+  smSide.addEndingToGallery('ending_bokkeumbap_reunion');
+  assert(smSide.isBokkeumbapRouteUnlocked() === true, '볶음밥 엔딩 달성 시에도 볶음밥 루트 해금 true');
+  smSide.resetGallery();
 
   console.log('\n====================================================');
   console.log(` 검증 결과: ${passed} / ${total} 테스트 통과 (${Math.round((passed / total) * 100)}%)`);
