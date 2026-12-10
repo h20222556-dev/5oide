@@ -6,7 +6,7 @@
   "background": "bg_pier",
   "overlay": "sunset",
   "time": "황혼",
-  "bgm": "bgm_main",
+  "bgm": "bgm_ending",
   "dialogues": [
     {
       "speaker": null,

@@ -667,6 +667,7 @@ class Renderer {
         this.dialogueBox.classList.add('dialogue-enter');
       }
     }
+    return modeChanged;
   }
 
   isTyping() {

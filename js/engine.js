@@ -275,7 +275,7 @@ class GameEngine {
     if (this.ui && this.ui.qrTrigger) {
       this.ui.qrTrigger.setSuppressed(false);
     }
-    if (this.audioManager) this.audioManager.stopBGM();
+    if (this.audioManager) this.audioManager.playBGM('bgm_title');
     if (this.renderer) {
       if (typeof this.renderer.clearPlaceTitleCard === 'function') this.renderer.clearPlaceTitleCard();
       this.renderer.hideChoices();
@@ -604,6 +604,9 @@ class GameEngine {
       typeof this.renderer.showPlaceTitleCard === 'function'
     ) {
       this.state.isTransitioning = true;
+      if (this.audioManager && typeof this.audioManager.playSFX === 'function') {
+        this.audioManager.playSFX('sfx_caption');
+      }
       this.renderer.showPlaceTitleCard(placeTitle, () => {
         this.state.isTransitioning = false;
         if (this.state.sceneId === sceneId) {
@@ -801,14 +804,20 @@ class GameEngine {
           this.renderer.hideChatList();
         }
       }
+      let boxEntered = false;
       if (typeof this.renderer.setNarrationMode === 'function') {
-        this.renderer.setNarrationMode(isCenter, {
+        boxEntered = !!this.renderer.setNarrationMode(isCenter, {
           fastMode: isFastMode,
           forceEnter: this.state.dialogueIndex === 0,
           variant: centerInfo.variant,
           centerSpeaker: centerInfo.centerSpeaker,
           gender: this.state.gender,
         });
+      }
+      if (!this._isFastSkipping && !this.state.isSkip && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+        if (isCenter || boxEntered) {
+          this.audioManager.playSFX('sfx_caption');
+        }
       }
       this.renderer.setSpeaker(isCenter ? null : speakerDisplayName, speakerColor, d.speakerType);
       const activeCg = d.cg || this._resolveEndingCg(scene, this.state.dialogueIndex, isFastMode);
@@ -1290,8 +1299,12 @@ class GameEngine {
     const labelMode = effects.labelMode || null;
     const showFeedback = this.config?.SHOW_LIKE_FEEDBACK !== false;
     const map = effects.affection || effects.like || {};
+    let hasPositive = false;
+    let hasNegative = false;
     for (const [id, delta] of Object.entries(map)) {
       if (!delta) continue;
+      if (delta > 0) hasPositive = true;
+      else if (delta < 0) hasNegative = true;
       const prev = Number(this.state.affinity[id]) || 0;
       const rawNext = Math.round((prev + delta) * 10) / 10;
       const next = delta < 0 ? rawNext : Math.min(10, rawNext);
@@ -1299,6 +1312,10 @@ class GameEngine {
       if (showFeedback && this.renderer && typeof this.renderer.showLikeFeedback === 'function') {
         this.renderer.showLikeFeedback(id, charName(id), delta, prev, next, isCompact, labelMode, this.state.gender);
       }
+    }
+    if (!this._isFastSkipping && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+      if (hasPositive) this.audioManager.playSFX('sfx_affinity_up');
+      else if (hasNegative) this.audioManager.playSFX('sfx_affinity_down');
     }
     if (this.renderer) {
       this.renderer.updateAffinityBar(this.state.affinity, this.currentCharacters, this.settings.showAffinity);
@@ -1701,9 +1718,13 @@ class GameEngine {
     }
 
     // 복수 캐릭터 수치 효과가 명시된 경우 (예: { dakgalbi: 2, yangnyeom: 2 })
+    let appliedPos = false;
+    let appliedNeg = false;
     if (effects.characters) {
       for (const [cid, val] of Object.entries(effects.characters)) {
         if (this.state.affinity[cid] !== undefined) {
+          if (val > 0) appliedPos = true;
+          else if (val < 0) appliedNeg = true;
           const prev = this.state.affinity[cid];
           const next = Math.max(0, prev + val);
           this.state.affinity[cid] = next;
@@ -1727,6 +1748,8 @@ class GameEngine {
       }
 
       if (targetChar && delta) {
+        if (delta > 0) appliedPos = true;
+        else if (delta < 0) appliedNeg = true;
         const prev = this.state.affinity[targetChar] || 0;
         const next = Math.max(0, prev + delta);
         this.state.affinity[targetChar] = next;
@@ -1745,6 +1768,11 @@ class GameEngine {
       if (targetChar && effects.troubleState) {
         this.state.troubleStates[targetChar] = effects.troubleState;
       }
+    }
+
+    if (!this._isFastSkipping && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+      if (appliedPos) this.audioManager.playSFX('sfx_affinity_up');
+      else if (appliedNeg) this.audioManager.playSFX('sfx_affinity_down');
     }
 
     if (this.renderer) {
