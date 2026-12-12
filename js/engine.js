@@ -804,9 +804,8 @@ class GameEngine {
           this.renderer.hideChatList();
         }
       }
-      let boxEntered = false;
       if (typeof this.renderer.setNarrationMode === 'function') {
-        boxEntered = !!this.renderer.setNarrationMode(isCenter, {
+        this.renderer.setNarrationMode(isCenter, {
           fastMode: isFastMode,
           forceEnter: this.state.dialogueIndex === 0,
           variant: centerInfo.variant,
@@ -814,10 +813,12 @@ class GameEngine {
           gender: this.state.gender,
         });
       }
-      if (!this._isFastSkipping && !this.state.isSkip && this.audioManager && typeof this.audioManager.playSFX === 'function') {
-        if (isCenter || boxEntered) {
-          this.audioManager.playSFX('sfx_caption');
-        }
+      // 대사창 효과음(sfx_caption)은 나레이션(화자 없는 지문, 주인공 V.O. 내레이션, 상황 설명)에서만 재생
+      const isNarration = typeof isNarrationDialogue === 'function'
+        ? isNarrationDialogue(d)
+        : (!d.speaker || d.speakerType === 'narration' || d.speakerType === 'subtitle');
+      if (!this._isFastSkipping && !this.state.isSkip && isNarration && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+        this.audioManager.playSFX('sfx_caption');
       }
       this.renderer.setSpeaker(isCenter ? null : speakerDisplayName, speakerColor, d.speakerType);
       const activeCg = d.cg || this._resolveEndingCg(scene, this.state.dialogueIndex, isFastMode);
@@ -890,6 +891,9 @@ class GameEngine {
       const text = resolveTextVariables(rawText, vars);
       if (this.renderer) {
         if (typeof this.renderer.setNarrationMode === 'function') this.renderer.setNarrationMode(false, { fastMode: !!(this.state.isSkip || this.state.isAuto) });
+        if (!this._isFastSkipping && !this.state.isSkip && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+          this.audioManager.playSFX('sfx_caption');
+        }
         this.renderer.setSpeaker(this.state.playerName, null, 'vo');
         this.renderer.setDialogueStyle('vo');
         this.renderer.setCharacters([], null, this.state.gender);
@@ -930,6 +934,9 @@ class GameEngine {
       const text = resolveTextVariables(rawText, vars);
       if (this.renderer) {
         if (typeof this.renderer.setNarrationMode === 'function') this.renderer.setNarrationMode(false, { fastMode: !!(this.state.isSkip || this.state.isAuto) });
+        if (!this._isFastSkipping && !this.state.isSkip && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+          this.audioManager.playSFX('sfx_caption');
+        }
         this.renderer.setSpeaker(this.state.playerName, null, 'vo');
         this.renderer.setDialogueStyle('vo');
         this.renderer.setCharacters([], null, this.state.gender);

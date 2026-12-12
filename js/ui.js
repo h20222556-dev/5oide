@@ -514,16 +514,56 @@ class UIController {
     if (!this.renderer || !this.engine) return;
     this._settingsModalOpen = true;
     const curSettings = this.engine.getSettings();
+    const audio = this.audioManager || this.engine.audioManager || null;
+
+    this._settingsAudioSnapshot = {
+      saved: false,
+      origBgmVolume: curSettings.bgmVolume ?? 0.5,
+      origSfxVolume: curSettings.sfxVolume ?? 0.7,
+    };
 
     this.renderer.showSettingsModal(curSettings, (newSettings) => {
+      if (this._settingsAudioSnapshot) {
+        this._settingsAudioSnapshot.saved = true;
+      }
+      if (audio) {
+        if (typeof audio.stopPreviewBGM === 'function') audio.stopPreviewBGM();
+        if (typeof audio.stopPreviewSFX === 'function') audio.stopPreviewSFX();
+      }
       this.engine.applySettings(newSettings);
       let ok = true;
       if (this.saveManager) ok = this.saveManager.saveSettings(newSettings) !== false;
       if (this.renderer && typeof this.renderer.showToast === 'function') {
         this.renderer.showToast(ok ? '설정이 저장되었습니다.' : '저장에 실패했습니다.');
       }
+      this._settingsAudioSnapshot = null;
       this._settingsModalOpen = false;
     }, {
+      onBgmInput: (vol) => {
+        if (!audio) return;
+        audio.setBgmVolume(vol);
+        // 설정 화면에서 BGM이 재생 중이 아니면 타이틀 BGM으로 실시간 미리듣기
+        if (vol > 0 && typeof audio.isBgmPlaying === 'function' && !audio.isBgmPlaying()) {
+          if (typeof audio.startPreviewBGM === 'function') {
+            audio.startPreviewBGM('bgm_title');
+          }
+        }
+      },
+      onSfxInput: (vol) => {
+        if (!audio) return;
+        audio.setSfxVolume(vol);
+        if (typeof audio.playPreviewSFX === 'function') {
+          audio.playPreviewSFX('sfx_caption', vol, { force: false, intervalMs: 200 });
+        }
+      },
+      onSfxChange: (vol) => {
+        if (!audio) return;
+        audio.setSfxVolume(vol);
+        if (typeof audio.playPreviewSFX === 'function') {
+          audio.playPreviewSFX('sfx_caption', vol, { force: true });
+        }
+      },
+      onCancel: () => this.closeSettingsModal(),
       // TODO: 테스트용 버튼 (배포/제출 전 제거)
       onUnlockAllEndings: () => {
         if (!this.saveManager || !this.engine) return;
@@ -545,6 +585,15 @@ class UIController {
   }
 
   closeSettingsModal() {
+    const snap = this._settingsAudioSnapshot;
+    const audio = this.audioManager || this.engine?.audioManager || null;
+    if (snap && !snap.saved && audio) {
+      if (typeof audio.stopPreviewBGM === 'function') audio.stopPreviewBGM();
+      if (typeof audio.stopPreviewSFX === 'function') audio.stopPreviewSFX();
+      audio.setBgmVolume(snap.origBgmVolume);
+      audio.setSfxVolume(snap.origSfxVolume);
+    }
+    this._settingsAudioSnapshot = null;
     this._settingsModalOpen = false;
     if (this.renderer) this.renderer.hideSettingsModal();
   }

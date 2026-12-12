@@ -295,6 +295,34 @@ function resolveTextVariables(text, variables = {}) {
 }
 
 /**
+ * 대사창 효과음(sfx_caption) 재생 대상인 나레이션/상황 설명/주인공 V.O. 줄인지 판별
+ * - 본편(engine.js)과 QR 외전(special_scene.js) 공통 기준
+ * - 캐릭터가 말하는 일반 대사(화자 이름이 표시되는 캐릭터 대사 및 주인공 직접 대사)에서는 false
+ * - 화자 없는 지문(speaker 비어 있음 또는 speakerType === 'narration' | 'subtitle'),
+ *   안내방송/내레이션 화자 표기, 주인공 V.O. 내레이션(speakerType === 'vo' + 주인공/'{player}')에서 true
+ * @param {object} line
+ * @returns {boolean}
+ */
+function isNarrationDialogue(line) {
+  if (!line || typeof line !== 'object') return false;
+  const st = String(line.speakerType || '').toLowerCase();
+  const spk = line.speaker == null ? '' : String(line.speaker).trim();
+
+  if (st === 'narration' || st === 'subtitle') return true;
+  if (!spk) return true;
+  if (spk === '안내방송' || spk.includes('나레이션') || spk.includes('내레이션')) return true;
+
+  if (st === 'vo') {
+    const cleanSpk = spk.replace(/\(V\.O\.\)|\(속마음\)/g, '').trim();
+    if (!cleanSpk || cleanSpk === '주인공' || cleanSpk === '{player}') {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
  * 인라인 연출 태그([slow]...[/slow], [shake]...[/shake], [pause=ms]) 제거
  * - 태그 제거 후 문자열은 원본 텍스트와 완전히 같아야 함
  */
