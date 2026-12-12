@@ -302,12 +302,12 @@ class AudioManager {
    * - 놓는 순간(change, force=true)에는 즉시 1회 확실히 재생
    * - 같은 Audio 인스턴스를 재사용하여 소리가 겹치지 않도록 처음부터 재생
    * - 음량이 0이면 무음(즉시 정지 후 미재생), 지정한 volume 값만 단독 적용
-   * @param {string} [id='sfx_caption']
+   * @param {string} [id='sfx_affinity_up']
    * @param {number} [volume]
    * @param {{ force?: boolean, intervalMs?: number }} [opts]
    * @returns {boolean} 실제로 재생을 트리거했으면 true
    */
-  playPreviewSFX(id = 'sfx_caption', volume = this.sfxVolume, opts = {}) {
+  playPreviewSFX(id = 'sfx_affinity_up', volume = this.sfxVolume, opts = {}) {
     const vol = this._clampVolume(volume, 0);
     if (vol <= 0) {
       this.stopPreviewSFX();
