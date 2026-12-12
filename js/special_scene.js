@@ -867,21 +867,12 @@
 
     _startLineDialogue(line) {
       const speakerType = line.speakerType || (line.speaker ? 'normal' : 'narration');
-      const isNarration = typeof isNarrationDialogue === 'function'
-        ? isNarrationDialogue(line)
-        : (speakerType === 'narration' || !line.speaker);
       if (line.sfx) {
         if (this.engine?.audioManager && typeof this.engine.audioManager.playSFX === 'function') {
           this.engine.audioManager.playSFX(line.sfx);
         } else {
           console.warn(`[SpecialScenePlayer] 효과음 미재생 (${line.sfx}): 효과음 파일/오디오 매니저 없음`);
         }
-      } else if (
-        isNarration &&
-        this.engine?.audioManager &&
-        typeof this.engine.audioManager.playSFX === 'function'
-      ) {
-        this.engine.audioManager.playSFX('sfx_caption');
       }
 
       const speakerText = speakerType === 'narration' ? '' : this._resolveVars(line.speaker || '').trim();

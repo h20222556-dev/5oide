@@ -553,14 +553,14 @@ class UIController {
         if (!audio) return;
         audio.setSfxVolume(vol);
         if (typeof audio.playPreviewSFX === 'function') {
-          audio.playPreviewSFX('sfx_caption', vol, { force: false, intervalMs: 200 });
+          audio.playPreviewSFX('sfx_affinity_up', vol, { force: false, intervalMs: 200 });
         }
       },
       onSfxChange: (vol) => {
         if (!audio) return;
         audio.setSfxVolume(vol);
         if (typeof audio.playPreviewSFX === 'function') {
-          audio.playPreviewSFX('sfx_caption', vol, { force: true });
+          audio.playPreviewSFX('sfx_affinity_up', vol, { force: true });
         }
       },
       onCancel: () => this.closeSettingsModal(),
