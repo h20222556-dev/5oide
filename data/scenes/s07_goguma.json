@@ -6,7 +6,7 @@
   "background": "bg_cafe",
   "overlay": null,
   "time": "낮",
-  "bgm": "bgm_main",
+  "bgm": "bgm_cafe",
   "dialogues": [
     {
       "speaker": "주인공",

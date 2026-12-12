@@ -262,13 +262,16 @@ class GameEngine {
 
   goToTitle() {
     this._stopAutoTimer();
+    this._clearDayTransitionFallback();
     this.state.isAuto = false;
     this.state.isSkip = false;
     this.state.isTyping = false;
     this.state.choiceActive = false;
+    this.state.isTransitioning = false;
     this._isFastSkipping = false;
     this._syncFastModeClass();
     if (this.renderer) {
+      if (typeof this.renderer.clearDayTransition === 'function') this.renderer.clearDayTransition();
       this.renderer.updateMenuBar(false, false);
     }
 
@@ -376,6 +379,7 @@ class GameEngine {
         }
       : null;
     this.state.isTransitioning = false;
+    this._clearDayTransitionFallback();
 
     if (this.renderer && typeof this.renderer.clearDayTransition === 'function') {
       this.renderer.clearDayTransition();
@@ -1208,9 +1212,17 @@ class GameEngine {
     this._presentChoices(choiceObj?.question || "다음은! 여기다.", available, { choiceId: 'day1_remaining_place', choiceKind: 'place_select' });
   }
 
+  _clearDayTransitionFallback() {
+    if (this._dayTransitionFallbackTimer) {
+      clearTimeout(this._dayTransitionFallbackTimer);
+      this._dayTransitionFallbackTimer = null;
+    }
+  }
+
   // ─── DAY 전환 연출 (입력 잠금은 연출 중에만, 종료/안전장치로 반드시 해제) ───
   _runDayTransition(dayNum, subtitle, nextSceneId) {
     this._stopAutoTimer();
+    this._clearDayTransitionFallback();
     // 스킵 실행 중에는 DAY 전환 대기 애니메이션을 건너뛰고 즉시 다음 DAY 씬으로 이동
     if (this._isFastSkipping) {
       this.goToScene(nextSceneId);
@@ -1219,6 +1231,16 @@ class GameEngine {
     this.state.isAuto = false;
     this.setSkipMode(false);
     this.state.isTransitioning = true;
+
+    // DAY 전환 검은 화면 시작 순간 현재 BGM 즉시 정지 (클릭 잡음 방지를 위한 220ms 페이드 아웃)
+    if (this.audioManager) {
+      if (typeof this.audioManager.fadeOutAndStopBGM === 'function') {
+        this.audioManager.fadeOutAndStopBGM(220);
+      } else if (typeof this.audioManager.stopBGM === 'function') {
+        this.audioManager.stopBGM();
+      }
+    }
+
     let switched = false;
     const doSwitch = () => {
       if (switched) return;
@@ -1226,6 +1248,7 @@ class GameEngine {
       this.goToScene(nextSceneId);
     };
     const unlock = () => {
+      this._clearDayTransitionFallback();
       doSwitch();
       this.state.isTransitioning = false;
     };
@@ -1236,7 +1259,10 @@ class GameEngine {
     }
     // 최종 안전장치 (타이머가 끝나면 무조건 잠금 해제)
     const c = Object.assign({ fadeOutMs: 1500, holdMs: 3500, fadeInMs: 1500 }, this.config?.dayTransition || {});
-    setTimeout(() => { if (this.state.isTransitioning) unlock(); }, c.fadeOutMs + c.holdMs + c.fadeInMs + 3000);
+    this._dayTransitionFallbackTimer = setTimeout(() => {
+      this._dayTransitionFallbackTimer = null;
+      if (this.state.isTransitioning) unlock();
+    }, c.fadeOutMs + c.holdMs + c.fadeInMs + 3000);
   }
 
   // ─── Day 3: #10-2 수상버스 좌석 선택 (세 자리를 모두 방문, 본 자리는 선택지에서 사라짐) ───

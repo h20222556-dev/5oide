@@ -6,7 +6,7 @@
   "background": "bg_pier",
   "overlay": null,
   "time": "아침",
-  "bgm": "bgm_main",
+  "bgm": "bgm_morning",
   "dialogues": [
     {
       "speaker": null,

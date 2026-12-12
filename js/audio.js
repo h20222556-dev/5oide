@@ -33,6 +33,10 @@ class AudioManager {
     this._previewSfxId = null;
     /** @type {number} */
     this._lastPreviewSfxAt = 0;
+    /** @type {HTMLAudioElement|null} */
+    this._fadingBgmAudio = null;
+    /** @type {number|null} */
+    this._fadingBgmTimer = null;
     this._boundUnlock = this._handleUserUnlock.bind(this);
   }
 
@@ -120,8 +124,18 @@ class AudioManager {
     this._isPreviewBgm = false;
 
     const playPromise = audio.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(err => {
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(() => {
+        // 빠른 씬 전환/스킵으로 이미 다른 BGM으로 바뀐 뒤 비동기 재생이 완료되면 즉시 정지 (중복 재생 방지)
+        if (this.currentBgm !== audio) {
+          try {
+            audio.pause();
+            audio.currentTime = 0;
+          } catch (_) {}
+        }
+      }).catch(err => {
+        if (this.currentBgm !== audio) return;
+        if (err && err.name === 'AbortError') return;
         if (err && err.name === 'NotAllowedError') {
           this._pendingBgmId = id;
           this._bindAutoplayUnlock();
@@ -174,10 +188,75 @@ class AudioManager {
     void prevId;
   }
 
+  _cancelFadingBgm() {
+    if (this._fadingBgmTimer !== null) {
+      clearInterval(this._fadingBgmTimer);
+      this._fadingBgmTimer = null;
+    }
+    if (this._fadingBgmAudio) {
+      try {
+        this._fadingBgmAudio.pause();
+        this._fadingBgmAudio.currentTime = 0;
+      } catch (_) {}
+      this._fadingBgmAudio = null;
+    }
+  }
+
+  /**
+   * 현재 BGM을 아주 짧은 페이드 아웃(기본 220ms)으로 클릭 잡음 없이 정지합니다.
+   * - 호출 즉시 currentBgm / bgmId를 비워 다음 씬이 같은 곡이더라도 처음부터 재생되게 합니다.
+   * - 사용자 설정 음량(this.bgmVolume)은 절대 변경하지 않습니다.
+   * @param {number} [durationMs=220]
+   */
+  fadeOutAndStopBGM(durationMs = 220) {
+    this._cancelFadingBgm();
+    this._pendingBgmId = null;
+    this._unbindAutoplayUnlock();
+    this._isPreviewBgm = false;
+    this._previewBgmPrevId = null;
+
+    const audio = this.currentBgm;
+    this.currentBgm = null;
+    this.bgmId = null;
+
+    if (!audio) return;
+
+    const startVol = Number.isFinite(audio.volume) ? audio.volume : this.bgmVolume;
+    const dur = Math.max(0, Number(durationMs) || 0);
+    if (dur <= 0 || startVol <= 0 || audio.paused) {
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch (_) {}
+      return;
+    }
+
+    this._fadingBgmAudio = audio;
+    const startTime = Date.now();
+    const stepMs = 20;
+
+    this._fadingBgmTimer = setInterval(() => {
+      if (this._fadingBgmAudio !== audio) {
+        this._cancelFadingBgm();
+        return;
+      }
+      const elapsed = Date.now() - startTime;
+      const ratio = Math.max(0, 1 - elapsed / dur);
+      try {
+        audio.volume = startVol * ratio;
+      } catch (_) {}
+
+      if (elapsed >= dur) {
+        this._cancelFadingBgm();
+      }
+    }, stepMs);
+  }
+
   /**
    * 현재 BGM을 정지하고 초기화합니다.
    */
   stopBGM() {
+    this._cancelFadingBgm();
     this._pendingBgmId = null;
     this._unbindAutoplayUnlock();
     this._isPreviewBgm = false;
@@ -274,3 +353,5 @@ class AudioManager {
     }
   }
 }
+
+AudioManager.BGM_IDS = ['bgm_title', 'bgm_morning', 'bgm_main', 'bgm_cafe', 'bgm_ending'];

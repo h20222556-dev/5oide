@@ -6,7 +6,7 @@
   "background": "bg_nami_boat_interior",
   "overlay": null,
   "time": "낮",
-  "bgm": "bgm_main",
+  "bgm": "bgm_morning",
   "dialogues": [
     {
       "speaker": "안내방송",
