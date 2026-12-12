@@ -396,6 +396,11 @@ class GameEngine {
       this.renderer.updateDebugPanel(this.state, Array.from(this.scenes.values()));
     }
 
+    // 불러오기로 진입 시 이전 BGM 잔여 상태를 정리해 로드된 장면의 첫 BGM이 페이드 인으로만 깔끔히 시작되게 함
+    if (this.audioManager && typeof this.audioManager.stopBGM === 'function') {
+      this.audioManager.stopBGM();
+    }
+
     this.goToScene(saved.sceneId || 's01_prologue', this.state.dialogueIndex);
   }
 
@@ -584,8 +589,14 @@ class GameEngine {
       }
     }
 
-    if (this.audioManager && scene.bgm) {
-      this.audioManager.playBGM(scene.bgm);
+    if (this.audioManager) {
+      if (scene.bgm) {
+        this.audioManager.playBGM(scene.bgm);
+      } else if (typeof this.audioManager.fadeOutAndStopBGM === 'function') {
+        this.audioManager.fadeOutAndStopBGM();
+      } else if (typeof this.audioManager.stopBGM === 'function') {
+        this.audioManager.stopBGM();
+      }
     }
 
     // 특수 씬 진입 처리 (Day 1 방문 기록 — 중복 방지)
@@ -1216,10 +1227,13 @@ class GameEngine {
     this.setSkipMode(false);
     this.state.isTransitioning = true;
 
-    // DAY 전환 검은 화면 시작 순간 현재 BGM 즉시 정지 (클릭 잡음 방지를 위한 220ms 페이드 아웃)
+    // DAY 전환 검은 화면 시작 순간 현재 BGM 즉시 정지 (클릭 잡음 방지를 위한 220ms 짧은 페이드 유지)
     if (this.audioManager) {
+      const dayStopMs = (typeof AudioManager !== 'undefined' && AudioManager.FADE_CONFIG)
+        ? AudioManager.FADE_CONFIG.DAY_STOP_FADE_MS
+        : 220;
       if (typeof this.audioManager.fadeOutAndStopBGM === 'function') {
-        this.audioManager.fadeOutAndStopBGM(220);
+        this.audioManager.fadeOutAndStopBGM(dayStopMs);
       } else if (typeof this.audioManager.stopBGM === 'function') {
         this.audioManager.stopBGM();
       }

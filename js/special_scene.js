@@ -367,7 +367,9 @@
         isAuto: engine ? !!engine.state.isAuto : false,
         isSkip: engine ? !!engine.state.isSkip : false,
         wasSuppressed: this.qrTrigger ? !!this.qrTrigger.isSuppressed : false,
-        prevBgmId: engine?.audioManager?.bgmId || null,
+        prevBgmId: (typeof engine?.audioManager?.getActiveBgmId === 'function'
+          ? engine.audioManager.getActiveBgmId()
+          : engine?.audioManager?.bgmId) || null,
         hadSceneBgm: !!(this._scene && this._scene.bgm),
       };
 
@@ -412,8 +414,12 @@
             if (typeof this.engine.audioManager.playBGM === 'function') {
               this.engine.audioManager.playBGM(snap.prevBgmId);
             }
-          } else if (snap.hadSceneBgm && typeof this.engine.audioManager.stopBGM === 'function') {
-            this.engine.audioManager.stopBGM();
+          } else if (snap.hadSceneBgm) {
+            if (typeof this.engine.audioManager.fadeOutAndStopBGM === 'function') {
+              this.engine.audioManager.fadeOutAndStopBGM();
+            } else if (typeof this.engine.audioManager.stopBGM === 'function') {
+              this.engine.audioManager.stopBGM();
+            }
           }
         }
         if (typeof this.engine.resumeFromModal === 'function') {
