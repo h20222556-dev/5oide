@@ -319,6 +319,11 @@
       // 1. 본편 게임 상태 스냅샷 및 일시 정지 (본편 진행 포인터/점수/선택지는 전혀 건드리지 않음)
       this._captureSnapshotAndPause();
 
+      // 1-b. 외전 전용 BGM이 지정된 경우 재생 (종료 시 원래 BGM으로 복원)
+      if (sceneData.bgm && this.engine?.audioManager && typeof this.engine.audioManager.playBGM === 'function') {
+        this.engine.audioManager.playBGM(sceneData.bgm);
+      }
+
       // 2. 배경 사전 로드 및 초기 화면 세팅
       this._preloadSceneAssets(sceneData);
       const firstLine = sceneData.lines[0] || {};
@@ -362,6 +367,8 @@
         isAuto: engine ? !!engine.state.isAuto : false,
         isSkip: engine ? !!engine.state.isSkip : false,
         wasSuppressed: this.qrTrigger ? !!this.qrTrigger.isSuppressed : false,
+        prevBgmId: engine?.audioManager?.bgmId || null,
+        hadSceneBgm: !!(this._scene && this._scene.bgm),
       };
 
       if (this.ui) {
@@ -400,6 +407,15 @@
       if (this.engine && snap) {
         this.engine.state.isAuto = snap.isAuto;
         this.engine.state.isSkip = snap.isSkip;
+        if (this.engine.audioManager) {
+          if (snap.prevBgmId) {
+            if (typeof this.engine.audioManager.playBGM === 'function') {
+              this.engine.audioManager.playBGM(snap.prevBgmId);
+            }
+          } else if (snap.hadSceneBgm && typeof this.engine.audioManager.stopBGM === 'function') {
+            this.engine.audioManager.stopBGM();
+          }
+        }
         if (typeof this.engine.resumeFromModal === 'function') {
           this.engine.resumeFromModal();
         }
@@ -850,15 +866,24 @@
     }
 
     _startLineDialogue(line) {
+      const speakerType = line.speakerType || (line.speaker ? 'normal' : 'narration');
+      const isNarration = typeof isNarrationDialogue === 'function'
+        ? isNarrationDialogue(line)
+        : (speakerType === 'narration' || !line.speaker);
       if (line.sfx) {
         if (this.engine?.audioManager && typeof this.engine.audioManager.playSFX === 'function') {
           this.engine.audioManager.playSFX(line.sfx);
         } else {
           console.warn(`[SpecialScenePlayer] 효과음 미재생 (${line.sfx}): 효과음 파일/오디오 매니저 없음`);
         }
+      } else if (
+        isNarration &&
+        this.engine?.audioManager &&
+        typeof this.engine.audioManager.playSFX === 'function'
+      ) {
+        this.engine.audioManager.playSFX('sfx_caption');
       }
 
-      const speakerType = line.speakerType || (line.speaker ? 'normal' : 'narration');
       const speakerText = speakerType === 'narration' ? '' : this._resolveVars(line.speaker || '').trim();
       const speakerColor = this._getSpeakerColor(line.speakerId);
 

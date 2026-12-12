@@ -1850,5 +1850,6 @@
       ]
     }
   ],
-  "endTransition": null
+  "endTransition": null,
+  "bgm": "bgm_main"
 }

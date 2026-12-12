@@ -667,6 +667,7 @@ class Renderer {
         this.dialogueBox.classList.add('dialogue-enter');
       }
     }
+    return modeChanged;
   }
 
   isTyping() {
@@ -1472,12 +1473,25 @@ class Renderer {
     if (sliderBgm) {
       sliderBgm.value = settings.bgmVolume ?? 0.5;
       if (labelBgm) labelBgm.textContent = `${Math.round(sliderBgm.value * 100)}%`;
-      sliderBgm.oninput = () => { if (labelBgm) labelBgm.textContent = `${Math.round(sliderBgm.value * 100)}%`; };
+      sliderBgm.oninput = () => {
+        const vol = Number(sliderBgm.value);
+        if (labelBgm) labelBgm.textContent = `${Math.round(vol * 100)}%`;
+        if (typeof opts.onBgmInput === 'function') opts.onBgmInput(vol);
+      };
     }
     if (sliderSfx) {
       sliderSfx.value = settings.sfxVolume ?? 0.7;
       if (labelSfx) labelSfx.textContent = `${Math.round(sliderSfx.value * 100)}%`;
-      sliderSfx.oninput = () => { if (labelSfx) labelSfx.textContent = `${Math.round(sliderSfx.value * 100)}%`; };
+      sliderSfx.oninput = () => {
+        const vol = Number(sliderSfx.value);
+        if (labelSfx) labelSfx.textContent = `${Math.round(vol * 100)}%`;
+        if (typeof opts.onSfxInput === 'function') opts.onSfxInput(vol);
+      };
+      sliderSfx.onchange = () => {
+        const vol = Number(sliderSfx.value);
+        if (labelSfx) labelSfx.textContent = `${Math.round(vol * 100)}%`;
+        if (typeof opts.onSfxChange === 'function') opts.onSfxChange(vol);
+      };
     }
     if (toggleAffinity) {
       toggleAffinity.checked = settings.showAffinity !== false;
@@ -1503,7 +1517,13 @@ class Renderer {
       };
     }
     if (cancelBtn) {
-      cancelBtn.onclick = () => this.hideSettingsModal();
+      cancelBtn.onclick = () => {
+        if (typeof opts.onCancel === 'function') {
+          opts.onCancel();
+        } else {
+          this.hideSettingsModal();
+        }
+      };
     }
 
     // TODO: 테스트용 버튼 (배포/제출 전 제거)

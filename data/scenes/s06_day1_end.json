@@ -6,7 +6,7 @@
   "background": "bg_hotel",
   "overlay": "night",
   "time": "밤",
-  "bgm": "bgm_main",
+  "bgm": "bgm_ending",
   "dialogues": [
     {
       "speaker": "주인공",

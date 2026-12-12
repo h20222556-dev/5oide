@@ -53,6 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderer.preloadImage(gender === 'male' ? 'assets/backgrounds/bg_promo_video_m.png' : 'assets/backgrounds/bg_promo_video_f.png');
     renderer.preloadImage('assets/backgrounds/bg_chuncheon_station.png');
     renderer.showTitleWithFade();
+    audio.playBGM('bgm_title');
   }, null, { initial: true });
 
   try {

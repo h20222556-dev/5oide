@@ -262,20 +262,23 @@ class GameEngine {
 
   goToTitle() {
     this._stopAutoTimer();
+    this._clearDayTransitionFallback();
     this.state.isAuto = false;
     this.state.isSkip = false;
     this.state.isTyping = false;
     this.state.choiceActive = false;
+    this.state.isTransitioning = false;
     this._isFastSkipping = false;
     this._syncFastModeClass();
     if (this.renderer) {
+      if (typeof this.renderer.clearDayTransition === 'function') this.renderer.clearDayTransition();
       this.renderer.updateMenuBar(false, false);
     }
 
     if (this.ui && this.ui.qrTrigger) {
       this.ui.qrTrigger.setSuppressed(false);
     }
-    if (this.audioManager) this.audioManager.stopBGM();
+    if (this.audioManager) this.audioManager.playBGM('bgm_title');
     if (this.renderer) {
       if (typeof this.renderer.clearPlaceTitleCard === 'function') this.renderer.clearPlaceTitleCard();
       this.renderer.hideChoices();
@@ -376,6 +379,7 @@ class GameEngine {
         }
       : null;
     this.state.isTransitioning = false;
+    this._clearDayTransitionFallback();
 
     if (this.renderer && typeof this.renderer.clearDayTransition === 'function') {
       this.renderer.clearDayTransition();
@@ -604,6 +608,9 @@ class GameEngine {
       typeof this.renderer.showPlaceTitleCard === 'function'
     ) {
       this.state.isTransitioning = true;
+      if (this.audioManager && typeof this.audioManager.playSFX === 'function') {
+        this.audioManager.playSFX('sfx_caption');
+      }
       this.renderer.showPlaceTitleCard(placeTitle, () => {
         this.state.isTransitioning = false;
         if (this.state.sceneId === sceneId) {
@@ -810,6 +817,13 @@ class GameEngine {
           gender: this.state.gender,
         });
       }
+      // 대사창 효과음(sfx_caption)은 나레이션(화자 없는 지문, 주인공 V.O. 내레이션, 상황 설명)에서만 재생
+      const isNarration = typeof isNarrationDialogue === 'function'
+        ? isNarrationDialogue(d)
+        : (!d.speaker || d.speakerType === 'narration' || d.speakerType === 'subtitle');
+      if (!this._isFastSkipping && !this.state.isSkip && isNarration && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+        this.audioManager.playSFX('sfx_caption');
+      }
       this.renderer.setSpeaker(isCenter ? null : speakerDisplayName, speakerColor, d.speakerType);
       const activeCg = d.cg || this._resolveEndingCg(scene, this.state.dialogueIndex, isFastMode);
       if (typeof this.renderer.showCG === 'function') this.renderer.showCG(activeCg);
@@ -881,6 +895,9 @@ class GameEngine {
       const text = resolveTextVariables(rawText, vars);
       if (this.renderer) {
         if (typeof this.renderer.setNarrationMode === 'function') this.renderer.setNarrationMode(false, { fastMode: !!(this.state.isSkip || this.state.isAuto) });
+        if (!this._isFastSkipping && !this.state.isSkip && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+          this.audioManager.playSFX('sfx_caption');
+        }
         this.renderer.setSpeaker(this.state.playerName, null, 'vo');
         this.renderer.setDialogueStyle('vo');
         this.renderer.setCharacters([], null, this.state.gender);
@@ -921,6 +938,9 @@ class GameEngine {
       const text = resolveTextVariables(rawText, vars);
       if (this.renderer) {
         if (typeof this.renderer.setNarrationMode === 'function') this.renderer.setNarrationMode(false, { fastMode: !!(this.state.isSkip || this.state.isAuto) });
+        if (!this._isFastSkipping && !this.state.isSkip && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+          this.audioManager.playSFX('sfx_caption');
+        }
         this.renderer.setSpeaker(this.state.playerName, null, 'vo');
         this.renderer.setDialogueStyle('vo');
         this.renderer.setCharacters([], null, this.state.gender);
@@ -1192,9 +1212,17 @@ class GameEngine {
     this._presentChoices(choiceObj?.question || "다음은! 여기다.", available, { choiceId: 'day1_remaining_place', choiceKind: 'place_select' });
   }
 
+  _clearDayTransitionFallback() {
+    if (this._dayTransitionFallbackTimer) {
+      clearTimeout(this._dayTransitionFallbackTimer);
+      this._dayTransitionFallbackTimer = null;
+    }
+  }
+
   // ─── DAY 전환 연출 (입력 잠금은 연출 중에만, 종료/안전장치로 반드시 해제) ───
   _runDayTransition(dayNum, subtitle, nextSceneId) {
     this._stopAutoTimer();
+    this._clearDayTransitionFallback();
     // 스킵 실행 중에는 DAY 전환 대기 애니메이션을 건너뛰고 즉시 다음 DAY 씬으로 이동
     if (this._isFastSkipping) {
       this.goToScene(nextSceneId);
@@ -1203,6 +1231,16 @@ class GameEngine {
     this.state.isAuto = false;
     this.setSkipMode(false);
     this.state.isTransitioning = true;
+
+    // DAY 전환 검은 화면 시작 순간 현재 BGM 즉시 정지 (클릭 잡음 방지를 위한 220ms 페이드 아웃)
+    if (this.audioManager) {
+      if (typeof this.audioManager.fadeOutAndStopBGM === 'function') {
+        this.audioManager.fadeOutAndStopBGM(220);
+      } else if (typeof this.audioManager.stopBGM === 'function') {
+        this.audioManager.stopBGM();
+      }
+    }
+
     let switched = false;
     const doSwitch = () => {
       if (switched) return;
@@ -1210,6 +1248,7 @@ class GameEngine {
       this.goToScene(nextSceneId);
     };
     const unlock = () => {
+      this._clearDayTransitionFallback();
       doSwitch();
       this.state.isTransitioning = false;
     };
@@ -1220,7 +1259,10 @@ class GameEngine {
     }
     // 최종 안전장치 (타이머가 끝나면 무조건 잠금 해제)
     const c = Object.assign({ fadeOutMs: 1500, holdMs: 3500, fadeInMs: 1500 }, this.config?.dayTransition || {});
-    setTimeout(() => { if (this.state.isTransitioning) unlock(); }, c.fadeOutMs + c.holdMs + c.fadeInMs + 3000);
+    this._dayTransitionFallbackTimer = setTimeout(() => {
+      this._dayTransitionFallbackTimer = null;
+      if (this.state.isTransitioning) unlock();
+    }, c.fadeOutMs + c.holdMs + c.fadeInMs + 3000);
   }
 
   // ─── Day 3: #10-2 수상버스 좌석 선택 (세 자리를 모두 방문, 본 자리는 선택지에서 사라짐) ───
@@ -1290,8 +1332,12 @@ class GameEngine {
     const labelMode = effects.labelMode || null;
     const showFeedback = this.config?.SHOW_LIKE_FEEDBACK !== false;
     const map = effects.affection || effects.like || {};
+    let hasPositive = false;
+    let hasNegative = false;
     for (const [id, delta] of Object.entries(map)) {
       if (!delta) continue;
+      if (delta > 0) hasPositive = true;
+      else if (delta < 0) hasNegative = true;
       const prev = Number(this.state.affinity[id]) || 0;
       const rawNext = Math.round((prev + delta) * 10) / 10;
       const next = delta < 0 ? rawNext : Math.min(10, rawNext);
@@ -1299,6 +1345,10 @@ class GameEngine {
       if (showFeedback && this.renderer && typeof this.renderer.showLikeFeedback === 'function') {
         this.renderer.showLikeFeedback(id, charName(id), delta, prev, next, isCompact, labelMode, this.state.gender);
       }
+    }
+    if (!this._isFastSkipping && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+      if (hasPositive) this.audioManager.playSFX('sfx_affinity_up');
+      else if (hasNegative) this.audioManager.playSFX('sfx_affinity_down');
     }
     if (this.renderer) {
       this.renderer.updateAffinityBar(this.state.affinity, this.currentCharacters, this.settings.showAffinity);
@@ -1701,9 +1751,13 @@ class GameEngine {
     }
 
     // 복수 캐릭터 수치 효과가 명시된 경우 (예: { dakgalbi: 2, yangnyeom: 2 })
+    let appliedPos = false;
+    let appliedNeg = false;
     if (effects.characters) {
       for (const [cid, val] of Object.entries(effects.characters)) {
         if (this.state.affinity[cid] !== undefined) {
+          if (val > 0) appliedPos = true;
+          else if (val < 0) appliedNeg = true;
           const prev = this.state.affinity[cid];
           const next = Math.max(0, prev + val);
           this.state.affinity[cid] = next;
@@ -1727,6 +1781,8 @@ class GameEngine {
       }
 
       if (targetChar && delta) {
+        if (delta > 0) appliedPos = true;
+        else if (delta < 0) appliedNeg = true;
         const prev = this.state.affinity[targetChar] || 0;
         const next = Math.max(0, prev + delta);
         this.state.affinity[targetChar] = next;
@@ -1745,6 +1801,11 @@ class GameEngine {
       if (targetChar && effects.troubleState) {
         this.state.troubleStates[targetChar] = effects.troubleState;
       }
+    }
+
+    if (!this._isFastSkipping && this.audioManager && typeof this.audioManager.playSFX === 'function') {
+      if (appliedPos) this.audioManager.playSFX('sfx_affinity_up');
+      else if (appliedNeg) this.audioManager.playSFX('sfx_affinity_down');
     }
 
     if (this.renderer) {
