@@ -262,24 +262,57 @@ class SaveManager {
     }
   }
 
+  _readLegacySpecialScenesSeen() {
+    try {
+      const raw = localStorage.getItem('specialScenesSeen');
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return Object.keys(parsed).filter(Boolean);
+      }
+      return [];
+    } catch (_) {
+      return [];
+    }
+  }
+
   loadGallery() {
+    const legacyQr = this._readLegacySpecialScenesSeen();
     try {
       const raw = localStorage.getItem(`${this.KEY_PREFIX}gallery`);
-      if (!raw) return { endings: [], seenInGallery: [], bokkeumbapRouteUnlocked: false };
+      if (!raw) {
+        return {
+          endings: [],
+          seenInGallery: [],
+          qrScenes: legacyQr,
+          seenQrInGallery: [],
+          bokkeumbapRouteUnlocked: false,
+        };
+      }
       const parsed = JSON.parse(raw);
       const rawEndings = Array.isArray(parsed?.endings) ? parsed.endings : [];
       const endings = Array.from(new Set(rawEndings.map(SaveManager.normalizeEndingId).filter(Boolean)));
       const rawSeen = Array.isArray(parsed?.seenInGallery) ? parsed.seenInGallery : [];
       const seenInGallery = Array.from(new Set(rawSeen.map(SaveManager.normalizeEndingId).filter(Boolean)));
+      const rawQr = Array.isArray(parsed?.qrScenes) ? parsed.qrScenes : [];
+      const qrScenes = Array.from(new Set([...rawQr, ...legacyQr].map(String).filter(Boolean)));
+      const rawSeenQr = Array.isArray(parsed?.seenQrInGallery) ? parsed.seenQrInGallery : [];
+      const seenQrInGallery = Array.from(new Set(rawSeenQr.map(String).filter(Boolean)));
       const bokkeumbapRouteUnlocked = Boolean(
         parsed?.bokkeumbapRouteUnlocked ||
         endings.includes('ending_bokkeumbap_reunion') ||
         endings.includes('ending_bokkeumbap_normal')
       );
-      return { endings, seenInGallery, bokkeumbapRouteUnlocked };
+      return { endings, seenInGallery, qrScenes, seenQrInGallery, bokkeumbapRouteUnlocked };
     } catch (err) {
       console.warn('[SaveManager] 갤러리 로드 실패:', err);
-      return { endings: [], seenInGallery: [], bokkeumbapRouteUnlocked: false };
+      return {
+        endings: [],
+        seenInGallery: [],
+        qrScenes: legacyQr,
+        seenQrInGallery: [],
+        bokkeumbapRouteUnlocked: false,
+      };
     }
   }
 
@@ -292,6 +325,87 @@ class SaveManager {
     const gallery = this.loadGallery();
     const seen = new Set(gallery.seenInGallery);
     return new Set(gallery.endings.filter(id => !seen.has(id)));
+  }
+
+  // ─── 기록실: QR 외전 씬 해금 기록 (세이브 슬롯과 독립, specialScenesSeen 연동) ───
+
+  loadQrSideScenes() {
+    const gallery = this.loadGallery();
+    return new Set(gallery.qrScenes);
+  }
+
+  loadNewQrSideScenes() {
+    const gallery = this.loadGallery();
+    const seen = new Set(gallery.seenQrInGallery);
+    return new Set(gallery.qrScenes.filter(id => !seen.has(id)));
+  }
+
+  addQrSideSceneToGallery(sceneId) {
+    const id = String(sceneId || '').trim();
+    if (!id) return false;
+    const gallery = this.loadGallery();
+    const isNew = !gallery.qrScenes.includes(id);
+    if (isNew) {
+      gallery.qrScenes.push(id);
+      this.saveGallery(gallery);
+    }
+    try {
+      const raw = localStorage.getItem('specialScenesSeen');
+      const map = raw ? JSON.parse(raw) : {};
+      const next = (map && typeof map === 'object' && !Array.isArray(map)) ? map : {};
+      if (!Object.prototype.hasOwnProperty.call(next, id)) {
+        next[id] = new Date().toISOString();
+        localStorage.setItem('specialScenesSeen', JSON.stringify(next));
+      }
+    } catch (_) {}
+    return isNew;
+  }
+
+  markGalleryQrScenesSeen(sceneIds) {
+    const ids = Array.isArray(sceneIds) ? sceneIds.map(String).filter(Boolean) : [];
+    if (ids.length === 0) return;
+    const gallery = this.loadGallery();
+    const seen = new Set(gallery.seenQrInGallery);
+    let changed = false;
+    for (const id of ids) {
+      if (gallery.qrScenes.includes(id) && !seen.has(id)) {
+        seen.add(id);
+        changed = true;
+      }
+    }
+    if (changed) {
+      gallery.seenQrInGallery = Array.from(seen);
+      this.saveGallery(gallery);
+    }
+  }
+
+  removeQrSideSceneFromGallery(sceneId) {
+    const id = String(sceneId || '').trim();
+    if (!id) return;
+    const gallery = this.loadGallery();
+    gallery.qrScenes = gallery.qrScenes.filter(x => x !== id);
+    gallery.seenQrInGallery = gallery.seenQrInGallery.filter(x => x !== id);
+    this.saveGallery(gallery);
+    try {
+      const raw = localStorage.getItem('specialScenesSeen');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          delete parsed[id];
+          localStorage.setItem('specialScenesSeen', JSON.stringify(parsed));
+        }
+      }
+    } catch (_) {}
+  }
+
+  resetQrGallery() {
+    const gallery = this.loadGallery();
+    gallery.qrScenes = [];
+    gallery.seenQrInGallery = [];
+    this.saveGallery(gallery);
+    try {
+      localStorage.removeItem('specialScenesSeen');
+    } catch (_) {}
   }
 
   addEndingToGallery(endingId) {
@@ -359,6 +473,13 @@ class SaveManager {
   }
 
   resetGallery() {
-    this.saveGallery({ endings: [], seenInGallery: [], bokkeumbapRouteUnlocked: false });
+    const gallery = this.loadGallery();
+    this.saveGallery({
+      endings: [],
+      seenInGallery: [],
+      qrScenes: gallery.qrScenes || [],
+      seenQrInGallery: gallery.seenQrInGallery || [],
+      bokkeumbapRouteUnlocked: false,
+    });
   }
 }

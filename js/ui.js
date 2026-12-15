@@ -604,14 +604,57 @@ class UIController {
     return window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
   }
 
-  openGalleryModal() {
+  openGalleryModal(tab = 'endings') {
     if (!this.renderer || !this.engine) return;
     this._galleryModalOpen = true;
-    const { allEndings, achievedEndings, newEndings } = this.engine.getGalleryData();
+    const activeTab = tab === 'qr' ? 'qr' : 'endings';
+    this._galleryActiveTab = activeTab;
     const isDev = this._isLocalDevHost();
 
+    if (activeTab === 'qr' && typeof this.engine.getQrGalleryData === 'function') {
+      const { allQrScenes, unlockedQrScenes, newQrScenes } = this.engine.getQrGalleryData();
+      this.renderer.showGalleryModal(allQrScenes, unlockedQrScenes, {
+        activeTab: 'qr',
+        newEndings: newQrScenes,
+        lockedDesc: '아직 발견하지 못한 외전입니다',
+        lockedAriaLabel: '미발견 QR 외전. 아직 발견하지 못한 외전입니다.',
+        onTabChange: (nextTab) => this.openGalleryModal(nextTab),
+        onReplayScene: (sceneId) => {
+          this.closeGalleryModal();
+          if (this.qrTrigger && typeof this.qrTrigger.playSideSceneById === 'function') {
+            this.qrTrigger.playSideSceneById(sceneId);
+          }
+        },
+        devMode: isDev,
+        onDevAction: isDev ? (action, sceneId) => {
+          if (!this.saveManager) return;
+          if (action === 'toggle') {
+            const cur = this.saveManager.loadQrSideScenes();
+            if (cur.has(sceneId)) this.saveManager.removeQrSideSceneFromGallery(sceneId);
+            else this.saveManager.addQrSideSceneToGallery(sceneId);
+          } else if (action === 'unlockAll') {
+            allQrScenes.forEach(item => this.saveManager.addQrSideSceneToGallery(item.id));
+          } else if (action === 'reset') {
+            this.saveManager.resetQrGallery();
+          }
+          this.openGalleryModal('qr');
+        } : null,
+      });
+
+      if (this.saveManager && typeof this.saveManager.markGalleryQrScenesSeen === 'function' && newQrScenes && newQrScenes.size > 0) {
+        this.saveManager.markGalleryQrScenesSeen(Array.from(newQrScenes));
+      }
+      return;
+    }
+
+    const { allEndings, achievedEndings, newEndings } = this.engine.getGalleryData();
+
     this.renderer.showGalleryModal(allEndings, achievedEndings, {
+      activeTab: 'endings',
       newEndings,
+      lockedDesc: '아직 도달하지 못한 엔딩입니다',
+      lockedAriaLabel: '미달성 엔딩. 아직 도달하지 못한 엔딩입니다.',
+      onTabChange: (nextTab) => this.openGalleryModal(nextTab),
       devMode: isDev,
       onDevAction: isDev ? (action, endingId) => {
         if (!this.saveManager) return;
@@ -624,7 +667,7 @@ class UIController {
         } else if (action === 'reset') {
           this.saveManager.resetGallery();
         }
-        this.openGalleryModal();
+        this.openGalleryModal('endings');
       } : null,
     });
 

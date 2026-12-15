@@ -2085,4 +2085,80 @@ class GameEngine {
       : new Set();
     return { allEndings, achievedEndings, newEndings };
   }
+
+  /**
+   * 기록실 'QR 외전' 탭 전용 데이터 반환 (QR 외전 4종만 포함, 고백 씬은 제외)
+   */
+  getQrGalleryData() {
+    const gender = this.state.gender === 'male' ? 'male' : 'female';
+    const suffix = gender === 'male' ? 'm' : 'f';
+    const vars = {
+      player: this.state.playerName || '주인공',
+      dakgalbi: this.currentCharacters.dakgalbi?.name || (gender === 'male' ? '다고길' : '다곡희'),
+      양념: this.currentCharacters.yangnyeom?.name || (gender === 'male' ? '양연우' : '양연미'),
+      yangnyeom: this.currentCharacters.yangnyeom?.name || (gender === 'male' ? '양연우' : '양연미'),
+      고구마: this.currentCharacters.goguma?.name || (gender === 'male' ? '고구민' : '고규미'),
+      goguma: this.currentCharacters.goguma?.name || (gender === 'male' ? '고구민' : '고규미'),
+      볶음밥: this.currentCharacters.bokkeumbap?.name || (gender === 'male' ? '박복검' : '박복은'),
+      bokkeumbap: this.currentCharacters.bokkeumbap?.name || (gender === 'male' ? '박복검' : '박복은'),
+    };
+    const resolveStr = (s) => (typeof resolveTextVariables === 'function' ? resolveTextVariables(s || '', vars) : (s || ''));
+    const resolveCutsceneThumb = (cutKey) => {
+      const entry = this.cutscenesConfig && this.cutscenesConfig[cutKey];
+      if (entry && entry[gender]) return entry[gender];
+      return `assets/cutscenes/cutscene_${cutKey}_${suffix}.png`;
+    };
+
+    const qrCatalog = [
+      {
+        id: 'side_skywalk',
+        title: '외전 1 · 소양강 스카이워크',
+        character: '{닭갈비} · {양념} · {고구마}',
+        cutsceneKey: 'skywalk',
+        summary: '소양강 스카이워크에서 세 사람이 함께 풍경을 바라보며 나눈 추억',
+      },
+      {
+        id: 'side_myeongdong',
+        title: '외전 2 · 춘천 명동 거리',
+        character: '{닭갈비} · {양념} · {고구마}',
+        cutsceneKey: 'myeongdong',
+        summary: '명동 닭갈비 골목에서 식사를 마치고 함께 걸어 나오던 날',
+      },
+      {
+        id: 'side_legoland',
+        title: '외전 3 · 레고랜드',
+        character: '{닭갈비} · {양념} · {고구마}',
+        cutsceneKey: 'legoland',
+        summary: '드래곤 코스터를 타며 시끌벅적하게 웃었던 레고랜드의 하루',
+      },
+      {
+        id: 'side_cafe',
+        title: '외전 4 · 카페',
+        character: '{볶음밥}',
+        cutsceneKey: 'cafe',
+        summary: '분위기 있는 카페와 산책로에서 나눈 조용한 약속',
+        isHidden: true,
+      },
+    ];
+
+    const allQrScenes = qrCatalog.map(item => ({
+      id: item.id,
+      title: resolveStr(item.title),
+      character: resolveStr(item.character),
+      sceneImage: resolveCutsceneThumb(item.cutsceneKey),
+      summary: resolveStr(item.summary),
+      isHidden: !!item.isHidden,
+      isPlaceholderTitle: false,
+      isPlaceholderImage: false,
+    }));
+
+    const unlockedQrScenes = (this.saveManager && typeof this.saveManager.loadQrSideScenes === 'function')
+      ? this.saveManager.loadQrSideScenes()
+      : new Set();
+    const newQrScenes = (this.saveManager && typeof this.saveManager.loadNewQrSideScenes === 'function')
+      ? this.saveManager.loadNewQrSideScenes()
+      : new Set();
+
+    return { allQrScenes, unlockedQrScenes, newQrScenes };
+  }
 }

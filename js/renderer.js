@@ -1552,6 +1552,24 @@ class Renderer {
     const list = Array.isArray(allEndings) ? allEndings : [];
     const achievedSet = achievedEndings instanceof Set ? achievedEndings : new Set(achievedEndings || []);
     const newSet = opts.newEndings instanceof Set ? opts.newEndings : new Set(opts.newEndings || []);
+    const activeTab = opts.activeTab === 'qr' ? 'qr' : 'endings';
+    const lockedDescText = opts.lockedDesc || '아직 도달하지 못한 엔딩입니다';
+    const lockedAriaText = opts.lockedAriaLabel || `미달성 항목. ${lockedDescText}.`;
+
+    // 상단 좌측 탭(엔딩 / QR 외전) 활성화 동기화 및 클릭 이벤트 연결
+    const tabButtons = this.galleryModal.querySelectorAll('.gallery-tab-btn[data-gallery-tab]');
+    tabButtons.forEach(btn => {
+      const tabKey = btn.dataset.galleryTab;
+      const isActive = tabKey === activeTab;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        if (!isActive && typeof opts.onTabChange === 'function') {
+          opts.onTabChange(tabKey);
+        }
+      };
+    });
 
     const progressEl = document.getElementById('gallery-progress');
     const achievedCount = list.filter(ed => achievedSet.has(ed.id)).length;
@@ -1575,7 +1593,7 @@ class Renderer {
           btn.type = 'button';
           btn.className = 'gallery-dev-btn';
           const isUnlocked = achievedSet.has(ed.id);
-          btn.textContent = `${isUnlocked ? '✓ ' : '+ '}${ed.id.replace('ending_', '')}`;
+          btn.textContent = `${isUnlocked ? '✓ ' : '+ '}${ed.id.replace(/^(ending_|side_)/, '')}`;
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             opts.onDevAction('toggle', ed.id);
@@ -1619,7 +1637,7 @@ class Renderer {
 
         if (!achieved) {
           // 미달성 상태: 제목·캐릭터·이미지 힌트 일절 비노출
-          card.setAttribute('aria-label', '미달성 엔딩. 아직 도달하지 못한 엔딩입니다.');
+          card.setAttribute('aria-label', lockedAriaText);
           card.innerHTML = `
             <div class="gallery-card-inner">
               <div class="gallery-card-face gallery-card-front">
@@ -1630,7 +1648,7 @@ class Renderer {
                   </svg>
                 </div>
                 <h3 class="gallery-locked-title">???</h3>
-                <p class="gallery-locked-desc">아직 도달하지 못한 엔딩입니다</p>
+                <p class="gallery-locked-desc">${lockedDescText}</p>
               </div>
             </div>
           `;
@@ -1753,6 +1771,24 @@ class Renderer {
             sumEl.className = 'gallery-back-summary';
             sumEl.textContent = ed.summary;
             back.appendChild(sumEl);
+          }
+
+          if (typeof opts.onReplayScene === 'function') {
+            const replayBtn = document.createElement('button');
+            replayBtn.type = 'button';
+            replayBtn.className = 'gallery-replay-btn';
+            replayBtn.setAttribute('aria-label', `${ed.title} 다시 보기`);
+            replayBtn.innerHTML = `
+              <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 16,10 6,16"/>
+              </svg>
+              <span>다시 보기</span>
+            `;
+            replayBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              opts.onReplayScene(ed.id);
+            });
+            back.appendChild(replayBtn);
           }
 
           const backHint = document.createElement('span');

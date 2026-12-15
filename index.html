@@ -331,13 +331,19 @@
       <div class="modal-header gallery-modal-header">
         <div class="gallery-header-left">
           <h2 id="modal-gallery-title">기록실</h2>
-          <span id="gallery-progress" class="gallery-progress" aria-live="polite">달성 0 / 전체 6</span>
+          <div class="gallery-tabs" role="tablist" aria-label="기록실 카테고리">
+            <button type="button" class="gallery-tab-btn is-active" id="btn-gallery-tab-endings" role="tab" aria-selected="true" data-gallery-tab="endings">엔딩</button>
+            <button type="button" class="gallery-tab-btn" id="btn-gallery-tab-qr" role="tab" aria-selected="false" data-gallery-tab="qr">QR 외전</button>
+          </div>
         </div>
-        <button type="button" class="modal-close gallery-close-btn" id="btn-close-gallery" aria-label="닫기">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
-            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <div class="gallery-header-right">
+          <span id="gallery-progress" class="gallery-progress" aria-live="polite">달성 0 / 전체 6</span>
+          <button type="button" class="modal-close gallery-close-btn" id="btn-close-gallery" aria-label="닫기">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
       </div>
       <div id="gallery-dev-bar" class="gallery-dev-bar hidden" aria-label="개발용 기록실 테스트 도구"></div>
       <div id="gallery-grid" class="gallery-album-grid"></div>
