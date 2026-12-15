@@ -14,5 +14,17 @@
   "cafe": {
     "male": "assets/cutscenes/cutscene_cafe_m.png",
     "female": "assets/cutscenes/cutscene_cafe_f.png"
+  },
+  "confession_dakgalbi": {
+    "male": "assets/cg/confession_dakgalbi_m.png",
+    "female": "assets/cg/confession_dakgalbi_f.png"
+  },
+  "confession_yangnyeom": {
+    "male": "assets/cg/confession_yangnyeom_m.png",
+    "female": "assets/cg/confession_yangnyeom_f.png"
+  },
+  "confession_goguma": {
+    "male": "assets/cg/confession_goguma_m.png",
+    "female": "assets/cg/confession_goguma_f.png"
   }
 }
