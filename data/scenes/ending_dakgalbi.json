@@ -61,6 +61,7 @@
       "speaker": "닭갈비",
       "speakerType": "normal",
       "text": "저 {player}씨 좋아해요.",
+      "cutscene": "confession_dakgalbi",
       "characters": [
         {
           "id": "dakgalbi",
@@ -73,6 +74,7 @@
       "speaker": "닭갈비",
       "speakerType": "normal",
       "text": "앞으로는 춘천을 소개하는 것도, 아무것도 하지 않고 쉬는 것도 {player}씨와 함께하고 싶어요.",
+      "cutscene": "confession_dakgalbi",
       "characters": [
         {
           "id": "dakgalbi",

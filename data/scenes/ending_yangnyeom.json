@@ -73,6 +73,7 @@
       "speaker": "양념",
       "speakerType": "normal",
       "text": "너를 좋아해",
+      "cutscene": "confession_yangnyeom",
       "characters": [
         {
           "id": "yangnyeom",
@@ -85,6 +86,7 @@
       "speaker": "양념",
       "speakerType": "normal",
       "text": "돌려 말하는 거 아니야. 내 진심이야.",
+      "cutscene": "confession_yangnyeom",
       "characters": [
         {
           "id": "yangnyeom",

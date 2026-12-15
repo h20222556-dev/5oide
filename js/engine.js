@@ -61,6 +61,7 @@ class GameEngine {
     this.choiceShuffleConfig = { enabled: true, seed: null, excludeChoiceIds: [], excludeKinds: [] };
     this.dialogueTagsConfig = { rules: [] };
     this.endingsCatalog = [];
+    this.cutscenesConfig = {};
     this._pendingRestoredChoiceOrder = null;
     this._isFastSkipping = false;
     this._shuffleRng = null;
@@ -107,8 +108,8 @@ class GameEngine {
   setAchievedEndings() {}
 
   async init() {
-    // 1. config 및 에셋 매니페스트, 배경 설정, 선택지 셔플 설정, 대사 인라인 태그, 엔딩 목록 병렬 로드
-    const [cfg, scale, chars, manifest, bgConfig, shuffleConfig, tagsConfig, endingsConfig] = await Promise.all([
+    // 1. config 및 에셋 매니페스트, 배경 설정, 선택지 셔플 설정, 대사 인라인 태그, 엔딩·컷씬 목록 병렬 로드
+    const [cfg, scale, chars, manifest, bgConfig, shuffleConfig, tagsConfig, endingsConfig, cutscenesConfig] = await Promise.all([
       loadJSON('config/game_config.json'),
       loadJSON('config/score_scale.json'),
       loadJSON('config/characters.json'),
@@ -132,6 +133,10 @@ class GameEngine {
         console.warn('[GameEngine] endings.json 로드 실패:', err);
         return null;
       }),
+      loadJSON('config/cutscenes.json').catch(err => {
+        console.warn('[GameEngine] cutscenes.json 로드 실패:', err);
+        return null;
+      }),
     ]);
     this.config = cfg;
     this.scoreScale = scale;
@@ -149,6 +154,9 @@ class GameEngine {
     }
     if (Array.isArray(endingsConfig)) {
       this.endingsCatalog = endingsConfig;
+    }
+    if (cutscenesConfig && typeof cutscenesConfig === 'object') {
+      this.cutscenesConfig = cutscenesConfig;
     }
     this._resetShuffleRng();
 
@@ -568,6 +576,13 @@ class GameEngine {
             if (cgSrc) this.renderer.preloadImageUrl(cgSrc);
           }
         });
+        // 씬 내 특별 컷씬(고백 이미지 등) 사전 로드
+        (scene.dialogues || []).forEach(dl => {
+          if (dl && dl.cutscene) {
+            const cutCg = this._resolveCutsceneCg(dl.cutscene);
+            if (cutCg && cutCg.src) this.renderer.preloadImageUrl(cutCg.src);
+          }
+        });
       }
       if (typeof this.renderer.setAffinityVisible === 'function') {
         this.renderer.setAffinityVisible(this.config?.SHOW_HUD === true && this.settings.showAffinity !== false);
@@ -657,6 +672,16 @@ class GameEngine {
     const d = dialogues[this.state.dialogueIndex];
     // 인라인 선택지 (대사 흐름 중간에 표시 -> 고른 응답만 재생 -> 합류/공통 대사로 계속)
     if (d && d.type === 'choice') {
+      const prevLine = this.state.dialogueIndex > 0 ? dialogues[this.state.dialogueIndex - 1] : null;
+      if (prevLine && prevLine.cutscene && this.renderer && typeof this.renderer.showCG === 'function') {
+        const prevCutCg = this._resolveCutsceneCg(prevLine.cutscene, true);
+        if (prevCutCg) {
+          this.renderer.showCG(prevCutCg);
+          if (prevCutCg.fullscreen && typeof this.renderer.setCharacters === 'function') {
+            this.renderer.setCharacters([], null, this.state.gender, this.currentCharacters);
+          }
+        }
+      }
       this._inlineChoice = { sceneId: this.state.sceneId, nextIndex: this.state.dialogueIndex + 1 };
       this._presentChoices(d.question, d.options, {
         choiceId: d.id || `${this.state.sceneId}::inline_${this.state.dialogueIndex}`,
@@ -826,7 +851,9 @@ class GameEngine {
         });
       }
       this.renderer.setSpeaker(isCenter ? null : speakerDisplayName, speakerColor, d.speakerType);
-      const activeCg = d.cg || this._resolveEndingCg(scene, this.state.dialogueIndex, isFastMode);
+      const activeCg = d.cg
+        || this._resolveCutsceneCg(d.cutscene, isFastMode)
+        || this._resolveEndingCg(scene, this.state.dialogueIndex, isFastMode);
       if (typeof this.renderer.showCG === 'function') this.renderer.showCG(activeCg);
       this.renderer.setDialogueStyle(d.speakerType, !!d.textLarge);
       const charsForRender = (activeCg && activeCg.fullscreen) ? [] : d.characters;
@@ -1978,6 +2005,22 @@ class GameEngine {
       return entry.sceneImages[g];
     }
     return entry.sceneImage || '';
+  }
+
+  _resolveCutsceneCg(cutsceneKey, fastMode = false) {
+    if (!cutsceneKey) return null;
+    const entry = this.cutscenesConfig && this.cutscenesConfig[cutsceneKey];
+    if (!entry) return null;
+    const g = this.state.gender === 'male' ? 'male' : 'female';
+    const src = entry[g] || entry.female || entry.male || '';
+    if (!src) return null;
+    return {
+      id: cutsceneKey,
+      src,
+      caption: cutsceneKey,
+      fullscreen: true,
+      fastMode: !!fastMode,
+    };
   }
 
   _resolveEndingCg(scene, dialogueIndex, fastMode = false) {

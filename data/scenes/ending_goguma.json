@@ -73,6 +73,7 @@
       "speaker": "고구마",
       "speakerType": "normal",
       "text": "{player}씨를 좋아해요.",
+      "cutscene": "confession_goguma",
       "characters": [
         {
           "id": "goguma",
