@@ -106,10 +106,10 @@ class SaveManager {
     const chapterLabel = gameState.chapterLabel || SaveManager.resolveChapterLabel(sceneId, bgKey);
     const spriteKeys = Array.isArray(gameState.spriteKeys)
       ? gameState.spriteKeys.map(s => ({
-          id: s.id,
-          expression: s.expression || '기본',
-          position: s.position || 'center',
-        }))
+        id: s.id,
+        expression: s.expression || '기본',
+        position: s.position || 'center',
+      }))
       : [];
 
     const data = {
@@ -133,9 +133,9 @@ class SaveManager {
       busChoice: gameState.busChoice || null,
       activeChoiceOrder: (gameState.activeChoiceOrder && Array.isArray(gameState.activeChoiceOrder.optionIds))
         ? {
-            choiceId: gameState.activeChoiceOrder.choiceId,
-            optionIds: [...gameState.activeChoiceOrder.optionIds],
-          }
+          choiceId: gameState.activeChoiceOrder.choiceId,
+          optionIds: [...gameState.activeChoiceOrder.optionIds],
+        }
         : null,
       revealedSpeakers: Array.isArray(gameState.revealedSpeakers)
         ? gameState.revealedSpeakers
@@ -357,7 +357,7 @@ class SaveManager {
         next[id] = new Date().toISOString();
         localStorage.setItem('specialScenesSeen', JSON.stringify(next));
       }
-    } catch (_) {}
+    } catch (_) { }
     return isNew;
   }
 
@@ -395,7 +395,7 @@ class SaveManager {
           localStorage.setItem('specialScenesSeen', JSON.stringify(parsed));
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   resetQrGallery() {
@@ -405,7 +405,7 @@ class SaveManager {
     this.saveGallery(gallery);
     try {
       localStorage.removeItem('specialScenesSeen');
-    } catch (_) {}
+    } catch (_) { }
   }
 
   addEndingToGallery(endingId) {

@@ -7,49 +7,49 @@
 class Renderer {
   constructor() {
     // ─── DOM 요소 캐시 ────────────────────────────────────────────────────────
-    this.screenTitle      = document.getElementById('screen-title');
-    this.screenGame       = document.getElementById('screen-game');
-    this.gameWrapper      = document.getElementById('game-wrapper');
+    this.screenTitle = document.getElementById('screen-title');
+    this.screenGame = document.getElementById('screen-game');
+    this.gameWrapper = document.getElementById('game-wrapper');
 
-    this.bgLayer          = document.getElementById('game-background');
-    this.bgPlaceholder    = document.getElementById('bg-placeholder-text');
-    this.charactersLayer  = document.getElementById('characters-layer');
-    this.timeLabel        = document.getElementById('time-label');
-    this.affinityBar      = document.getElementById('affinity-bar');
+    this.bgLayer = document.getElementById('game-background');
+    this.bgPlaceholder = document.getElementById('bg-placeholder-text');
+    this.charactersLayer = document.getElementById('characters-layer');
+    this.timeLabel = document.getElementById('time-label');
+    this.affinityBar = document.getElementById('affinity-bar');
 
-    this.dialogueBox      = document.getElementById('dialogue-box');
-    this.speakerName      = document.getElementById('speaker-name');
-    this.dialogueText     = document.getElementById('dialogue-text');
-    this.dialogueArrow    = document.getElementById('dialogue-arrow');
-    this.centerNarrationBox     = document.getElementById('center-narration-box');
+    this.dialogueBox = document.getElementById('dialogue-box');
+    this.speakerName = document.getElementById('speaker-name');
+    this.dialogueText = document.getElementById('dialogue-text');
+    this.dialogueArrow = document.getElementById('dialogue-arrow');
+    this.centerNarrationBox = document.getElementById('center-narration-box');
     this.centerNarrationSpeaker = document.getElementById('center-narration-speaker');
-    this.centerNarrationText    = document.getElementById('center-narration-text');
-    this.centerNarrationArrow   = document.getElementById('center-narration-arrow');
-    this.choicesDimOverlay    = document.getElementById('choices-dim-overlay');
-    this.choicesContainer     = document.getElementById('choices-container');
-    this.placeTitleCard       = document.getElementById('place-title-card');
-    this.placeTitleText       = document.getElementById('place-title-text');
+    this.centerNarrationText = document.getElementById('center-narration-text');
+    this.centerNarrationArrow = document.getElementById('center-narration-arrow');
+    this.choicesDimOverlay = document.getElementById('choices-dim-overlay');
+    this.choicesContainer = document.getElementById('choices-container');
+    this.placeTitleCard = document.getElementById('place-title-card');
+    this.placeTitleText = document.getElementById('place-title-text');
 
-    this.chapterOverlay   = document.getElementById('chapter-title-overlay');
+    this.chapterOverlay = document.getElementById('chapter-title-overlay');
     this.chapterTitleText = document.getElementById('chapter-title-text');
-    this.subtitleOverlay  = document.getElementById('subtitle-overlay');
-    this.subtitleText     = document.getElementById('subtitle-text');
+    this.subtitleOverlay = document.getElementById('subtitle-overlay');
+    this.subtitleText = document.getElementById('subtitle-text');
 
-    this.phoneOverlay     = document.getElementById('phone-message-overlay');
+    this.phoneOverlay = document.getElementById('phone-message-overlay');
     this.phonePartnerName = document.getElementById('phone-partner-name');
-    this.phoneMessagesList= document.getElementById('phone-messages-list');
-    this.btnClosePhone    = document.getElementById('btn-close-phone');
-    this.chatListOverlay  = document.getElementById('chat-list-overlay');
-    this.promoBillboard   = document.getElementById('promo-billboard-overlay');
+    this.phoneMessagesList = document.getElementById('phone-messages-list');
+    this.btnClosePhone = document.getElementById('btn-close-phone');
+    this.chatListOverlay = document.getElementById('chat-list-overlay');
+    this.promoBillboard = document.getElementById('promo-billboard-overlay');
     this.sceneFadeOverlay = document.getElementById('scene-fade-overlay');
-    this.saveToast        = document.getElementById('save-toast');
-    this._toastTimer      = null;
-    this._toastHideTimer  = null;
+    this.saveToast = document.getElementById('save-toast');
+    this._toastTimer = null;
+    this._toastHideTimer = null;
     this._billboardActive = false;
-    this._preloadedUrls   = new Set();
-    this._loadedUrls      = new Set();
-    this._currentCgKey    = null;
-    this.transitionMode   = 'cut';
+    this._preloadedUrls = new Set();
+    this._loadedUrls = new Set();
+    this._currentCgKey = null;
+    this.transitionMode = 'cut';
     this.showChoiceImages = false;
     this.showLikeFeedbackEnabled = true;
     this.likeGauge = typeof LikeGauge === 'function'
@@ -57,32 +57,32 @@ class Renderer {
       : null;
 
     // 모달들
-    this.genderModal      = document.getElementById('modal-gender');
-    this.nameModal        = document.getElementById('modal-name');
-    this.saveModal        = document.getElementById('modal-save');
-    this.settingsModal    = document.getElementById('modal-settings');
-    this.galleryModal     = document.getElementById('modal-gallery');
-    this.debugPanel       = document.getElementById('debug-panel');
-    this.debugStats       = document.getElementById('debug-stats');
+    this.genderModal = document.getElementById('modal-gender');
+    this.nameModal = document.getElementById('modal-name');
+    this.saveModal = document.getElementById('modal-save');
+    this.settingsModal = document.getElementById('modal-settings');
+    this.galleryModal = document.getElementById('modal-gallery');
+    this.debugPanel = document.getElementById('debug-panel');
+    this.debugStats = document.getElementById('debug-stats');
     this.debugSceneSelect = document.getElementById('debug-scene-select');
 
-    this.autoBtn          = document.getElementById('btn-auto');
-    this.skipBtn          = document.getElementById('btn-skip');
+    this.autoBtn = document.getElementById('btn-auto');
+    this.skipBtn = document.getElementById('btn-skip');
 
     // 타이핑 타이머 및 연출 상태
-    this._typingTimer    = null;
-    this._typingText     = '';
-    this._typingPlain    = '';
-    this._typingTokens   = [];
-    this._typingIdx      = 0;
+    this._typingTimer = null;
+    this._typingText = '';
+    this._typingPlain = '';
+    this._typingTokens = [];
+    this._typingIdx = 0;
     this._typingCallback = null;
-    this._isCenterMode   = false;
-    this._lastBoxMode    = null;
+    this._isCenterMode = false;
+    this._lastBoxMode = null;
     this._choiceSelectPending = false;
     this._placeCardTimers = [];
-    this._placeCardDone  = null;
-    this.reducedMotion   = false;
-    this.assetManifest   = null;
+    this._placeCardDone = null;
+    this.reducedMotion = false;
+    this.assetManifest = null;
     this.backgroundsConfig = null;
   }
 
