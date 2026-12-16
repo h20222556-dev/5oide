@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>오이데 (춘천에서 5명의 이상한 데이트)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/choices.css">
 </head>
+
 <body>
 
   <!-- ══════════════════════════════════════
@@ -21,27 +25,39 @@
       <div class="title-left-column">
         <div class="title-logo-slot" aria-hidden="true"></div>
         <nav id="title-menu" aria-label="타이틀 메뉴">
-        <button type="button" class="title-btn title-img-btn" id="btn-new-game" data-menu-key="start" data-ready-label="새로 시작" aria-label="새로 시작" disabled aria-disabled="true">
-          <img class="title-btn-img" src="assets/ui/ui_menu_start.png" srcset="assets/ui/ui_menu_start.png 1x, assets/ui/ui_menu_start@2x.png 2x" width="429" height="160" alt="" draggable="false">
-          <span class="visually-hidden">새로 시작</span>
-          <span class="title-btn-fallback" aria-hidden="true">불러오는 중…</span>
-        </button>
-        <button type="button" class="title-btn title-img-btn" id="btn-title-load" data-menu-key="load" aria-label="불러오기" disabled aria-disabled="true">
-          <img class="title-btn-img" src="assets/ui/ui_menu_load.png" srcset="assets/ui/ui_menu_load.png 1x, assets/ui/ui_menu_load@2x.png 2x" width="429" height="160" alt="" draggable="false">
-          <span class="visually-hidden">불러오기</span>
-          <span class="title-btn-fallback" aria-hidden="true">불러오기</span>
-        </button>
-        <button type="button" class="title-btn title-img-btn" id="btn-title-gallery" data-menu-key="records" aria-label="기록실">
-          <img class="title-btn-img" src="assets/ui/ui_menu_records.png" srcset="assets/ui/ui_menu_records.png 1x, assets/ui/ui_menu_records@2x.png 2x" width="429" height="160" alt="" draggable="false">
-          <span class="visually-hidden">기록실</span>
-          <span class="title-btn-fallback" aria-hidden="true">기록실</span>
-        </button>
-        <button type="button" class="title-btn title-img-btn" id="btn-title-settings" data-menu-key="settings" aria-label="설정">
-          <img class="title-btn-img" src="assets/ui/ui_menu_settings.png" srcset="assets/ui/ui_menu_settings.png 1x, assets/ui/ui_menu_settings@2x.png 2x" width="429" height="160" alt="" draggable="false">
-          <span class="visually-hidden">설정</span>
-          <span class="title-btn-fallback" aria-hidden="true">설정</span>
-        </button>
-      </nav>
+          <button type="button" class="title-btn title-img-btn" id="btn-new-game" data-menu-key="start"
+            data-ready-label="새로 시작" aria-label="새로 시작" disabled aria-disabled="true">
+            <img class="title-btn-img" src="assets/ui/ui_menu_start.png"
+              srcset="assets/ui/ui_menu_start.png 1x, assets/ui/ui_menu_start@2x.png 2x" width="429" height="160" alt=""
+              draggable="false">
+            <span class="visually-hidden">새로 시작</span>
+            <span class="title-btn-fallback" aria-hidden="true">불러오는 중…</span>
+          </button>
+          <button type="button" class="title-btn title-img-btn" id="btn-title-load" data-menu-key="load"
+            aria-label="불러오기" disabled aria-disabled="true">
+            <img class="title-btn-img" src="assets/ui/ui_menu_load.png"
+              srcset="assets/ui/ui_menu_load.png 1x, assets/ui/ui_menu_load@2x.png 2x" width="429" height="160" alt=""
+              draggable="false">
+            <span class="visually-hidden">불러오기</span>
+            <span class="title-btn-fallback" aria-hidden="true">불러오기</span>
+          </button>
+          <button type="button" class="title-btn title-img-btn" id="btn-title-gallery" data-menu-key="records"
+            aria-label="기록실">
+            <img class="title-btn-img" src="assets/ui/ui_menu_records.png"
+              srcset="assets/ui/ui_menu_records.png 1x, assets/ui/ui_menu_records@2x.png 2x" width="429" height="160"
+              alt="" draggable="false">
+            <span class="visually-hidden">기록실</span>
+            <span class="title-btn-fallback" aria-hidden="true">기록실</span>
+          </button>
+          <button type="button" class="title-btn title-img-btn" id="btn-title-settings" data-menu-key="settings"
+            aria-label="설정">
+            <img class="title-btn-img" src="assets/ui/ui_menu_settings.png"
+              srcset="assets/ui/ui_menu_settings.png 1x, assets/ui/ui_menu_settings@2x.png 2x" width="429" height="160"
+              alt="" draggable="false">
+            <span class="visually-hidden">설정</span>
+            <span class="title-btn-fallback" aria-hidden="true">설정</span>
+          </button>
+        </nav>
       </div>
     </div>
   </div>
@@ -99,56 +115,69 @@
       <!-- 상단 게임 메뉴 (햄버거 토글 + 드롭다운 6종, 디자인 가이드 파스텔 톤) -->
       <div id="game-menu-bar" class="game-menu-hamburger" role="navigation" aria-label="게임 시스템 메뉴">
         <div class="game-menu-trigger-row">
-          <button type="button" id="btn-menu-toggle" class="hamburger-toggle-btn" aria-label="게임 메뉴 열기" aria-expanded="false" aria-controls="game-menu-dropdown">
-            <svg class="hamburger-icon-bars" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="17" x2="20" y2="17"/>
+          <button type="button" id="btn-menu-toggle" class="hamburger-toggle-btn" aria-label="게임 메뉴 열기"
+            aria-expanded="false" aria-controls="game-menu-dropdown">
+            <svg class="hamburger-icon-bars" viewBox="0 0 24 24" width="22" height="22" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
             </svg>
-            <svg class="hamburger-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-              <line x1="6" y1="6" x2="18" y2="18"/>
-              <line x1="18" y1="6" x2="6" y2="18"/>
+            <svg class="hamburger-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
             </svg>
           </button>
-          <button type="button" id="menu-active-indicator" class="menu-active-indicator hidden" aria-label="진행 모드 상태"></button>
+          <button type="button" id="menu-active-indicator" class="menu-active-indicator hidden"
+            aria-label="진행 모드 상태"></button>
         </div>
 
         <div id="game-menu-dropdown" class="game-menu-dropdown hidden" role="menu" aria-label="게임 메뉴 목록">
-          <button type="button" class="menu-btn hamburger-menu-item theme-pink" id="btn-save" data-toolbar-key="save" role="menuitem" aria-label="세이브">
+          <button type="button" class="menu-btn hamburger-menu-item theme-pink" id="btn-save" data-toolbar-key="save"
+            role="menuitem" aria-label="세이브">
             <span class="hamburger-item-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                <polyline points="17 21 17 13 7 13 7 21"/>
-                <polyline points="7 3 7 8 15 8"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
               </svg>
             </span>
             <span class="hamburger-item-label">세이브</span>
           </button>
 
-          <button type="button" class="menu-btn hamburger-menu-item theme-lavender" id="btn-load" data-toolbar-key="load" role="menuitem" aria-label="불러오기">
+          <button type="button" class="menu-btn hamburger-menu-item theme-lavender" id="btn-load"
+            data-toolbar-key="load" role="menuitem" aria-label="불러오기">
             <span class="hamburger-item-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
               </svg>
             </span>
             <span class="hamburger-item-label">불러오기</span>
           </button>
 
-          <button type="button" class="menu-btn hamburger-menu-item theme-pink" id="btn-settings" data-toolbar-key="settings" role="menuitem" aria-label="설정">
+          <button type="button" class="menu-btn hamburger-menu-item theme-pink" id="btn-settings"
+            data-toolbar-key="settings" role="menuitem" aria-label="설정">
             <span class="hamburger-item-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
               </svg>
             </span>
             <span class="hamburger-item-label">설정</span>
           </button>
 
-          <button type="button" class="menu-btn hamburger-menu-item theme-lavender" id="btn-to-title" data-toolbar-key="title" role="menuitem" aria-label="타이틀">
+          <button type="button" class="menu-btn hamburger-menu-item theme-lavender" id="btn-to-title"
+            data-toolbar-key="title" role="menuitem" aria-label="타이틀">
             <span class="hamburger-item-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10.5L12 3l9 7.5"/>
-                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5" />
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
               </svg>
             </span>
             <span class="hamburger-item-label">타이틀</span>
@@ -156,21 +185,25 @@
 
           <div class="hamburger-menu-divider" aria-hidden="true"></div>
 
-          <button type="button" class="menu-btn hamburger-menu-item theme-pink" id="btn-auto" data-toolbar-key="auto" role="menuitemcheckbox" aria-label="자동" aria-pressed="false" aria-checked="false">
+          <button type="button" class="menu-btn hamburger-menu-item theme-pink" id="btn-auto" data-toolbar-key="auto"
+            role="menuitemcheckbox" aria-label="자동" aria-pressed="false" aria-checked="false">
             <span class="hamburger-item-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="6 4 20 12 6 20 6 4"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 4 20 12 6 20 6 4" />
               </svg>
             </span>
             <span class="hamburger-item-label">자동</span>
             <span class="hamburger-on-badge" aria-hidden="true">ON</span>
           </button>
 
-          <button type="button" class="menu-btn hamburger-menu-item theme-lavender" id="btn-skip" data-toolbar-key="skip" role="menuitemcheckbox" aria-label="스킵" aria-pressed="false" aria-checked="false">
+          <button type="button" class="menu-btn hamburger-menu-item theme-lavender" id="btn-skip"
+            data-toolbar-key="skip" role="menuitemcheckbox" aria-label="스킵" aria-pressed="false" aria-checked="false">
             <span class="hamburger-item-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 19 22 12 13 5 13 19"/>
-                <polygon points="2 19 11 12 2 5 2 19"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 19 22 12 13 5 13 19" />
+                <polygon points="2 19 11 12 2 5 2 19" />
               </svg>
             </span>
             <span class="hamburger-item-label">스킵</span>
@@ -269,7 +302,7 @@
         <h2 id="modal-save-title">저장하기</h2>
         <button type="button" class="modal-close vn-save-close" id="btn-close-save" aria-label="닫기">
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
-            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
           </svg>
         </button>
       </div>
@@ -312,7 +345,8 @@
         </div>
         <!-- TODO: 테스트용 버튼 (배포/제출 전 제거) -->
         <div class="settings-row settings-test-row">
-          <button type="button" class="modal-btn secondary settings-unlock-all-btn" id="btn-settings-unlock-all-endings">모든 엔딩 해금 (테스트용)</button>
+          <button type="button" class="modal-btn secondary settings-unlock-all-btn"
+            id="btn-settings-unlock-all-endings">모든 엔딩 해금 (테스트용)</button>
         </div>
         <!-- TODO: 테스트용 버튼 끝 (배포/제출 전 제거) -->
         <div class="settings-actions">
@@ -326,18 +360,27 @@
   <!-- ══════════════════════════════════════
        7. 기록실 모달 (엔딩 특별 씬 앨범 갤러리)
   ══════════════════════════════════════ -->
-  <div id="modal-gallery" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-gallery-title">
+  <div id="modal-gallery" class="modal-overlay hidden" role="dialog" aria-modal="true"
+    aria-labelledby="modal-gallery-title">
     <div class="modal-content modal-gallery-content">
       <div class="modal-header gallery-modal-header">
         <div class="gallery-header-left">
           <h2 id="modal-gallery-title">기록실</h2>
-          <span id="gallery-progress" class="gallery-progress" aria-live="polite">달성 0 / 전체 6</span>
+          <div class="gallery-tabs" role="tablist" aria-label="기록실 카테고리">
+            <button type="button" class="gallery-tab-btn is-active" id="btn-gallery-tab-endings" role="tab"
+              aria-selected="true" data-gallery-tab="endings">엔딩</button>
+            <button type="button" class="gallery-tab-btn" id="btn-gallery-tab-qr" role="tab" aria-selected="false"
+              data-gallery-tab="qr">QR 외전</button>
+          </div>
         </div>
-        <button type="button" class="modal-close gallery-close-btn" id="btn-close-gallery" aria-label="닫기">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
-            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <div class="gallery-header-right">
+          <span id="gallery-progress" class="gallery-progress" aria-live="polite">달성 0 / 전체 6</span>
+          <button type="button" class="modal-close gallery-close-btn" id="btn-close-gallery" aria-label="닫기">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
       </div>
       <div id="gallery-dev-bar" class="gallery-dev-bar hidden" aria-label="개발용 기록실 테스트 도구"></div>
       <div id="gallery-grid" class="gallery-album-grid"></div>
@@ -345,11 +388,12 @@
   </div>
 
   <!-- 기록실 특별 씬 이미지 확대 보기 라이트박스 -->
-  <div id="gallery-lightbox" class="gallery-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-title">
+  <div id="gallery-lightbox" class="gallery-lightbox hidden" role="dialog" aria-modal="true"
+    aria-labelledby="gallery-lightbox-title">
     <div class="gallery-lightbox-card">
       <button type="button" class="modal-close gallery-lightbox-close" id="btn-close-lightbox" aria-label="확대 보기 닫기">
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
-          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
         </svg>
       </button>
       <div class="gallery-lightbox-media" id="gallery-lightbox-media"></div>
@@ -373,7 +417,8 @@
       <div style="margin-top:8px;">
         <label for="debug-scene-select" style="font-size:0.8em;color:#aaa;">장면 점프:</label>
         <select id="debug-scene-select" style="width:100%;font-size:0.8em;padding:2px;"></select>
-        <button id="btn-debug-jump" style="width:100%;margin-top:4px;font-size:0.8em;cursor:pointer;">해당 장면으로 이동</button>
+        <button id="btn-debug-jump" style="width:100%;margin-top:4px;font-size:0.8em;cursor:pointer;">해당 장면으로
+          이동</button>
       </div>
     </div>
   </div>
@@ -392,4 +437,5 @@
   <script src="js/main.js"></script>
 
 </body>
+
 </html>

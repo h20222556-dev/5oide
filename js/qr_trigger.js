@@ -109,6 +109,28 @@ class QrTriggerController {
     }
   }
 
+  /**
+   * 기록실 등에서 이미 해금된 QR 외전 씬을 ID로 직접 다시 재생합니다.
+   * @param {string} sceneId
+   * @returns {Promise<boolean>}
+   */
+  async playSideSceneById(sceneId) {
+    if (!sceneId) return false;
+    if (this._specialPlayer && this._specialPlayer.isPlaying()) return false;
+    await this._loadModalModule();
+    if (!this._specialPlayer) return false;
+    try {
+      const sceneData = await this._specialPlayer.loadScene(sceneId);
+      if (!sceneData || !Array.isArray(sceneData.lines) || sceneData.lines.length === 0) {
+        return false;
+      }
+      return !!this._specialPlayer.playData(sceneData);
+    } catch (err) {
+      console.warn('[QrTrigger] 기록실 외전 다시 보기 실패:', err);
+      return false;
+    }
+  }
+
   _loadCssOnce(href) {
     if (document.querySelector(`link[href="${href}"]`)) return Promise.resolve();
     return new Promise((resolve) => {

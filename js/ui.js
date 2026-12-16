@@ -7,21 +7,21 @@
 class UIController {
   static get TOOLBAR_BUTTONS() {
     return [
-      { key: 'save',     id: 'btn-save',     label: '세이브',   imageBase: 'assets/ui/ui_btn_save',     theme: 'pink',     toggle: false },
-      { key: 'load',     id: 'btn-load',     label: '불러오기', imageBase: 'assets/ui/ui_btn_load',     theme: 'lavender', toggle: false },
-      { key: 'settings', id: 'btn-settings', label: '설정',     imageBase: 'assets/ui/ui_btn_settings', theme: 'pink',     toggle: false },
-      { key: 'title',    id: 'btn-to-title', label: '타이틀',   imageBase: 'assets/ui/ui_btn_title',    theme: 'lavender', toggle: false },
-      { key: 'auto',     id: 'btn-auto',     label: '자동',     imageBase: 'assets/ui/ui_btn_auto',     theme: 'pink',     toggle: true  },
-      { key: 'skip',     id: 'btn-skip',     label: '스킵',     imageBase: 'assets/ui/ui_btn_skip',     theme: 'lavender', toggle: true  },
+      { key: 'save', id: 'btn-save', label: '세이브', imageBase: 'assets/ui/ui_btn_save', theme: 'pink', toggle: false },
+      { key: 'load', id: 'btn-load', label: '불러오기', imageBase: 'assets/ui/ui_btn_load', theme: 'lavender', toggle: false },
+      { key: 'settings', id: 'btn-settings', label: '설정', imageBase: 'assets/ui/ui_btn_settings', theme: 'pink', toggle: false },
+      { key: 'title', id: 'btn-to-title', label: '타이틀', imageBase: 'assets/ui/ui_btn_title', theme: 'lavender', toggle: false },
+      { key: 'auto', id: 'btn-auto', label: '자동', imageBase: 'assets/ui/ui_btn_auto', theme: 'pink', toggle: true },
+      { key: 'skip', id: 'btn-skip', label: '스킵', imageBase: 'assets/ui/ui_btn_skip', theme: 'lavender', toggle: true },
     ];
   }
 
   static get TITLE_MENU_BUTTONS() {
     return [
-      { key: 'start',    id: 'btn-new-game',       label: '새로 시작', imageBase: 'assets/ui/ui_menu_start' },
-      { key: 'load',     id: 'btn-title-load',     label: '불러오기',  imageBase: 'assets/ui/ui_menu_load' },
-      { key: 'records',  id: 'btn-title-gallery',  label: '기록실',    imageBase: 'assets/ui/ui_menu_records' },
-      { key: 'settings', id: 'btn-title-settings', label: '설정',      imageBase: 'assets/ui/ui_menu_settings' },
+      { key: 'start', id: 'btn-new-game', label: '새로 시작', imageBase: 'assets/ui/ui_menu_start' },
+      { key: 'load', id: 'btn-title-load', label: '불러오기', imageBase: 'assets/ui/ui_menu_load' },
+      { key: 'records', id: 'btn-title-gallery', label: '기록실', imageBase: 'assets/ui/ui_menu_records' },
+      { key: 'settings', id: 'btn-title-settings', label: '설정', imageBase: 'assets/ui/ui_menu_settings' },
     ];
   }
 
@@ -570,13 +570,21 @@ class UIController {
         const { allEndings } = this.engine.getGalleryData();
         allEndings.forEach(ed => this.saveManager.addEndingToGallery(ed.id));
         const achieved = this.saveManager.loadAchievements();
-        const allUnlocked = allEndings.every(ed => achieved.has(ed.id));
+        let allUnlocked = allEndings.every(ed => achieved.has(ed.id));
+
+        if (typeof this.engine.getQrGalleryData === 'function' && typeof this.saveManager.addQrSideSceneToGallery === 'function') {
+          const { allQrScenes } = this.engine.getQrGalleryData();
+          allQrScenes.forEach(item => this.saveManager.addQrSideSceneToGallery(item.id));
+          const unlockedQr = this.saveManager.loadQrSideScenes();
+          allUnlocked = allUnlocked && allQrScenes.every(item => unlockedQr.has(item.id));
+        }
+
         if (this._galleryModalOpen) {
-          this.openGalleryModal();
+          this.openGalleryModal(this._galleryActiveTab || 'endings');
         }
         if (this.renderer && typeof this.renderer.showToast === 'function') {
           this.renderer.showToast(
-            allUnlocked ? '모든 엔딩이 해금되었습니다.' : '엔딩 해금 저장에 실패했습니다.'
+            allUnlocked ? '모든 엔딩과 QR 외전이 해금되었습니다.' : '해금 저장에 실패했습니다.'
           );
         }
       },
@@ -604,14 +612,57 @@ class UIController {
     return window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
   }
 
-  openGalleryModal() {
+  openGalleryModal(tab = 'endings') {
     if (!this.renderer || !this.engine) return;
     this._galleryModalOpen = true;
-    const { allEndings, achievedEndings, newEndings } = this.engine.getGalleryData();
+    const activeTab = tab === 'qr' ? 'qr' : 'endings';
+    this._galleryActiveTab = activeTab;
     const isDev = this._isLocalDevHost();
 
+    if (activeTab === 'qr' && typeof this.engine.getQrGalleryData === 'function') {
+      const { allQrScenes, unlockedQrScenes, newQrScenes } = this.engine.getQrGalleryData();
+      this.renderer.showGalleryModal(allQrScenes, unlockedQrScenes, {
+        activeTab: 'qr',
+        newEndings: newQrScenes,
+        lockedDesc: '아직 발견하지 못한 외전입니다',
+        lockedAriaLabel: '미발견 QR 외전. 아직 발견하지 못한 외전입니다.',
+        onTabChange: (nextTab) => this.openGalleryModal(nextTab),
+        onReplayScene: (sceneId) => {
+          this.closeGalleryModal();
+          if (this.qrTrigger && typeof this.qrTrigger.playSideSceneById === 'function') {
+            this.qrTrigger.playSideSceneById(sceneId);
+          }
+        },
+        devMode: isDev,
+        onDevAction: isDev ? (action, sceneId) => {
+          if (!this.saveManager) return;
+          if (action === 'toggle') {
+            const cur = this.saveManager.loadQrSideScenes();
+            if (cur.has(sceneId)) this.saveManager.removeQrSideSceneFromGallery(sceneId);
+            else this.saveManager.addQrSideSceneToGallery(sceneId);
+          } else if (action === 'unlockAll') {
+            allQrScenes.forEach(item => this.saveManager.addQrSideSceneToGallery(item.id));
+          } else if (action === 'reset') {
+            this.saveManager.resetQrGallery();
+          }
+          this.openGalleryModal('qr');
+        } : null,
+      });
+
+      if (this.saveManager && typeof this.saveManager.markGalleryQrScenesSeen === 'function' && newQrScenes && newQrScenes.size > 0) {
+        this.saveManager.markGalleryQrScenesSeen(Array.from(newQrScenes));
+      }
+      return;
+    }
+
+    const { allEndings, achievedEndings, newEndings } = this.engine.getGalleryData();
+
     this.renderer.showGalleryModal(allEndings, achievedEndings, {
+      activeTab: 'endings',
       newEndings,
+      lockedDesc: '아직 도달하지 못한 엔딩입니다',
+      lockedAriaLabel: '미달성 엔딩. 아직 도달하지 못한 엔딩입니다.',
+      onTabChange: (nextTab) => this.openGalleryModal(nextTab),
       devMode: isDev,
       onDevAction: isDev ? (action, endingId) => {
         if (!this.saveManager) return;
@@ -624,7 +675,7 @@ class UIController {
         } else if (action === 'reset') {
           this.saveManager.resetGallery();
         }
-        this.openGalleryModal();
+        this.openGalleryModal('endings');
       } : null,
     });
 

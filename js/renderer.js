@@ -7,49 +7,49 @@
 class Renderer {
   constructor() {
     // ─── DOM 요소 캐시 ────────────────────────────────────────────────────────
-    this.screenTitle      = document.getElementById('screen-title');
-    this.screenGame       = document.getElementById('screen-game');
-    this.gameWrapper      = document.getElementById('game-wrapper');
+    this.screenTitle = document.getElementById('screen-title');
+    this.screenGame = document.getElementById('screen-game');
+    this.gameWrapper = document.getElementById('game-wrapper');
 
-    this.bgLayer          = document.getElementById('game-background');
-    this.bgPlaceholder    = document.getElementById('bg-placeholder-text');
-    this.charactersLayer  = document.getElementById('characters-layer');
-    this.timeLabel        = document.getElementById('time-label');
-    this.affinityBar      = document.getElementById('affinity-bar');
+    this.bgLayer = document.getElementById('game-background');
+    this.bgPlaceholder = document.getElementById('bg-placeholder-text');
+    this.charactersLayer = document.getElementById('characters-layer');
+    this.timeLabel = document.getElementById('time-label');
+    this.affinityBar = document.getElementById('affinity-bar');
 
-    this.dialogueBox      = document.getElementById('dialogue-box');
-    this.speakerName      = document.getElementById('speaker-name');
-    this.dialogueText     = document.getElementById('dialogue-text');
-    this.dialogueArrow    = document.getElementById('dialogue-arrow');
-    this.centerNarrationBox     = document.getElementById('center-narration-box');
+    this.dialogueBox = document.getElementById('dialogue-box');
+    this.speakerName = document.getElementById('speaker-name');
+    this.dialogueText = document.getElementById('dialogue-text');
+    this.dialogueArrow = document.getElementById('dialogue-arrow');
+    this.centerNarrationBox = document.getElementById('center-narration-box');
     this.centerNarrationSpeaker = document.getElementById('center-narration-speaker');
-    this.centerNarrationText    = document.getElementById('center-narration-text');
-    this.centerNarrationArrow   = document.getElementById('center-narration-arrow');
-    this.choicesDimOverlay    = document.getElementById('choices-dim-overlay');
-    this.choicesContainer     = document.getElementById('choices-container');
-    this.placeTitleCard       = document.getElementById('place-title-card');
-    this.placeTitleText       = document.getElementById('place-title-text');
+    this.centerNarrationText = document.getElementById('center-narration-text');
+    this.centerNarrationArrow = document.getElementById('center-narration-arrow');
+    this.choicesDimOverlay = document.getElementById('choices-dim-overlay');
+    this.choicesContainer = document.getElementById('choices-container');
+    this.placeTitleCard = document.getElementById('place-title-card');
+    this.placeTitleText = document.getElementById('place-title-text');
 
-    this.chapterOverlay   = document.getElementById('chapter-title-overlay');
+    this.chapterOverlay = document.getElementById('chapter-title-overlay');
     this.chapterTitleText = document.getElementById('chapter-title-text');
-    this.subtitleOverlay  = document.getElementById('subtitle-overlay');
-    this.subtitleText     = document.getElementById('subtitle-text');
+    this.subtitleOverlay = document.getElementById('subtitle-overlay');
+    this.subtitleText = document.getElementById('subtitle-text');
 
-    this.phoneOverlay     = document.getElementById('phone-message-overlay');
+    this.phoneOverlay = document.getElementById('phone-message-overlay');
     this.phonePartnerName = document.getElementById('phone-partner-name');
-    this.phoneMessagesList= document.getElementById('phone-messages-list');
-    this.btnClosePhone    = document.getElementById('btn-close-phone');
-    this.chatListOverlay  = document.getElementById('chat-list-overlay');
-    this.promoBillboard   = document.getElementById('promo-billboard-overlay');
+    this.phoneMessagesList = document.getElementById('phone-messages-list');
+    this.btnClosePhone = document.getElementById('btn-close-phone');
+    this.chatListOverlay = document.getElementById('chat-list-overlay');
+    this.promoBillboard = document.getElementById('promo-billboard-overlay');
     this.sceneFadeOverlay = document.getElementById('scene-fade-overlay');
-    this.saveToast        = document.getElementById('save-toast');
-    this._toastTimer      = null;
-    this._toastHideTimer  = null;
+    this.saveToast = document.getElementById('save-toast');
+    this._toastTimer = null;
+    this._toastHideTimer = null;
     this._billboardActive = false;
-    this._preloadedUrls   = new Set();
-    this._loadedUrls      = new Set();
-    this._currentCgKey    = null;
-    this.transitionMode   = 'cut';
+    this._preloadedUrls = new Set();
+    this._loadedUrls = new Set();
+    this._currentCgKey = null;
+    this.transitionMode = 'cut';
     this.showChoiceImages = false;
     this.showLikeFeedbackEnabled = true;
     this.likeGauge = typeof LikeGauge === 'function'
@@ -57,32 +57,32 @@ class Renderer {
       : null;
 
     // 모달들
-    this.genderModal      = document.getElementById('modal-gender');
-    this.nameModal        = document.getElementById('modal-name');
-    this.saveModal        = document.getElementById('modal-save');
-    this.settingsModal    = document.getElementById('modal-settings');
-    this.galleryModal     = document.getElementById('modal-gallery');
-    this.debugPanel       = document.getElementById('debug-panel');
-    this.debugStats       = document.getElementById('debug-stats');
+    this.genderModal = document.getElementById('modal-gender');
+    this.nameModal = document.getElementById('modal-name');
+    this.saveModal = document.getElementById('modal-save');
+    this.settingsModal = document.getElementById('modal-settings');
+    this.galleryModal = document.getElementById('modal-gallery');
+    this.debugPanel = document.getElementById('debug-panel');
+    this.debugStats = document.getElementById('debug-stats');
     this.debugSceneSelect = document.getElementById('debug-scene-select');
 
-    this.autoBtn          = document.getElementById('btn-auto');
-    this.skipBtn          = document.getElementById('btn-skip');
+    this.autoBtn = document.getElementById('btn-auto');
+    this.skipBtn = document.getElementById('btn-skip');
 
     // 타이핑 타이머 및 연출 상태
-    this._typingTimer    = null;
-    this._typingText     = '';
-    this._typingPlain    = '';
-    this._typingTokens   = [];
-    this._typingIdx      = 0;
+    this._typingTimer = null;
+    this._typingText = '';
+    this._typingPlain = '';
+    this._typingTokens = [];
+    this._typingIdx = 0;
     this._typingCallback = null;
-    this._isCenterMode   = false;
-    this._lastBoxMode    = null;
+    this._isCenterMode = false;
+    this._lastBoxMode = null;
     this._choiceSelectPending = false;
     this._placeCardTimers = [];
-    this._placeCardDone  = null;
-    this.reducedMotion   = false;
-    this.assetManifest   = null;
+    this._placeCardDone = null;
+    this.reducedMotion = false;
+    this.assetManifest = null;
     this.backgroundsConfig = null;
   }
 
@@ -1552,6 +1552,24 @@ class Renderer {
     const list = Array.isArray(allEndings) ? allEndings : [];
     const achievedSet = achievedEndings instanceof Set ? achievedEndings : new Set(achievedEndings || []);
     const newSet = opts.newEndings instanceof Set ? opts.newEndings : new Set(opts.newEndings || []);
+    const activeTab = opts.activeTab === 'qr' ? 'qr' : 'endings';
+    const lockedDescText = opts.lockedDesc || '아직 도달하지 못한 엔딩입니다';
+    const lockedAriaText = opts.lockedAriaLabel || `미달성 항목. ${lockedDescText}.`;
+
+    // 상단 좌측 탭(엔딩 / QR 외전) 활성화 동기화 및 클릭 이벤트 연결
+    const tabButtons = this.galleryModal.querySelectorAll('.gallery-tab-btn[data-gallery-tab]');
+    tabButtons.forEach(btn => {
+      const tabKey = btn.dataset.galleryTab;
+      const isActive = tabKey === activeTab;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        if (!isActive && typeof opts.onTabChange === 'function') {
+          opts.onTabChange(tabKey);
+        }
+      };
+    });
 
     const progressEl = document.getElementById('gallery-progress');
     const achievedCount = list.filter(ed => achievedSet.has(ed.id)).length;
@@ -1575,7 +1593,7 @@ class Renderer {
           btn.type = 'button';
           btn.className = 'gallery-dev-btn';
           const isUnlocked = achievedSet.has(ed.id);
-          btn.textContent = `${isUnlocked ? '✓ ' : '+ '}${ed.id.replace('ending_', '')}`;
+          btn.textContent = `${isUnlocked ? '✓ ' : '+ '}${ed.id.replace(/^(ending_|side_)/, '')}`;
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             opts.onDevAction('toggle', ed.id);
@@ -1619,7 +1637,7 @@ class Renderer {
 
         if (!achieved) {
           // 미달성 상태: 제목·캐릭터·이미지 힌트 일절 비노출
-          card.setAttribute('aria-label', '미달성 엔딩. 아직 도달하지 못한 엔딩입니다.');
+          card.setAttribute('aria-label', lockedAriaText);
           card.innerHTML = `
             <div class="gallery-card-inner">
               <div class="gallery-card-face gallery-card-front">
@@ -1630,7 +1648,7 @@ class Renderer {
                   </svg>
                 </div>
                 <h3 class="gallery-locked-title">???</h3>
-                <p class="gallery-locked-desc">아직 도달하지 못한 엔딩입니다</p>
+                <p class="gallery-locked-desc">${lockedDescText}</p>
               </div>
             </div>
           `;
@@ -1753,6 +1771,24 @@ class Renderer {
             sumEl.className = 'gallery-back-summary';
             sumEl.textContent = ed.summary;
             back.appendChild(sumEl);
+          }
+
+          if (typeof opts.onReplayScene === 'function') {
+            const replayBtn = document.createElement('button');
+            replayBtn.type = 'button';
+            replayBtn.className = 'gallery-replay-btn';
+            replayBtn.setAttribute('aria-label', `${ed.title} 다시 보기`);
+            replayBtn.innerHTML = `
+              <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 16,10 6,16"/>
+              </svg>
+              <span>다시 보기</span>
+            `;
+            replayBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              opts.onReplayScene(ed.id);
+            });
+            back.appendChild(replayBtn);
           }
 
           const backHint = document.createElement('span');

@@ -330,8 +330,11 @@
       this._renderImage(firstLine.background || sceneData.image, sceneData.title, firstLine.overlay || sceneData.overlay || null);
       this._clearAllSpriteSlots();
 
-      // 3. 시청 기록 저장 (specialScenesSeen)
+      // 3. 시청 기록 저장 (specialScenesSeen + 기록실 QR 외전 해금 연동)
       recordSceneSeen(sceneData.id);
+      if (this.engine?.saveManager && typeof this.engine.saveManager.addQrSideSceneToGallery === 'function') {
+        this.engine.saveManager.addQrSideSceneToGallery(sceneData.id);
+      }
 
       // 4. 오버레이 표시 및 본편 #game-wrapper와 동일한 스테이지 비율 동기화 + 페이드 인 (0.4s)
       document.body.classList.add('is-special-scene-playing');
