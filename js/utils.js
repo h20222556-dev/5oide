@@ -379,6 +379,69 @@ function parseInlineTags(text) {
   return { plainText, tokens };
 }
 
+/**
+ * 접속 기기(PC vs 모바일) 및 화면 방향(세로/가로) 판별
+ * - 실제 모바일 기기(모바일 UA, 터치 전용 pointer:coarse & hover:none, 소형 터치 기기)만 모바일로 판별
+ * - 일반 데스크톱 PC에서는 창 크기를 줄여도 PC 16:9 레이아웃 유지
+ */
+function getDeviceLayoutMode() {
+  if (typeof window === 'undefined') {
+    return {
+      winW: 1280,
+      winH: 720,
+      isMobile: false,
+      isPC: true,
+      isPortrait: false,
+      isMobilePortrait: false,
+      isMobileLandscape: false,
+    };
+  }
+  const winW = window.innerWidth || 1280;
+  const winH = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 720;
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+  const isMobileUA = /Android|webOS|iPhone|iPod|iPad|BlackBerry|IEMobile|Opera Mini|Mobile|CriOS|FxiOS|SamsungBrowser|KAKAOTALK|NAVER|Instagram/i.test(ua);
+  const isCoarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const hasNoHover = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+  const maxTouch = (typeof navigator !== 'undefined' && navigator.maxTouchPoints) ? navigator.maxTouchPoints : 0;
+  const isTouchSmall = maxTouch > 0 && Math.min(winW, winH) <= 920;
+
+  const isMobile = isMobileUA || (isCoarsePointer && hasNoHover) || isTouchSmall;
+  const isPortrait = winH > winW;
+
+  return {
+    winW,
+    winH,
+    isMobile,
+    isPC: !isMobile,
+    isPortrait,
+    isMobilePortrait: isMobile && isPortrait,
+    isMobileLandscape: isMobile && !isPortrait,
+  };
+}
+
+/**
+ * html / body에 기기·방향 클래스를 동기화
+ * - device-pc / device-mobile
+ * - mobile-portrait / mobile-landscape
+ */
+function syncDeviceBodyClasses() {
+  const mode = getDeviceLayoutMode();
+  if (typeof document !== 'undefined') {
+    [document.documentElement, document.body].forEach((el) => {
+      if (!el) return;
+      el.classList.toggle('device-mobile', mode.isMobile);
+      el.classList.toggle('device-pc', mode.isPC);
+      el.classList.toggle('mobile-portrait', mode.isMobilePortrait);
+      el.classList.toggle('mobile-landscape', mode.isMobileLandscape);
+    });
+  }
+  return mode;
+}
+
+if (typeof document !== 'undefined') {
+  syncDeviceBodyClasses();
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     deepClone,
@@ -393,7 +456,9 @@ if (typeof module !== 'undefined' && module.exports) {
     CHARACTER_DISPLAY_NAMES,
     resolveTextVariables,
     stripInlineTags,
-    parseInlineTags
+    parseInlineTags,
+    getDeviceLayoutMode,
+    syncDeviceBodyClasses
   };
 }
 

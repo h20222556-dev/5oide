@@ -198,6 +198,13 @@ button {
   display: block;
 }
 
+.char-slot .char-wrapper img.char-sprite-img {
+  max-height: 90%;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* 캐릭터 밝기 항상 일정하게 유지 (화자 강조 밝기/스케일 변화 제거) */
 .char-slot.speaking,
 .char-slot.silent {
@@ -776,6 +783,11 @@ button {
   box-sizing: border-box;
 }
 
+/* 모바일 세로 전용 16:9 타이틀 일러스트 카드 (PC/가로에서는 미표시) */
+.title-mobile-hero {
+  display: none;
+}
+
 /* PC 가로: 로고(좌상단 ~2%~42%, 중심 ~22%)와 버튼 4개를 같은 왼쪽 컬럼(폭 44%)에서 가로 중앙 정렬 */
 .title-left-column {
   width: 44%;
@@ -1256,7 +1268,7 @@ button {
 ────────────────────────────────────────── */
 @media (max-width: 768px),
 (orientation: portrait) {
-  #game-wrapper {
+  body:not(.device-pc) #game-wrapper {
     width: 100% !important;
     height: 100% !important;
     height: 100dvh !important;
@@ -1270,7 +1282,7 @@ button {
   }
 
   /* 상단 배경 및 캐릭터 레이어 */
-  #game-background {
+  body:not(.device-pc) #game-background {
     position: absolute;
     top: 0;
     left: 0;
@@ -1281,29 +1293,32 @@ button {
     z-index: 1;
   }
 
-  #characters-layer,
-  .characters-layer {
+  body:not(.device-pc) #characters-layer,
+  body:not(.device-pc) .characters-layer {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    bottom: 26%;
+    bottom: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
     z-index: 2;
+    overflow: hidden;
   }
 
-  .char-slot {
-    height: 100%;
+  body:not(.device-pc) .char-slot {
+    height: 82%;
+    bottom: 0;
     display: flex;
     align-items: flex-end;
     justify-content: center;
   }
 
-  .char-img {
-    max-height: 85%;
+  body:not(.device-pc) .char-img {
+    max-height: 100%;
     width: auto;
     object-fit: contain;
+    object-position: bottom center;
   }
 
   /* 하단 대사창 (모바일 세로: 전체 폭 좌우 작은 여백, safe-area 하단 여백) */
@@ -5276,4 +5291,264 @@ body.reduced-motion .game-menu-dropdown {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* ============================================================
+   PC vs 모바일(스마트폰 세로) 전용 분리 레이아웃
+   - body.device-pc: 기존 16:9 PC 화면 그대로 유지
+   - body.mobile-portrait: 타이틀 A안(상단 16:9 전체 표시 + 하단 메뉴)
+                           인게임 1안(배경 cover + 캐릭터 하단 고정·비율 보정)
+   ============================================================ */
+
+/* 1) 모바일 세로 타이틀 화면 (A안: 상단 16:9 일러스트 전체 표시 + 블러/파스텔 배경 + 하단 메뉴) */
+body.mobile-portrait #screen-title {
+  background: linear-gradient(180deg, #FBE5ED 0%, #EEE9FA 100%);
+  overflow: hidden;
+}
+
+body.mobile-portrait #title-bg {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.88) saturate(1.12);
+  transform: scale(1.08);
+}
+
+body.mobile-portrait #title-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 252, 0.28) 0%,
+    rgba(251, 229, 237, 0.72) 52%,
+    rgba(238, 233, 250, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+body.mobile-portrait #title-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.8dvh, 28px);
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 56px)
+    max(14px, env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + 22px)
+    max(14px, env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+}
+
+body.mobile-portrait .title-mobile-hero {
+  display: block;
+  width: min(100%, 460px);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ui-radius-lg);
+  overflow: hidden;
+  border: 2px solid rgba(244, 169, 196, 0.92);
+  background: rgba(255, 253, 251, 0.55);
+  box-shadow: 0 12px 30px rgba(112, 67, 95, 0.22), 0 2px 8px rgba(112, 67, 95, 0.12);
+  flex-shrink: 0;
+}
+
+body.mobile-portrait #title-mobile-hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+body.mobile-portrait .title-left-column {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+body.mobile-portrait .title-logo-slot {
+  display: none;
+}
+
+body.mobile-portrait #title-menu {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(7px, 1.3dvh, 12px);
+  max-height: none;
+}
+
+body.mobile-portrait .title-btn.title-img-btn {
+  width: clamp(190px, min(66vw, 30dvh), 268px);
+  min-height: 44px;
+  padding: 0;
+}
+
+/* 2) 모바일 세로 인게임 & QR 외전 — 배경 cover + 캐릭터 하단(대사창 뒤) 배치 및 인원별 비율 보정 */
+body.mobile-portrait #game-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  aspect-ratio: unset !important;
+}
+
+body.mobile-portrait #game-background {
+  background-size: cover;
+  background-position: center;
+}
+
+body.mobile-portrait #characters-layer,
+body.mobile-portrait .characters-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.mobile-portrait .characters-layer .char-slot,
+body.mobile-portrait #characters-layer .char-slot {
+  position: absolute;
+  bottom: 0;
+  height: 82%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+body.mobile-portrait .characters-layer .char-slot .char-wrapper,
+body.mobile-portrait #characters-layer .char-slot .char-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+body.mobile-portrait .characters-layer .char-slot img,
+body.mobile-portrait #characters-layer .char-slot img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+}
+
+/* 1명 등장 시: 화면 중앙에 넉넉한 비율로 배치 (발목/다리 절단면은 대사창 뒤로 숨김) */
+body.mobile-portrait #characters-layer[data-char-count="1"] .char-slot.visible,
+body.mobile-portrait .characters-layer[data-char-count="1"] .char-slot.visible {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(86%, 430px);
+  height: 84%;
+  z-index: 3;
+}
+
+/* 2명 동시 등장 시: 좌우 균형 있게 넓혀서 배치 */
+body.mobile-portrait #characters-layer[data-char-count="2"] .char-slot,
+body.mobile-portrait .characters-layer[data-char-count="2"] .char-slot {
+  width: 60%;
+  height: 76%;
+}
+
+body.mobile-portrait #characters-layer[data-char-count="2"] .char-slot.left,
+body.mobile-portrait .characters-layer[data-char-count="2"] .char-slot.left {
+  left: -5%;
+  z-index: 2;
+}
+
+body.mobile-portrait #characters-layer[data-char-count="2"] .char-slot.center,
+body.mobile-portrait .characters-layer[data-char-count="2"] .char-slot.center {
+  left: 20%;
+  z-index: 3;
+}
+
+body.mobile-portrait #characters-layer[data-char-count="2"] .char-slot.right,
+body.mobile-portrait .characters-layer[data-char-count="2"] .char-slot.right {
+  left: 45%;
+  z-index: 2;
+}
+
+/* 3명 동시 등장 시: 좌/중/우 겹침을 허용해 세로 화면에서도 표정과 상반신이 또렷하게 보이도록 */
+body.mobile-portrait #characters-layer[data-char-count="3"] .char-slot,
+body.mobile-portrait .characters-layer[data-char-count="3"] .char-slot {
+  width: 56%;
+  height: 74%;
+}
+
+body.mobile-portrait #characters-layer[data-char-count="3"] .char-slot.left,
+body.mobile-portrait .characters-layer[data-char-count="3"] .char-slot.left {
+  left: -11%;
+  z-index: 2;
+}
+
+body.mobile-portrait #characters-layer[data-char-count="3"] .char-slot.center,
+body.mobile-portrait .characters-layer[data-char-count="3"] .char-slot.center {
+  left: 22%;
+  z-index: 3;
+}
+
+body.mobile-portrait #characters-layer[data-char-count="3"] .char-slot.right,
+body.mobile-portrait .characters-layer[data-char-count="3"] .char-slot.right {
+  left: 55%;
+  z-index: 2;
+}
+
+/* 말하는 캐릭터는 겹침 시 앞쪽 레이어로 */
+body.mobile-portrait #characters-layer .char-slot.is-speaking,
+body.mobile-portrait .characters-layer .char-slot.is-speaking {
+  z-index: 4;
+}
+
+/* 3) PC 보호 규칙: 데스크톱 창을 좁히거나 세로로 늘려도 PC 16:9 타이틀/캐릭터 규칙 유지 */
+body.device-pc #title-content {
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+body.device-pc .title-left-column {
+  width: 44%;
+  max-width: 45%;
+  height: 100%;
+  padding: 0 12px clamp(14px, 2.4vh, 32px);
+}
+
+body.device-pc .title-logo-slot {
+  display: block;
+}
+
+body.device-pc #title-menu {
+  gap: clamp(6px, 1.1vh, 14px);
+  max-height: 56vh;
+}
+
+body.device-pc .title-btn.title-img-btn {
+  width: clamp(220px, min(28vw, 35vh), 480px);
 }

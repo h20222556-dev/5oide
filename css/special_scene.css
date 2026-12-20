@@ -372,7 +372,7 @@
 
 /* ─── 모바일 세로: 본편 #game-wrapper / #dialogue-box 규칙과 일치 + 특별 컷 씬은 잘리지 않게 풀스크린 contain ─── */
 @media (max-width: 768px), (orientation: portrait) {
-  .special-stage {
+  body:not(.device-pc) .special-stage {
     width: 100% !important;
     height: 100% !important;
     height: 100dvh !important;
