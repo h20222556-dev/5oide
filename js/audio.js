@@ -66,7 +66,166 @@ class AudioManager {
     /** @type {number|null} */
     this._fadingBgmTimer = null;
 
+    // Web Audio API 기반 SFX 믹서 (모바일 iOS/Android에서 효과음 재생이 BGM <audio>를 중단/재시작시키지 않도록 분리)
+    /** @type {AudioContext|null} */
+    this._sfxCtx = null;
+    /** @type {Map<string, AudioBuffer>} */
+    this._sfxBuffers = new Map();
+    /** @type {Map<string, ArrayBuffer>} */
+    this._sfxRawBuffers = new Map();
+    /** @type {Map<string, Promise<AudioBuffer|null>>} */
+    this._sfxLoadPromises = new Map();
+    /** @type {AudioBufferSourceNode|null} */
+    this._previewSfxNode = null;
+    /** @type {boolean} */
+    this._sfxGestureBound = false;
+
     this._boundUnlock = this._handleUserUnlock.bind(this);
+    this._boundSfxGesture = this._handleSfxGestureUnlock.bind(this);
+    this._initSfxPreload();
+  }
+
+  _initSfxPreload() {
+    if (typeof window === 'undefined') return;
+    if (!this._sfxGestureBound) {
+      this._sfxGestureBound = true;
+      window.addEventListener('pointerdown', this._boundSfxGesture, { capture: true, passive: true });
+      window.addEventListener('touchstart', this._boundSfxGesture, { capture: true, passive: true });
+      window.addEventListener('keydown', this._boundSfxGesture, { capture: true });
+    }
+    // 자주 쓰이는 호감도 효과음을 미리 받아두어 첫 선택지에서도 지연 없이 Web Audio로 재생
+    if (typeof fetch === 'function' && window.location && window.location.protocol !== 'file:') {
+      ['sfx_affinity_up', 'sfx_affinity_down'].forEach((id) => {
+        this._prefetchSfxRaw(id);
+      });
+    }
+  }
+
+  _prefetchSfxRaw(id) {
+    if (!id || this._sfxRawBuffers.has(id) || typeof fetch !== 'function') return Promise.resolve(null);
+    return fetch(`assets/sfx/${id}.mp3`)
+      .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .then((ab) => {
+        if (ab) this._sfxRawBuffers.set(id, ab);
+        return ab;
+      })
+      .catch(() => null);
+  }
+
+  _handleSfxGestureUnlock() {
+    const ctx = this._ensureSfxContext();
+    if (ctx) {
+      ['sfx_affinity_up', 'sfx_affinity_down'].forEach((id) => {
+        if (!this._sfxBuffers.has(id)) {
+          this._loadSfxBuffer(id);
+        }
+      });
+    }
+    if (this._sfxGestureBound && typeof window !== 'undefined' && ctx && ctx.state === 'running') {
+      this._sfxGestureBound = false;
+      window.removeEventListener('pointerdown', this._boundSfxGesture, { capture: true });
+      window.removeEventListener('touchstart', this._boundSfxGesture, { capture: true });
+      window.removeEventListener('keydown', this._boundSfxGesture, { capture: true });
+    }
+  }
+
+  _ensureSfxContext() {
+    if (typeof window === 'undefined') return null;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!this._sfxCtx) {
+      try {
+        this._sfxCtx = new AudioCtx();
+      } catch (_) {
+        return null;
+      }
+    }
+    if (this._sfxCtx.state === 'suspended' && typeof this._sfxCtx.resume === 'function') {
+      this._sfxCtx.resume().catch(() => {});
+    }
+    return this._sfxCtx;
+  }
+
+  _loadSfxBuffer(id) {
+    if (!id) return Promise.resolve(null);
+    if (this._sfxBuffers.has(id)) return Promise.resolve(this._sfxBuffers.get(id));
+    if (this._sfxLoadPromises.has(id)) return this._sfxLoadPromises.get(id);
+
+    const ctx = this._ensureSfxContext();
+    if (!ctx || typeof fetch !== 'function') return Promise.resolve(null);
+
+    const promise = (async () => {
+      try {
+        let raw = this._sfxRawBuffers.get(id);
+        if (!raw) {
+          raw = await this._prefetchSfxRaw(id);
+        }
+        if (!raw) return null;
+        // decodeAudioData는 ArrayBuffer를 detach하므로 복사본 전달
+        const decoded = await ctx.decodeAudioData(raw.slice(0));
+        if (decoded) {
+          this._sfxBuffers.set(id, decoded);
+        }
+        return decoded || null;
+      } catch (_) {
+        return null;
+      } finally {
+        this._sfxLoadPromises.delete(id);
+      }
+    })();
+
+    this._sfxLoadPromises.set(id, promise);
+    return promise;
+  }
+
+  _playSfxBufferNode(buffer, volume, isPreview = false) {
+    const ctx = this._ensureSfxContext();
+    if (!ctx || !buffer) return false;
+    try {
+      if (isPreview) {
+        this.stopPreviewSFX();
+      }
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      const gainNode = ctx.createGain();
+      gainNode.gain.value = this._clampVolume(volume, 0);
+      source.connect(gainNode);
+      gainNode.connect(ctx.destination);
+      if (isPreview) {
+        this._previewSfxNode = source;
+        source.onended = () => {
+          if (this._previewSfxNode === source) this._previewSfxNode = null;
+        };
+      }
+      source.start(0);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  _playSfxFallbackHtmlAudio(id, volume) {
+    const bgmRef = this.currentBgm;
+    const bgmShouldKeepPlaying = !!(bgmRef && !bgmRef.paused && !this._isPreviewBgm && this._fadeMode !== 'out');
+    const audio = new Audio(`assets/sfx/${id}.mp3`);
+    audio.volume = this._clampVolume(volume, 0);
+
+    const restoreBgmIfInterrupted = () => {
+      if (!bgmShouldKeepPlaying || !bgmRef || this.currentBgm !== bgmRef || this._fadeMode === 'out') return;
+      if (bgmRef.paused && !bgmRef.ended) {
+        const p = bgmRef.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    };
+
+    audio.addEventListener('ended', restoreBgmIfInterrupted, { once: true });
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(err => {
+        console.warn(`[AudioManager] SFX 재생 실패 (${id}):`, err);
+        restoreBgmIfInterrupted();
+      });
+    }
   }
 
   _clampVolume(v, fallback = 0.5) {
@@ -373,14 +532,20 @@ class AudioManager {
     const fadeInMs = opts.fadeInMs ?? BGM_FADE_CONFIG.FADE_IN_MS;
 
     // 1) 이미 같은 곡이 정상 재생 중(또는 페이드 인 중)이면 전환 없이 유지
+    //    (모바일 OS 인터럽트 등으로 일시정지된 상태라도 처음부터 재시작하지 않고 현재 위치에서 이어서 재생)
     if (
       this.bgmId === id &&
       this._targetBgmId === id &&
       this.currentBgm &&
-      !this.currentBgm.paused &&
       !this._isPreviewBgm &&
       this._fadeMode !== 'out'
     ) {
+      if (this.currentBgm.paused && !this.currentBgm.ended) {
+        const resumePromise = this.currentBgm.play();
+        if (resumePromise && typeof resumePromise.catch === 'function') {
+          resumePromise.catch(() => {});
+        }
+      }
       return;
     }
 
@@ -561,7 +726,7 @@ class AudioManager {
   }
 
   /**
-   * SFX를 1회 재생합니다. (BGM 페이드와 독립)
+   * SFX를 1회 재생합니다. (Web Audio API 우선 재생으로 모바일에서도 BGM과 완전히 독립)
    * @param {string} id  assets/sfx/{id}.mp3
    */
   playSFX(id) {
@@ -573,21 +738,31 @@ class AudioManager {
     if (now - last < 80) return;
     this._lastSfxPlayedAt.set(id, now);
 
-    const audio = new Audio(`assets/sfx/${id}.mp3`);
-    audio.volume = this.sfxVolume;
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(err => {
-        console.warn(`[AudioManager] SFX 재생 실패 (${id}):`, err);
-      });
+    const vol = this.sfxVolume;
+    const cached = this._sfxBuffers.get(id);
+    if (cached && this._playSfxBufferNode(cached, vol, false)) {
+      return;
     }
+
+    const ctx = this._ensureSfxContext();
+    if (ctx && typeof fetch === 'function' && (!window.location || window.location.protocol !== 'file:')) {
+      this._loadSfxBuffer(id).then((buf) => {
+        if (buf && this._playSfxBufferNode(buf, this.sfxVolume, false)) {
+          return;
+        }
+        this._playSfxFallbackHtmlAudio(id, this.sfxVolume);
+      });
+      return;
+    }
+
+    this._playSfxFallbackHtmlAudio(id, vol);
   }
 
   /**
    * 설정 화면 효과음 슬라이더 미리듣기 재생
    * - 드래그(input) 중에는 intervalMs(기본 200ms) 간격으로 스로틀
    * - 놓는 순간(change, force=true)에는 즉시 1회 확실히 재생
-   * - 같은 Audio 인스턴스를 재사용하여 소리가 겹치지 않도록 처음부터 재생
+   * - Web Audio API 우선 재생으로 모바일에서도 재생 중인 BGM을 끊지 않음
    * - 음량이 0이면 무음(즉시 정지 후 미재생), 지정한 volume 값만 단독 적용
    * @param {string} [id='sfx_affinity_up']
    * @param {number} [volume]
@@ -609,6 +784,22 @@ class AudioManager {
       return false;
     }
     this._lastPreviewSfxAt = now;
+
+    const cached = this._sfxBuffers.get(id);
+    if (cached && this._playSfxBufferNode(cached, vol, true)) {
+      return true;
+    }
+
+    const ctx = this._ensureSfxContext();
+    if (ctx && typeof fetch === 'function' && (!window.location || window.location.protocol !== 'file:')) {
+      this._loadSfxBuffer(id).then((buf) => {
+        if (buf && this._playSfxBufferNode(buf, vol, true)) {
+          return;
+        }
+        this._playSfxFallbackHtmlAudio(id, vol);
+      });
+      return true;
+    }
 
     if (!this._previewSfxAudio || this._previewSfxId !== id) {
       this.stopPreviewSFX();
@@ -632,6 +823,12 @@ class AudioManager {
   }
 
   stopPreviewSFX() {
+    if (this._previewSfxNode) {
+      try {
+        this._previewSfxNode.stop();
+      } catch (_) {}
+      this._previewSfxNode = null;
+    }
     if (this._previewSfxAudio) {
       try {
         this._previewSfxAudio.pause();
