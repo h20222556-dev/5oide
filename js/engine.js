@@ -604,7 +604,7 @@ class GameEngine {
       }
     }
 
-    if (this.audioManager) {
+    if (this.audioManager && !scene._preserveBgm) {
       if (scene.bgm) {
         this.audioManager.playBGM(scene.bgm);
       } else if (typeof this.audioManager.fadeOutAndStopBGM === 'function') {
@@ -1718,7 +1718,8 @@ class GameEngine {
         ...origScene,
         id: '__followup__',
         type: 'normal',
-        bgm: null,
+        bgm: origScene.bgm ?? null,
+        _preserveBgm: true,
         dialogues: chosen.followUp.map(f => this._followUpToDialogue(f)).concat(
           (origScene.lastExtra && (this.state.day3Order || []).length === 2 && !(this.state.day3Order || []).includes(origScene.lastExtra.characters?.[0]?.id)) ? [origScene.lastExtra] : []
         ),
