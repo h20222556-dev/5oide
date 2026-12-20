@@ -557,10 +557,12 @@
         this.cgImgEl.src = imagePath;
         this.cgImgEl.alt = title || '특별 장면 이미지';
         this.blurBgEl.style.backgroundImage = `url('${imagePath}')`;
+        if (this.stageEl) this.stageEl.style.setProperty('--special-bg-image', `url('${imagePath}')`);
       } else {
         this.cgImgEl.removeAttribute('src');
         this.cgImgEl.classList.add('hidden');
         this.blurBgEl.style.backgroundImage = '';
+        if (this.stageEl) this.stageEl.style.removeProperty('--special-bg-image');
         this.cgFallbackEl.classList.remove('hidden');
       }
     }
@@ -649,13 +651,18 @@
      */
     _syncStageSize() {
       if (!this.stageEl) return;
-      const winW = window.innerWidth || 1280;
-      const winH = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 720;
-      const isPortrait = winW <= 768 || winW < winH;
+      const mode = typeof syncDeviceBodyClasses === 'function'
+        ? syncDeviceBodyClasses()
+        : {
+            winW: window.innerWidth || 1280,
+            winH: (window.visualViewport && window.visualViewport.height) || window.innerHeight || 720,
+            isMobilePortrait: (window.innerWidth || 1280) <= 768 && (window.innerHeight || 720) > (window.innerWidth || 1280),
+          };
+      const { winW, winH, isMobilePortrait } = mode;
 
-      if (isPortrait) {
+      if (isMobilePortrait) {
         this.stageEl.style.width = '100%';
-        this.stageEl.style.height = `${winH}px`;
+        this.stageEl.style.height = `${Math.round(winH)}px`;
         this.stageEl.style.aspectRatio = 'unset';
       } else {
         const targetRatio = 16 / 9;

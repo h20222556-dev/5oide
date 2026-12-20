@@ -158,6 +158,10 @@ class Renderer {
     const key = gender === 'male' ? 'bg_title_m' : 'bg_title_f';
     const url = this.assetManifest?.backgrounds?.[key] || `assets/backgrounds/${key}.png`;
     titleBg.style.backgroundImage = `url('${url}')`;
+    const heroImg = document.getElementById('title-mobile-hero-img');
+    if (heroImg) {
+      heroImg.src = url;
+    }
   }
 
   showTitleWithFade() {
@@ -249,6 +253,7 @@ class Renderer {
       this.bgLayer.style.backgroundImage = '';
       this.bgLayer.style.backgroundPosition = '50% 50%';
       this.bgLayer.style.backgroundColor = '#000';
+      if (this.gameWrapper) this.gameWrapper.style.removeProperty('--game-bg-image');
       if (this.bgPlaceholder) this.bgPlaceholder.style.display = 'none';
       return;
     }
@@ -261,6 +266,7 @@ class Renderer {
       this.bgLayer.style.backgroundImage = '';
       this.bgLayer.style.backgroundPosition = '50% 50%';
       this.bgLayer.style.backgroundColor = '#1e2438';
+      if (this.gameWrapper) this.gameWrapper.style.removeProperty('--game-bg-image');
       if (this.bgPlaceholder) {
         this.bgPlaceholder.textContent = `[배경 임시 이미지: ${label}]`;
         this.bgPlaceholder.style.display = 'block';
@@ -274,6 +280,7 @@ class Renderer {
 
     if (this.bgLayer.dataset.bgUrl === manifestPath && this.bgLayer.style.backgroundImage) {
       this.bgLayer.style.backgroundPosition = focus || '50% 50%';
+      if (this.gameWrapper) this.gameWrapper.style.setProperty('--game-bg-image', `url('${manifestPath}')`);
       if (this.bgPlaceholder) this.bgPlaceholder.style.display = 'none';
       return;
     }
@@ -283,6 +290,7 @@ class Renderer {
       this.bgLayer.style.backgroundImage = `url('${manifestPath}')`;
       this.bgLayer.style.backgroundPosition = focus || '50% 50%';
       this.bgLayer.style.backgroundColor = '';
+      if (this.gameWrapper) this.gameWrapper.style.setProperty('--game-bg-image', `url('${manifestPath}')`);
       if (this.bgPlaceholder) this.bgPlaceholder.style.display = 'none';
     };
 
@@ -380,7 +388,10 @@ class Renderer {
   }
 
   _clearCharacterSlots(slots) {
-    Object.values(slots || {}).forEach(s => {
+    const slotList = Object.values(slots || {});
+    const layer = slotList.find(Boolean)?.parentElement || null;
+    if (layer) layer.dataset.charCount = '0';
+    slotList.forEach(s => {
       if (s) {
         s.innerHTML = '';
         delete s.dataset.charKey;
@@ -434,6 +445,8 @@ class Renderer {
     if (!slots) return;
 
     const list = Array.isArray(characterList) ? characterList : [];
+    const layer = Object.values(slots).find(Boolean)?.parentElement || null;
+    if (layer) layer.dataset.charCount = String(list.length);
     const usedPositions = new Set(list.map(c => c.position || 'center'));
 
     // 더 이상 사용하지 않는 슬롯만 비움 (유지되는 캐릭터는 깜빡임 없이 보존)
@@ -498,9 +511,9 @@ class Renderer {
       }
 
       const img = document.createElement('img');
+      img.className = 'char-sprite-img';
       img.alt = `${displayName} (${rawExpr})`;
       img.draggable = false;
-      img.style.cssText = 'max-height:90%;max-width:100%;object-fit:contain;';
 
       img.onerror = () => {
         wrap.innerHTML = this._makePlaceholderBox(c.id, displayName, rawExpr);

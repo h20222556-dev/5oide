@@ -302,8 +302,9 @@ class UIController {
       });
     }
 
-    // 7. 창 크기 / 뷰포트 변경 시 반응형 재계산
+    // 7. 창 크기 / 뷰포트 / 화면 회전 변경 시 반응형 재계산
     window.addEventListener('resize', () => this.resizeGame());
+    window.addEventListener('orientationchange', () => this.resizeGame());
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', () => this.resizeGame());
       window.visualViewport.addEventListener('scroll', () => this.resizeGame());
@@ -693,17 +694,22 @@ class UIController {
   // ─── 반응형 크기 조절 (PC 16:9 가로 유지 / 모바일 세로 100dvh 풀스크린) ────
 
   resizeGame() {
+    const mode = typeof syncDeviceBodyClasses === 'function'
+      ? syncDeviceBodyClasses()
+      : {
+          winW: window.innerWidth,
+          winH: window.visualViewport ? window.visualViewport.height : window.innerHeight,
+          isMobilePortrait: window.innerWidth <= 768 && window.innerHeight > window.innerWidth,
+        };
+
     const wrapper = document.getElementById('game-wrapper');
     if (!wrapper) return;
 
-    const winW = window.innerWidth;
-    const winH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const { winW, winH, isMobilePortrait } = mode;
 
-    const isPortrait = winW <= 768 || winW < winH;
-
-    if (isPortrait) {
+    if (isMobilePortrait) {
       wrapper.style.width = '100%';
-      wrapper.style.height = `${winH}px`;
+      wrapper.style.height = `${Math.round(winH)}px`;
       wrapper.style.aspectRatio = 'unset';
     } else {
       const targetRatio = 16 / 9;
