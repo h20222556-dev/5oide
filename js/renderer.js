@@ -253,6 +253,7 @@ class Renderer {
       this.bgLayer.style.backgroundImage = '';
       this.bgLayer.style.backgroundPosition = '50% 50%';
       this.bgLayer.style.backgroundColor = '#000';
+      if (this.gameWrapper) this.gameWrapper.style.removeProperty('--game-bg-image');
       if (this.bgPlaceholder) this.bgPlaceholder.style.display = 'none';
       return;
     }
@@ -265,6 +266,7 @@ class Renderer {
       this.bgLayer.style.backgroundImage = '';
       this.bgLayer.style.backgroundPosition = '50% 50%';
       this.bgLayer.style.backgroundColor = '#1e2438';
+      if (this.gameWrapper) this.gameWrapper.style.removeProperty('--game-bg-image');
       if (this.bgPlaceholder) {
         this.bgPlaceholder.textContent = `[배경 임시 이미지: ${label}]`;
         this.bgPlaceholder.style.display = 'block';
@@ -278,6 +280,7 @@ class Renderer {
 
     if (this.bgLayer.dataset.bgUrl === manifestPath && this.bgLayer.style.backgroundImage) {
       this.bgLayer.style.backgroundPosition = focus || '50% 50%';
+      if (this.gameWrapper) this.gameWrapper.style.setProperty('--game-bg-image', `url('${manifestPath}')`);
       if (this.bgPlaceholder) this.bgPlaceholder.style.display = 'none';
       return;
     }
@@ -287,6 +290,7 @@ class Renderer {
       this.bgLayer.style.backgroundImage = `url('${manifestPath}')`;
       this.bgLayer.style.backgroundPosition = focus || '50% 50%';
       this.bgLayer.style.backgroundColor = '';
+      if (this.gameWrapper) this.gameWrapper.style.setProperty('--game-bg-image', `url('${manifestPath}')`);
       if (this.bgPlaceholder) this.bgPlaceholder.style.display = 'none';
     };
 

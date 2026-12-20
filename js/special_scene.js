@@ -557,10 +557,12 @@
         this.cgImgEl.src = imagePath;
         this.cgImgEl.alt = title || '특별 장면 이미지';
         this.blurBgEl.style.backgroundImage = `url('${imagePath}')`;
+        if (this.stageEl) this.stageEl.style.setProperty('--special-bg-image', `url('${imagePath}')`);
       } else {
         this.cgImgEl.removeAttribute('src');
         this.cgImgEl.classList.add('hidden');
         this.blurBgEl.style.backgroundImage = '';
+        if (this.stageEl) this.stageEl.style.removeProperty('--special-bg-image');
         this.cgFallbackEl.classList.remove('hidden');
       }
     }
