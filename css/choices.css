@@ -447,15 +447,15 @@ body.reduced-motion .choice-btn.is-selected-flash {
   }
 }
 
-/* ─── 모바일 세로 전용: 16:9 스테이지 아래 영역에 선택지 배치 (배경/캐릭터 유지 + 잘림 방지) ─── */
+/* ─── 모바일 세로 전용: 선택지를 화면 정중앙에 배치 ─── */
 body.mobile-portrait #choices-container {
-  top: calc(var(--mobile-stage-top, calc(env(safe-area-inset-top, 0px) + 92px)) + var(--mobile-stage-height, min(56.25vw, 36dvh)) + 14px);
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  top: calc(env(safe-area-inset-top, 0px) + 84px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
   left: 0;
   right: 0;
   transform: none;
   width: 100%;
-  padding: 6px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
   justify-content: safe center;
-  gap: 10px;
+  gap: 12px;
 }
